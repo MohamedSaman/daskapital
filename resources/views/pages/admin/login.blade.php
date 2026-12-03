@@ -1,6 +1,7 @@
 <x-layouts.app
     title="Admin Sign In | DAS KAPITAL LIMITED"
     description="Sign in to manage DAS KAPITAL LIMITED website leads, insights, services, and SEO settings."
+    robots="noindex, nofollow"
 >
     <section class="py-20">
         <div class="mx-auto max-w-md px-4">

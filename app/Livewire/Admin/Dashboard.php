@@ -16,6 +16,7 @@ use Livewire\Component;
 #[Layout('components.layouts.app', [
     'title' => 'Admin Dashboard | DAS KAPITAL LIMITED',
     'description' => 'Backend management portal for DAS KAPITAL LIMITED.',
+    'robots' => 'noindex, nofollow',
 ])]
 class Dashboard extends Component
 {

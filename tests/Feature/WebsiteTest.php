@@ -28,6 +28,7 @@ class WebsiteTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
+            ->assertSee('<meta name="robots" content="index, follow', false)
             ->assertSee('DAS KAPITAL LIMITED')
             ->assertSee('Smarter Numbers. Stronger Business.')
             ->assertSee('application/ld+json', false)
@@ -153,13 +154,15 @@ class WebsiteTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->get('/admin')->assertRedirect('/admin/login');
-        $this->get('/admin/login')->assertOk()->assertSee('Admin Sign In');
+        $this->get('/admin/login')->assertOk()->assertSee('Admin Sign In')
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false);
 
         $admin = User::factory()->create();
 
         $this->actingAs($admin)
             ->get('/admin')
             ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex, nofollow">', false)
             ->assertSeeLivewire(Dashboard::class);
 
         $inquiry = Inquiry::create([
