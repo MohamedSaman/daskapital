@@ -80,6 +80,7 @@
     {{-- Sticky Navigation Header --}}
     <header
         x-data="{ mobileOpen: false }"
+        @keydown.escape.window="if (mobileOpen) { mobileOpen = false; $refs.menuToggle.focus() }"
         class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/90 backdrop-blur-md transition-colors dark:border-zinc-800/90 dark:bg-zinc-950/90"
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
@@ -134,6 +135,7 @@
 
                 <button
                     type="button"
+                    x-ref="menuToggle"
                     @click="mobileOpen = !mobileOpen"
                     :aria-expanded="mobileOpen.toString()"
                     aria-controls="mobile-nav-drawer"

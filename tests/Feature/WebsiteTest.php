@@ -29,6 +29,7 @@ class WebsiteTest extends TestCase
 
         $response->assertOk()
             ->assertSee('<meta name="robots" content="index, follow', false)
+            ->assertSee('@keydown.escape.window="if (mobileOpen) { mobileOpen = false; $refs.menuToggle.focus() }"', false)
             ->assertSee('DAS KAPITAL LIMITED')
             ->assertSee('Smarter Numbers. Stronger Business.')
             ->assertSee('application/ld+json', false)
