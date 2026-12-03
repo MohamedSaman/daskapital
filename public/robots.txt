@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
-Disallow: /livewire/
 Disallow: /storage/
 
-Sitemap: /sitemap.xml
+Sitemap: https://daskapitalpng.com/sitemap.xml
