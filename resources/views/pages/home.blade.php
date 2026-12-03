@@ -442,7 +442,7 @@
                                 <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-6 dark:border-zinc-800">
                                     <a
                                         href="{{ route('services.show', $service['slug']) }}"
-                                        class="text-xs font-semibold text-brand-navy underline decoration-brand-teal/50 underline-offset-4 hover:text-brand-teal dark:text-teal-300"
+                                        class="text-xs font-semibold text-brand-teal-deep underline decoration-brand-teal/50 underline-offset-4 hover:decoration-current dark:hover:text-brand-teal dark:text-teal-300"
                                     >
                                         View Full {{ $service['shortTitle'] }} Page &rarr;
                                     </a>
@@ -548,7 +548,7 @@
                                     </p>
                                     <a
                                         href="{{ route('sectors.show', $sector['slug']) }}"
-                                        class="mt-3 inline-block text-xs font-semibold text-brand-navy underline decoration-brand-teal/50 underline-offset-4 hover:text-brand-teal dark:text-teal-300"
+                                        class="mt-3 inline-block text-xs font-semibold text-brand-teal-deep underline decoration-brand-teal/50 underline-offset-4 hover:decoration-current dark:hover:text-brand-teal dark:text-teal-300"
                                     >
                                         Explore {{ $sector['name'] }} Solutions &rarr;
                                     </a>

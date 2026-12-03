@@ -96,7 +96,7 @@
                         @class([
                             'relative py-1 transition-colors',
                             'text-brand-navy dark:text-teal-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-teal' => $isActive,
-                            'text-slate-600 hover:text-brand-navy dark:text-zinc-300 dark:hover:text-teal-300' => ! $isActive,
+                            'text-slate-600 hover:text-brand-teal-deep dark:text-zinc-300 dark:hover:text-teal-300' => ! $isActive,
                         ])
                     >
                         {{ $item['label'] }}
@@ -163,7 +163,7 @@
                         @class([
                             'py-1.5 transition-colors',
                             'font-semibold text-brand-teal-deep dark:text-brand-teal' => $isActive,
-                            'hover:text-brand-teal' => ! $isActive,
+                            'hover:text-brand-teal-deep dark:hover:text-brand-teal' => ! $isActive,
                         ])
                     >
                         {{ $item['mobileLabel'] }}
@@ -203,9 +203,9 @@
             <div class="space-y-2 text-left sm:text-right leading-relaxed">
                 <div class="flex flex-wrap gap-x-5 gap-y-1 sm:justify-end text-xs font-medium text-slate-600 dark:text-zinc-400">
                     @foreach($navItems as $item)
-                        <a href="{{ route($item['route']) }}" class="hover:text-brand-navy dark:hover:text-teal-300">{{ $item['label'] }}</a>
+                        <a href="{{ route($item['route']) }}" class="hover:text-brand-teal-deep dark:hover:text-teal-300">{{ $item['label'] }}</a>
                     @endforeach
-                    <a href="{{ route('sitemap') }}" class="hover:text-brand-navy dark:hover:text-teal-300">Sitemap</a>
+                    <a href="{{ route('sitemap') }}" class="hover:text-brand-teal-deep dark:hover:text-teal-300">Sitemap</a>
                 </div>
                 <p class="font-semibold text-slate-700 dark:text-zinc-300">
                     DAS KAPITAL LIMITED &middot; {{ \App\Data\CorporateProfile::ADDRESS }}

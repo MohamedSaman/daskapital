@@ -189,7 +189,7 @@
                         @foreach($this->posts as $post)
                             <div class="flex items-start justify-between gap-3 py-3">
                                 <button type="button" wire:click="editPost({{ $post->id }})" class="text-left cursor-pointer">
-                                    <div class="text-sm font-semibold hover:text-brand-teal">{{ $post->title }}</div>
+                                    <div class="text-sm font-semibold hover:text-brand-teal-deep dark:hover:text-brand-teal">{{ $post->title }}</div>
                                     <div class="mt-0.5 text-[11px] text-slate-500">{{ $post->category }} &middot; {{ $post->is_published ? 'Published' : 'Draft' }}</div>
                                 </button>
                                 <button type="button" wire:click="deletePost({{ $post->id }})" wire:confirm="Delete this article?" class="text-xs text-rose-600 hover:underline cursor-pointer">

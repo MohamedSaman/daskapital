@@ -20,7 +20,7 @@
     <section class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-brand-teal">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-brand-teal-deep dark:hover:text-brand-teal">Home</a>
                 <span class="mx-2">/</span>
                 <span class="font-semibold text-slate-900 dark:text-white">Insights</span>
             </nav>
@@ -44,7 +44,7 @@
                                 <span class="text-slate-500 dark:text-zinc-400">{{ $post->read_minutes }} min read</span>
                             </div>
                             <h2 class="mt-4 font-serif text-xl font-medium leading-snug">
-                                <a href="{{ route('insights.show', $post->slug) }}" class="hover:text-brand-teal transition-colors">
+                                <a href="{{ route('insights.show', $post->slug) }}" class="hover:text-brand-teal-deep dark:hover:text-brand-teal transition-colors">
                                     {{ $post->title }}
                                 </a>
                             </h2>
@@ -57,7 +57,7 @@
                             <time datetime="{{ $post->published_at?->toDateString() }}" class="text-slate-500 dark:text-zinc-400">
                                 {{ $post->published_at?->format('d M Y') }}
                             </time>
-                            <a href="{{ route('insights.show', $post->slug) }}" class="font-semibold text-brand-navy hover:text-brand-teal dark:text-teal-300">
+                            <a href="{{ route('insights.show', $post->slug) }}" class="font-semibold text-brand-teal-deep hover:text-brand-teal-deep hover:underline underline-offset-4 dark:hover:text-brand-teal dark:text-teal-300">
                                 Read Article &rarr;
                             </a>
                         </div>

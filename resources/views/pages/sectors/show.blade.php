@@ -22,9 +22,9 @@
     <section class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-brand-teal">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-brand-teal-deep dark:hover:text-brand-teal">Home</a>
                 <span class="mx-2">/</span>
-                <a href="{{ route('sectors.index') }}" class="hover:text-brand-teal">Industries</a>
+                <a href="{{ route('sectors.index') }}" class="hover:text-brand-teal-deep dark:hover:text-brand-teal">Industries</a>
                 <span class="mx-2">/</span>
                 <span class="font-semibold text-slate-900 dark:text-white">{{ $sector['name'] }}</span>
             </nav>

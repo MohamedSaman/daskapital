@@ -20,7 +20,7 @@
     <section class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-brand-teal">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-brand-teal-deep dark:hover:text-brand-teal">Home</a>
                 <span class="mx-2">/</span>
                 <span class="font-semibold text-slate-900 dark:text-white">Services</span>
             </nav>
@@ -69,7 +69,7 @@
                         </div>
 
                         <div class="flex items-center justify-between border-t border-slate-200/80 px-6 py-4 dark:border-zinc-800">
-                            <a href="{{ route('services.show', $service['slug']) }}" class="text-xs font-semibold text-brand-navy hover:text-brand-teal dark:text-teal-300">
+                            <a href="{{ route('services.show', $service['slug']) }}" class="text-xs font-semibold text-brand-teal-deep hover:text-brand-teal-deep hover:underline underline-offset-4 dark:hover:text-brand-teal dark:text-teal-300">
                                 View Full Details &rarr;
                             </a>
                             <button
