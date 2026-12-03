@@ -70,7 +70,7 @@
             ['label' => 'About', 'mobileLabel' => 'About DAS KAPITAL LIMITED', 'route' => 'about', 'match' => ['about']],
             ['label' => 'Services', 'mobileLabel' => 'Our Services', 'route' => 'services.index', 'match' => ['services.*']],
             ['label' => 'AI Studio', 'mobileLabel' => 'Interactive AI & Xero Studio', 'route' => 'ai-studio', 'match' => ['ai-studio']],
-            ['label' => 'Sectors', 'mobileLabel' => 'Who We Serve (PNG Sectors)', 'route' => 'sectors.index', 'match' => ['sectors.*']],
+            ['label' => 'Industries', 'mobileLabel' => 'Industries', 'route' => 'sectors.index', 'match' => ['sectors.*']],
             ['label' => 'How We Work', 'mobileLabel' => 'How We Work', 'route' => 'process', 'match' => ['process']],
             ['label' => 'Insights', 'mobileLabel' => 'PNG Cloud Insights', 'route' => 'insights.index', 'match' => ['insights.*']],
             ['label' => 'Contact', 'mobileLabel' => 'Contact Port Moresby Desk', 'route' => 'contact', 'match' => ['contact']],

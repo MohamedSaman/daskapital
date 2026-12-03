@@ -80,7 +80,7 @@
                     <livewire:contact-form :topic="'Sector Inquiry: '.$sector['name']" />
 
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <h2 class="font-serif text-lg font-semibold">Other PNG Sectors</h2>
+                        <h2 class="font-serif text-lg font-semibold">Other PNG Industries</h2>
                         <ul class="mt-4 space-y-2">
                             @foreach($otherSectors as $other)
                                 <li>

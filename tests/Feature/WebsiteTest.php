@@ -46,7 +46,9 @@ class WebsiteTest extends TestCase
         $this->get('/about')->assertOk()->assertSee('Our Mission');
         $this->get('/services')->assertOk()->assertSee('Cloud Bookkeeping Services');
         $this->get('/ai-studio')->assertOk()->assertSee('Kapital PNG AI Analytics')->assertSeeLivewire(SolutionBuilder::class);
-        $this->get('/industries')->assertOk()->assertSee('Import &amp; Export Businesses', false);
+        $this->get('/industries')->assertOk()->assertSee('Import &amp; Export Businesses', false)
+            ->assertSee('>Industries</a>', false)
+            ->assertDontSee('>Sectors</a>', false);
         $this->get('/how-we-work')->assertOk()->assertSee('Five Structured Steps to Real-Time Financial Clarity');
         $this->get('/insights')->assertOk()->assertSee('PNG Cloud Bookkeeping');
         $this->get('/contact')->assertOk()->assertSeeLivewire(ContactForm::class);

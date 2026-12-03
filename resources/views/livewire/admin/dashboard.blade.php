@@ -55,7 +55,7 @@
             @foreach([
                 'inquiries' => 'Inquiries & Leads',
                 'posts' => 'Insights / SEO Blog',
-                'services' => 'Services & Sectors',
+                'services' => 'Services & Industries',
                 'settings' => 'Corporate Settings',
             ] as $tabKey => $tabLabel)
                 <button
