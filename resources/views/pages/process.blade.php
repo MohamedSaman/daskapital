@@ -42,14 +42,14 @@
     <section class="border-b border-slate-200 bg-white py-16 sm:py-20 dark:border-zinc-800 dark:bg-zinc-900/30">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-[#14B8A6]">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-brand-teal">Home</a>
                 <span class="mx-2">/</span>
                 <span class="font-semibold text-slate-900 dark:text-white">How We Work</span>
             </nav>
 
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                         Our Delivery Methodology
                     </span>
                     <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
@@ -62,7 +62,7 @@
                         <button
                             type="button"
                             onclick="window.openConsultationModal('Step 1: Discovery & Assessment')"
-                            class="inline-flex items-center gap-2 rounded-lg bg-[#0B3B60] px-5 py-3 text-sm font-semibold text-white hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950"
+                            class="inline-flex items-center gap-2 rounded-lg bg-brand-navy px-5 py-3 text-sm font-semibold text-white hover:bg-brand-navy-dark cursor-pointer dark:bg-teal-400 dark:text-zinc-950"
                         >
                             <span>Start Step 01: Discovery</span>
                             <x-icon name="chevron-right" class="h-4 w-4" />
@@ -95,11 +95,11 @@
                     @php $meta = $stepDetails[$step['step']] ?? ['timeline' => 'Scheduled', 'deliverable' => $step['description']]; @endphp
                     <div class="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm md:grid-cols-12 md:items-center sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/90">
                         <div class="flex items-center gap-4 md:col-span-4">
-                            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0B3B60] font-serif text-lg font-bold text-white dark:bg-teal-400 dark:text-zinc-950">
+                            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-navy font-serif text-lg font-bold text-white dark:bg-teal-400 dark:text-zinc-950">
                                 {{ $step['step'] }}
                             </span>
                             <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#14B8A6]">{{ $meta['timeline'] }}</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">{{ $meta['timeline'] }}</span>
                                 <h2 class="font-serif text-xl font-semibold">{{ $step['title'] }}</h2>
                             </div>
                         </div>
@@ -109,7 +109,7 @@
                         </p>
 
                         <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 text-xs md:col-span-4 dark:border-zinc-800 dark:bg-zinc-950">
-                            <span class="block font-bold uppercase tracking-wider text-[#0B3B60] dark:text-teal-300">Key Output</span>
+                            <span class="block font-bold uppercase tracking-wider text-brand-navy dark:text-teal-300">Key Output</span>
                             <span class="mt-1 block text-slate-600 dark:text-zinc-400">{{ $meta['deliverable'] }}</span>
                         </div>
                     </div>
@@ -122,7 +122,7 @@
                 <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
                     @foreach(array_slice($whyChooseUs, 0, 3) as $pillar)
                         <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B3B60]/10 text-[#0B3B60] dark:bg-teal-400/15 dark:text-teal-300">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy dark:bg-teal-400/15 dark:text-teal-300">
                                 <x-icon :name="$pillar['icon']" class="h-5 w-5" />
                             </div>
                             <h3 class="mt-4 font-serif text-lg font-semibold">{{ $pillar['title'] }}</h3>

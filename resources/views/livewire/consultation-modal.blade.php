@@ -7,7 +7,7 @@
 >
     <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4 dark:border-zinc-800">
         <div>
-            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#14B8A6]">
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
                 Port Moresby Advisory Desk
             </span>
             <h2 id="inquiry-title" class="mt-1 font-serif text-2xl font-medium">
@@ -26,7 +26,7 @@
 
     @if($submitted)
         <div role="status" aria-live="polite" class="py-8 text-center">
-            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-500/15 text-[#14B8A6]">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-500/15 text-brand-teal">
                 <x-icon name="check" class="h-6 w-6" />
             </div>
             <h3 class="mt-4 font-serif text-xl font-medium">
@@ -40,7 +40,7 @@
                 type="button"
                 onclick="window.closeNativeModal('consultation-dialog')"
                 wire:click="resetInquiryForm"
-                class="mt-6 rounded-lg bg-[#0B3B60] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950"
+                class="mt-6 rounded-lg bg-brand-navy px-6 py-2.5 text-xs font-semibold text-white hover:bg-brand-navy-dark cursor-pointer dark:bg-teal-400 dark:text-zinc-950"
             >
                 Return to Website
             </button>

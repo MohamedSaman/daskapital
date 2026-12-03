@@ -20,13 +20,13 @@
     <section class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-[#14B8A6]">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-brand-teal">Home</a>
                 <span class="mx-2">/</span>
                 <span class="font-semibold text-slate-900 dark:text-white">Industries</span>
             </nav>
 
             <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">Who We Serve</span>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">Who We Serve</span>
                 <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
                     Papua New Guinea Industries &amp; SME Sectors
                 </h1>
@@ -50,14 +50,14 @@
                                 />
                             </div>
                             <div class="p-6">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#14B8A6]">{{ $sector['kpiFocus'] }}</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">{{ $sector['kpiFocus'] }}</span>
                                 <h2 class="mt-1 font-serif text-xl font-medium">{{ $sector['name'] }}</h2>
                                 <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{{ $sector['description'] }}</p>
                             </div>
                         </div>
 
                         <div class="border-t border-slate-200/80 px-6 py-4 dark:border-zinc-800">
-                            <a href="{{ route('sectors.show', $sector['slug']) }}" class="text-xs font-semibold text-[#0B3B60] hover:text-[#14B8A6] dark:text-teal-300">
+                            <a href="{{ route('sectors.show', $sector['slug']) }}" class="text-xs font-semibold text-brand-navy hover:text-brand-teal dark:text-teal-300">
                                 View Sector Workflow &rarr;
                             </a>
                         </div>

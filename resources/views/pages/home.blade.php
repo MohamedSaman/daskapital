@@ -80,14 +80,14 @@
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                 {{-- Hero Left Copy --}}
                 <div class="lg:col-span-7">
-                    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#0B3B60]/15 bg-[#0B3B60]/5 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#0B3B60] dark:border-teal-400/25 dark:bg-teal-400/10 dark:text-teal-300">
-                        <x-icon name="sparkles" class="h-3.5 w-3.5 text-[#14B8A6]" />
+                    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-navy/15 bg-brand-navy/5 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-brand-navy dark:border-teal-400/25 dark:bg-teal-400/10 dark:text-teal-300">
+                        <x-icon name="sparkles" class="h-3.5 w-3.5 text-brand-teal" />
                         <span>{{ \App\Data\CorporateProfile::SUB_TAGLINE }}</span>
                     </div>
 
                     <h1 class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]">
                         Smarter Numbers. Stronger Business.
-                        <span class="text-[#14B8A6] dark:text-teal-400">Built for Papua New Guinea.</span>
+                        <span class="text-brand-teal dark:text-teal-400">Built for Papua New Guinea.</span>
                     </h1>
 
                     <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-zinc-400">
@@ -101,7 +101,7 @@
                         <button
                             type="button"
                             onclick="window.openConsultationModal('Bookkeeping & Xero Discovery Assessment')"
-                            class="inline-flex items-center gap-2 rounded-lg bg-[#0B3B60] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
+                            class="inline-flex items-center gap-2 rounded-lg bg-brand-navy px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-brand-navy-dark cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
                         >
                             <span>Book a Discovery Assessment</span>
                             <x-icon name="chevron-right" class="h-4 w-4" />
@@ -111,7 +111,7 @@
                             href="#configurator"
                             class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600"
                         >
-                            <x-icon name="cpu" class="h-4 w-4 text-[#14B8A6]" />
+                            <x-icon name="cpu" class="h-4 w-4 text-brand-teal" />
                             <span>Preview AI Analytics Output</span>
                         </a>
                     </div>
@@ -119,7 +119,7 @@
                     {{-- Core Trust Highlights --}}
                     <div class="mt-10 grid grid-cols-3 gap-4 border-t border-slate-200 pt-7 sm:gap-6 dark:border-zinc-800">
                         <div>
-                            <div class="text-lg font-bold text-[#0B3B60] sm:text-2xl dark:text-sky-300">
+                            <div class="text-lg font-bold text-brand-navy sm:text-2xl dark:text-sky-300">
                                 Xero Cloud
                             </div>
                             <div class="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
@@ -127,7 +127,7 @@
                             </div>
                         </div>
                         <div>
-                            <div class="text-lg font-bold text-[#14B8A6] sm:text-2xl">
+                            <div class="text-lg font-bold text-brand-teal sm:text-2xl">
                                 AI-Aided
                             </div>
                             <div class="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
@@ -158,7 +158,7 @@
                                 :priority="true"
                                 class="h-full w-full object-cover"
                             />
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B3B60]/90 via-[#0B3B60]/45 to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/45 to-transparent"></div>
                             <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between text-white">
                                 <div>
                                     <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-300">
@@ -186,14 +186,14 @@
                                 </div>
                                 <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
                                     <span class="text-xs text-slate-600 dark:text-zinc-400">GST &amp; Statutory Status</span>
-                                    <div class="mt-1 text-lg font-bold text-[#14B8A6]">Reconciled</div>
+                                    <div class="mt-1 text-lg font-bold text-brand-teal">Reconciled</div>
                                     <span class="text-[11px] text-slate-600 dark:text-zinc-400">Zero uncoded bank lines</span>
                                 </div>
                             </div>
 
-                            <div class="mt-4 rounded-xl border border-[#14B8A6]/30 bg-[#14B8A6]/5 p-4 dark:border-teal-400/25 dark:bg-teal-950/20">
-                                <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B3B60] dark:text-teal-300">
-                                    <x-icon name="sparkles" class="h-3.5 w-3.5 text-[#14B8A6]" />
+                            <div class="mt-4 rounded-xl border border-brand-teal/30 bg-brand-teal/5 p-4 dark:border-teal-400/25 dark:bg-teal-950/20">
+                                <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-teal-300">
+                                    <x-icon name="sparkles" class="h-3.5 w-3.5 text-brand-teal" />
                                     <span>AI Plain-Language Summary</span>
                                 </div>
                                 <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
@@ -210,7 +210,7 @@
                                     'Backed by DAS KAPITAL LIMITED advisory team',
                                 ] as $point)
                                     <div class="flex items-center gap-2">
-                                        <x-icon name="check-circle-2" class="h-4 w-4 shrink-0 text-[#14B8A6]" />
+                                        <x-icon name="check-circle-2" class="h-4 w-4 shrink-0 text-brand-teal" />
                                         <span class="text-slate-600 dark:text-zinc-400">{{ $point }}</span>
                                     </div>
                                 @endforeach
@@ -219,9 +219,9 @@
                             <button
                                 type="button"
                                 onclick="window.openNativeModal('profile-dialog')"
-                                class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-[#0B3B60]/20 bg-[#0B3B60]/5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0B3B60] transition-colors hover:bg-[#0B3B60]/10 cursor-pointer dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                                class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-brand-navy/20 bg-brand-navy/5 py-3 text-xs font-semibold uppercase tracking-wider text-brand-navy transition-colors hover:bg-brand-navy/10 cursor-pointer dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-100 dark:hover:bg-zinc-800"
                             >
-                                <x-icon name="file-text" class="h-3.5 w-3.5 text-[#14B8A6]" />
+                                <x-icon name="file-text" class="h-3.5 w-3.5 text-brand-teal" />
                                 <span>Read Full Business Profile</span>
                             </button>
                         </div>
@@ -238,7 +238,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                         About DAS KAPITAL LIMITED
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -297,7 +297,7 @@
                 </div>
 
                 <div class="flex flex-col justify-center gap-6 lg:col-span-5">
-                    <div class="rounded-2xl border border-[#0B3B60]/15 bg-[#0B3B60] p-6 text-white sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
+                    <div class="rounded-2xl border border-brand-navy/15 bg-brand-navy p-6 text-white sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
                         <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-300">
                             Our Mission
                         </span>
@@ -307,7 +307,7 @@
                     </div>
 
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                             Our Vision
                         </span>
                         <p class="mt-3 font-serif text-lg leading-relaxed sm:text-xl">
@@ -326,7 +326,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                         Our Services
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -348,7 +348,7 @@
                             :aria-selected="(activeService === '{{ $service['id'] }}').toString()"
                             @click="activeService = '{{ $service['id'] }}'"
                             :class="activeService === '{{ $service['id'] }}'
-                                ? 'border-[#0B3B60] bg-[#0B3B60] text-white shadow-md dark:border-teal-400/60 dark:bg-zinc-900 dark:text-zinc-100'
+                                ? 'border-brand-navy bg-brand-navy text-white shadow-md dark:border-teal-400/60 dark:bg-zinc-900 dark:text-zinc-100'
                                 : 'border-slate-200 bg-white hover:border-slate-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700'"
                             class="flex items-start justify-between gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer"
                         >
@@ -356,14 +356,14 @@
                                 <div
                                     :class="activeService === '{{ $service['id'] }}'
                                         ? 'bg-teal-400/20 text-teal-300'
-                                        : 'bg-slate-100 text-[#0B3B60] dark:bg-zinc-800 dark:text-teal-400'"
+                                        : 'bg-slate-100 text-brand-navy dark:bg-zinc-800 dark:text-teal-400'"
                                     class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
                                 >
                                     <x-icon :name="$service['icon']" class="h-4 w-4" />
                                 </div>
                                 <div>
                                     <span
-                                        :class="activeService === '{{ $service['id'] }}' ? 'text-teal-300' : 'text-[#14B8A6]'"
+                                        :class="activeService === '{{ $service['id'] }}' ? 'text-teal-300' : 'text-brand-teal'"
                                         class="text-[11px] font-bold tracking-widest"
                                     >
                                         {{ $service['code'] }}
@@ -400,7 +400,7 @@
                                     height="667"
                                     class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
                                 />
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0B3B60]/95 via-[#0B3B60]/45 to-transparent"></div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/45 to-transparent"></div>
                                 <div class="absolute bottom-4 left-6 right-6 text-white">
                                     <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
                                         {{ $service['badge'] }}
@@ -412,7 +412,7 @@
                             </div>
 
                             <div class="p-6 sm:p-9">
-                                <p class="text-base font-medium text-[#0B3B60] dark:text-sky-300">
+                                <p class="text-base font-medium text-brand-navy dark:text-sky-300">
                                     {{ $service['tagline'] }}
                                 </p>
 
@@ -432,7 +432,7 @@
                                     <ul class="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                                         @foreach($service['deliverables'] as $deliverable)
                                             <li class="flex items-start gap-2.5 text-sm">
-                                                <x-icon name="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]" />
+                                                <x-icon name="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
                                                 <span class="text-slate-600 dark:text-zinc-400">{{ $deliverable }}</span>
                                             </li>
                                         @endforeach
@@ -442,14 +442,14 @@
                                 <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-6 dark:border-zinc-800">
                                     <a
                                         href="{{ route('services.show', $service['slug']) }}"
-                                        class="text-xs font-semibold text-[#0B3B60] underline decoration-[#14B8A6]/50 underline-offset-4 hover:text-[#14B8A6] dark:text-teal-300"
+                                        class="text-xs font-semibold text-brand-navy underline decoration-brand-teal/50 underline-offset-4 hover:text-brand-teal dark:text-teal-300"
                                     >
                                         View Full {{ $service['shortTitle'] }} Page &rarr;
                                     </a>
                                     <button
                                         type="button"
                                         onclick='window.openConsultationModal(@json($service["title"]))'
-                                        class="inline-flex items-center gap-2 rounded-lg bg-[#0B3B60] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
+                                        class="inline-flex items-center gap-2 rounded-lg bg-brand-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
                                     >
                                         <span>Enquire About This Service</span>
                                         <x-icon name="arrow-up-right" class="h-4 w-4" />
@@ -474,7 +474,7 @@
     <section id="sectors" class="py-20" x-data="{ activeSector: '{{ $sectors[0]['id'] }}' }">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                     Who We Serve
                 </span>
                 <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -493,7 +493,7 @@
                         @click="activeSector = '{{ $sector['id'] }}'"
                         :aria-pressed="(activeSector === '{{ $sector['id'] }}').toString()"
                         :class="activeSector === '{{ $sector['id'] }}'
-                            ? 'border-[#0B3B60] bg-[#0B3B60] text-white shadow-md dark:border-teal-400 dark:bg-zinc-900 dark:text-zinc-100'
+                            ? 'border-brand-navy bg-brand-navy text-white shadow-md dark:border-teal-400 dark:bg-zinc-900 dark:text-zinc-100'
                             : 'border-slate-200 bg-white hover:border-slate-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700'"
                         class="flex flex-col justify-between rounded-xl border p-4 text-left transition-all cursor-pointer"
                     >
@@ -501,7 +501,7 @@
                             <x-icon
                                 :name="$sector['icon']"
                                 class="h-5 w-5"
-                                ::class="activeSector === '{{ $sector['id'] }}' ? 'text-teal-300' : 'text-[#14B8A6]'"
+                                ::class="activeSector === '{{ $sector['id'] }}' ? 'text-teal-300' : 'text-brand-teal'"
                             />
                             <span
                                 :class="activeSector === '{{ $sector['id'] }}' ? 'text-teal-200' : 'text-slate-600 dark:text-zinc-400'"
@@ -537,7 +537,7 @@
                             </div>
                             <div class="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-7 md:col-span-8">
                                 <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-[#14B8A6]">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-brand-teal">
                                         Sector Focus &middot; {{ $sector['kpiFocus'] }}
                                     </span>
                                     <h3 class="mt-1 font-serif text-xl font-medium">
@@ -548,7 +548,7 @@
                                     </p>
                                     <a
                                         href="{{ route('sectors.show', $sector['slug']) }}"
-                                        class="mt-3 inline-block text-xs font-semibold text-[#0B3B60] underline decoration-[#14B8A6]/50 underline-offset-4 hover:text-[#14B8A6] dark:text-teal-300"
+                                        class="mt-3 inline-block text-xs font-semibold text-brand-navy underline decoration-brand-teal/50 underline-offset-4 hover:text-brand-teal dark:text-teal-300"
                                     >
                                         Explore {{ $sector['name'] }} Solutions &rarr;
                                     </a>
@@ -556,7 +556,7 @@
                                 <button
                                     type="button"
                                     onclick='window.openConsultationModal(@json("Sector Inquiry: ".$sector["name"]))'
-                                    class="shrink-0 rounded-lg border border-[#0B3B60] px-4 py-2.5 text-xs font-semibold text-[#0B3B60] transition-colors hover:bg-[#0B3B60]/5 cursor-pointer dark:border-teal-400/40 dark:text-teal-300 dark:hover:bg-teal-400/10"
+                                    class="shrink-0 rounded-lg border border-brand-navy px-4 py-2.5 text-xs font-semibold text-brand-navy transition-colors hover:bg-brand-navy/5 cursor-pointer dark:border-teal-400/40 dark:text-teal-300 dark:hover:bg-teal-400/10"
                                 >
                                     Consult For This Sector
                                 </button>
@@ -569,7 +569,7 @@
             {{-- Why Choose DAS KAPITAL LIMITED --}}
             <div class="mt-20">
                 <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                         Why Choose DAS KAPITAL LIMITED
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -580,7 +580,7 @@
                 <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach($whyChooseUs as $reason)
                         <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B3B60]/10 text-[#0B3B60] dark:bg-teal-400/15 dark:text-teal-300">
+                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy dark:bg-teal-400/15 dark:text-teal-300">
                                 <x-icon :name="$reason['icon']" class="h-5 w-5" />
                             </div>
                             <h3 class="mt-4 font-serif text-lg font-semibold">
@@ -597,7 +597,7 @@
             {{-- How We Work — 5-Step Process --}}
             <div id="process" class="mt-20">
                 <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                         How We Work
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -608,7 +608,7 @@
                 <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     @foreach($howWeWork as $item)
                         <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#14B8A6]/15 text-xs font-bold text-[#14B8A6]">
+                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-teal/15 text-xs font-bold text-brand-teal">
                                 {{ $item['step'] }}
                             </span>
                             <h3 class="mt-4 font-serif text-base font-semibold">
@@ -625,7 +625,7 @@
             {{-- SEO FAQ Accordion (Native <details>) --}}
             <div class="mt-20">
                 <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                         Frequently Asked Questions
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -638,7 +638,7 @@
                         <details class="group rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-semibold">
                                 <span>{{ $faq['q'] }}</span>
-                                <span class="shrink-0 text-[#14B8A6] transition-transform group-open:rotate-45">+</span>
+                                <span class="shrink-0 text-brand-teal transition-transform group-open:rotate-45">+</span>
                             </summary>
                             <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
                                 {{ $faq['a'] }}
@@ -663,7 +663,7 @@
                 height="1067"
                 class="h-full w-full object-cover object-center"
             />
-            <div class="absolute inset-0 bg-[#0B3B60]/92 dark:bg-zinc-950/92"></div>
+            <div class="absolute inset-0 bg-brand-navy/92 dark:bg-zinc-950/92"></div>
         </div>
 
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -728,7 +728,7 @@
                 <div class="lg:col-span-5">
                     <div class="rounded-2xl border border-white/15 bg-white p-7 text-slate-900 shadow-xl sm:p-8">
                         <x-dual-brand-logo :forceLight="true" />
-                        <h3 class="mt-6 font-serif text-2xl font-medium text-[#0B3B60]">
+                        <h3 class="mt-6 font-serif text-2xl font-medium text-brand-navy">
                             Start Your Cloud Transition
                         </h3>
                         <p class="mt-2 text-sm text-slate-600">
@@ -740,7 +740,7 @@
                             <button
                                 type="button"
                                 onclick="window.openConsultationModal('Discovery & Xero Assessment')"
-                                class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B3B60] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#082d4a] cursor-pointer"
+                                class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-navy px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark cursor-pointer"
                             >
                                 <span>Book a Consultation</span>
                                 <x-icon name="arrow-up-right" class="h-4 w-4" />
@@ -751,7 +751,7 @@
                                 onclick="window.openNativeModal('profile-dialog')"
                                 class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-5 py-3.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 cursor-pointer"
                             >
-                                <x-icon name="file-text" class="h-4 w-4 text-[#14B8A6]" />
+                                <x-icon name="file-text" class="h-4 w-4 text-brand-teal" />
                                 <span>View Complete Business Profile</span>
                             </button>
                         </div>

@@ -42,9 +42,9 @@
     <article class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-[#14B8A6]">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-brand-teal">Home</a>
                 <span class="mx-2">/</span>
-                <a href="{{ route('insights.index') }}" class="hover:text-[#14B8A6]">Insights</a>
+                <a href="{{ route('insights.index') }}" class="hover:text-brand-teal">Insights</a>
                 <span class="mx-2">/</span>
                 <span class="font-semibold text-slate-900 dark:text-white">{{ $post->category }}</span>
             </nav>
@@ -53,7 +53,7 @@
                 <div class="lg:col-span-8">
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-10 dark:border-zinc-800 dark:bg-zinc-900/90">
                         <div class="flex flex-wrap items-center gap-3 text-xs">
-                            <span class="rounded-md bg-[#14B8A6]/15 px-2.5 py-1 font-bold text-[#14B8A6]">{{ $post->category }}</span>
+                            <span class="rounded-md bg-brand-teal/15 px-2.5 py-1 font-bold text-brand-teal">{{ $post->category }}</span>
                             <time datetime="{{ $post->published_at?->toDateString() }}" class="text-slate-500 dark:text-zinc-400">
                                 {{ $post->published_at?->format('d M Y') }}
                             </time>
@@ -64,7 +64,7 @@
                             {{ $post->title }}
                         </h1>
 
-                        <p class="mt-4 text-base font-medium leading-relaxed text-[#0B3B60] dark:text-sky-300">
+                        <p class="mt-4 text-base font-medium leading-relaxed text-brand-navy dark:text-sky-300">
                             {{ $post->excerpt }}
                         </p>
 
@@ -85,8 +85,8 @@
                             <ul class="mt-4 space-y-3">
                                 @foreach($relatedPosts as $related)
                                     <li>
-                                        <a href="{{ route('insights.show', $related->slug) }}" class="block rounded-lg border border-slate-200/80 p-3 hover:border-[#14B8A6] dark:border-zinc-800">
-                                            <span class="text-[11px] font-bold uppercase tracking-wider text-[#14B8A6]">{{ $related->category }}</span>
+                                        <a href="{{ route('insights.show', $related->slug) }}" class="block rounded-lg border border-slate-200/80 p-3 hover:border-brand-teal dark:border-zinc-800">
+                                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">{{ $related->category }}</span>
                                             <div class="mt-1 text-sm font-medium">{{ $related->title }}</div>
                                         </a>
                                     </li>

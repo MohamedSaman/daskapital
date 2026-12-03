@@ -41,12 +41,12 @@
         <div class="flex flex-col leading-none whitespace-nowrap">
             <div class="flex items-baseline gap-1.5 text-lg sm:text-[21px] font-bold tracking-tight">
                 <span @class([
-                    'text-[#0B3B60]' => $forceLight,
-                    'text-[#0B3B60] dark:text-sky-300' => ! $forceLight,
+                    'text-brand-navy' => $forceLight,
+                    'text-brand-navy dark:text-sky-300' => ! $forceLight,
                 ])>Kapital</span>
                 <span @class([
-                    'text-[#14B8A6]' => $forceLight,
-                    'text-[#14B8A6] dark:text-teal-400' => ! $forceLight,
+                    'text-brand-teal' => $forceLight,
+                    'text-brand-teal dark:text-teal-400' => ! $forceLight,
                 ])>PNG</span>
             </div>
             <span @class([

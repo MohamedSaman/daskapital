@@ -22,9 +22,9 @@
     <section class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-[#14B8A6]">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-brand-teal">Home</a>
                 <span class="mx-2">/</span>
-                <a href="{{ route('sectors.index') }}" class="hover:text-[#14B8A6]">Industries</a>
+                <a href="{{ route('sectors.index') }}" class="hover:text-brand-teal">Industries</a>
                 <span class="mx-2">/</span>
                 <span class="font-semibold text-slate-900 dark:text-white">{{ $sector['name'] }}</span>
             </nav>
@@ -42,7 +42,7 @@
                                 :priority="true"
                                 class="h-full w-full object-cover"
                             />
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B3B60]/95 via-[#0B3B60]/45 to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/45 to-transparent"></div>
                             <div class="absolute bottom-5 left-6 right-6 text-white">
                                 <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">KPI Focus &middot; {{ $sector['kpiFocus'] }}</span>
                                 <h1 class="mt-1 font-serif text-3xl font-medium sm:text-4xl">{{ $sector['name'] }}</h1>
@@ -50,13 +50,13 @@
                         </div>
 
                         <div class="p-6 sm:p-9">
-                            <p class="text-lg font-medium text-[#0B3B60] dark:text-sky-300">{{ $sector['description'] }}</p>
+                            <p class="text-lg font-medium text-brand-navy dark:text-sky-300">{{ $sector['description'] }}</p>
 
                             <h2 class="mt-8 font-serif text-2xl font-medium">Key Challenges We Solve</h2>
                             <ul class="mt-4 space-y-3">
                                 @foreach($sector['painPoints'] as $point)
                                     <li class="flex items-start gap-2.5 text-sm">
-                                        <x-icon name="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]" />
+                                        <x-icon name="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
                                         <span class="text-slate-600 dark:text-zinc-400">{{ $point }}</span>
                                     </li>
                                 @endforeach
@@ -65,8 +65,8 @@
                             <h2 class="mt-10 font-serif text-2xl font-medium">Recommended Services for This Sector</h2>
                             <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 @foreach($services as $service)
-                                    <a href="{{ route('services.show', $service['slug']) }}" class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 transition-colors hover:border-[#14B8A6] dark:border-zinc-800 dark:bg-zinc-950">
-                                        <span class="text-xs font-bold text-[#14B8A6]">{{ $service['code'] }}</span>
+                                    <a href="{{ route('services.show', $service['slug']) }}" class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 transition-colors hover:border-brand-teal dark:border-zinc-800 dark:bg-zinc-950">
+                                        <span class="text-xs font-bold text-brand-teal">{{ $service['code'] }}</span>
                                         <h3 class="mt-1 font-serif text-base font-semibold">{{ $service['shortTitle'] }}</h3>
                                         <p class="mt-1 text-xs text-slate-600 dark:text-zinc-400">{{ $service['badge'] }}</p>
                                     </a>
@@ -84,9 +84,9 @@
                         <ul class="mt-4 space-y-2">
                             @foreach($otherSectors as $other)
                                 <li>
-                                    <a href="{{ route('sectors.show', $other['slug']) }}" class="flex items-center justify-between rounded-lg border border-slate-200/80 p-3 text-xs font-medium hover:border-[#14B8A6] dark:border-zinc-800">
+                                    <a href="{{ route('sectors.show', $other['slug']) }}" class="flex items-center justify-between rounded-lg border border-slate-200/80 p-3 text-xs font-medium hover:border-brand-teal dark:border-zinc-800">
                                         <span>{{ $other['name'] }}</span>
-                                        <x-icon name="chevron-right" class="h-4 w-4 text-[#14B8A6]" />
+                                        <x-icon name="chevron-right" class="h-4 w-4 text-brand-teal" />
                                     </a>
                                 </li>
                             @endforeach

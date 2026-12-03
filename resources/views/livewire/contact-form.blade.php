@@ -1,8 +1,8 @@
 <div class="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#14B8A6]">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
         Direct Consultation Form
     </span>
-    <h2 class="mt-1 font-serif text-2xl font-medium text-[#0B3B60] dark:text-white">
+    <h2 class="mt-1 font-serif text-2xl font-medium text-brand-navy dark:text-white">
         Request a Discovery Assessment
     </h2>
     <p class="mt-1.5 text-sm text-slate-600 dark:text-zinc-400">
@@ -10,8 +10,8 @@
     </p>
 
     @if($submitted)
-        <div role="status" aria-live="polite" class="mt-6 rounded-xl border border-[#14B8A6]/30 bg-[#14B8A6]/5 p-6 text-center dark:border-teal-400/25 dark:bg-teal-950/20">
-            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-500/15 text-[#14B8A6]">
+        <div role="status" aria-live="polite" class="mt-6 rounded-xl border border-brand-teal/30 bg-brand-teal/5 p-6 text-center dark:border-teal-400/25 dark:bg-teal-950/20">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-500/15 text-brand-teal">
                 <x-icon name="check" class="h-6 w-6" />
             </div>
             <h3 class="mt-4 font-serif text-xl font-medium">
@@ -24,7 +24,7 @@
             <button
                 type="button"
                 wire:click="resetInquiryForm"
-                class="mt-5 rounded-lg bg-[#0B3B60] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950"
+                class="mt-5 rounded-lg bg-brand-navy px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-navy-dark cursor-pointer dark:bg-teal-400 dark:text-zinc-950"
             >
                 Send Another Inquiry
             </button>

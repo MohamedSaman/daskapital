@@ -20,14 +20,14 @@
     <section class="border-b border-slate-200 bg-white py-16 sm:py-20 dark:border-zinc-800 dark:bg-zinc-900/30">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-[#14B8A6]">Home</a>
+                <a href="{{ route('home') }}" class="hover:text-brand-teal">Home</a>
                 <span class="mx-2">/</span>
                 <span class="font-semibold text-slate-900 dark:text-white">About DAS KAPITAL LIMITED</span>
             </nav>
 
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                         About Our Firm
                     </span>
                     <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
@@ -47,12 +47,12 @@
                 </div>
 
                 <div class="flex flex-col gap-5 lg:col-span-5">
-                    <div class="rounded-2xl border border-[#0B3B60]/15 bg-[#0B3B60] p-6 text-white sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
+                    <div class="rounded-2xl border border-brand-navy/15 bg-brand-navy p-6 text-white sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
                         <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-300">Our Mission</span>
                         <p class="mt-3 font-serif text-lg leading-relaxed">&ldquo;{{ \App\Data\CorporateProfile::MISSION }}&rdquo;</p>
                     </div>
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">Our Vision</span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">Our Vision</span>
                         <p class="mt-3 font-serif text-lg leading-relaxed">&ldquo;{{ \App\Data\CorporateProfile::VISION }}&rdquo;</p>
                     </div>
                 </div>
@@ -66,7 +66,7 @@
             <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 @foreach($whyChooseUs as $reason)
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B3B60]/10 text-[#0B3B60] dark:bg-teal-400/15 dark:text-teal-300">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy dark:bg-teal-400/15 dark:text-teal-300">
                             <x-icon :name="$reason['icon']" class="h-5 w-5" />
                         </div>
                         <h3 class="mt-4 font-serif text-lg font-semibold">{{ $reason['title'] }}</h3>
@@ -80,7 +80,7 @@
                 <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     @foreach($howWeWork as $step)
                         <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
-                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#14B8A6]/15 text-xs font-bold text-[#14B8A6]">{{ $step['step'] }}</span>
+                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-brand-teal/15 text-xs font-bold text-brand-teal">{{ $step['step'] }}</span>
                             <h3 class="mt-3 font-serif text-base font-semibold">{{ $step['title'] }}</h3>
                             <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">{{ $step['description'] }}</p>
                         </div>

@@ -3,7 +3,7 @@
         {{-- Admin Top Bar --}}
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6 dark:border-zinc-800">
             <div>
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
                     MySQL Backend &middot; kapital
                 </span>
                 <h1 class="mt-1 font-serif text-3xl font-medium">
@@ -17,7 +17,7 @@
                 </a>
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
-                    <button type="submit" class="rounded-lg bg-[#0B3B60] px-4 py-2 text-xs font-semibold text-white hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
+                    <button type="submit" class="rounded-lg bg-brand-navy px-4 py-2 text-xs font-semibold text-white hover:bg-brand-navy-dark cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
                         Sign Out
                     </button>
                 </form>
@@ -32,7 +32,7 @@
             </div>
             <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                 <span class="text-xs text-slate-500 dark:text-zinc-400">New Leads</span>
-                <div class="mt-1 text-2xl font-bold text-[#14B8A6]">{{ $stats['newInquiries'] }}</div>
+                <div class="mt-1 text-2xl font-bold text-brand-teal">{{ $stats['newInquiries'] }}</div>
             </div>
             <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                 <span class="text-xs text-slate-500 dark:text-zinc-400">Published Insights</span>
@@ -45,7 +45,7 @@
         </div>
 
         @if($flashMessage !== '')
-            <div role="status" aria-live="polite" class="mt-6 rounded-xl border border-[#14B8A6]/40 bg-[#14B8A6]/10 px-4 py-3 text-xs font-semibold text-[#0B3B60] dark:text-teal-300">
+            <div role="status" aria-live="polite" class="mt-6 rounded-xl border border-brand-teal/40 bg-brand-teal/10 px-4 py-3 text-xs font-semibold text-brand-navy dark:text-teal-300">
                 {{ $flashMessage }}
             </div>
         @endif
@@ -63,7 +63,7 @@
                     wire:click="setTab('{{ $tabKey }}')"
                     @class([
                         'rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer',
-                        'bg-[#0B3B60] text-white dark:bg-teal-400 dark:text-zinc-950' => $activeTab === $tabKey,
+                        'bg-brand-navy text-white dark:bg-teal-400 dark:text-zinc-950' => $activeTab === $tabKey,
                         'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 dark:bg-zinc-900 dark:text-zinc-300 dark:border-zinc-800' => $activeTab !== $tabKey,
                     ])
                 >
@@ -110,7 +110,7 @@
                                     <div class="text-xs text-slate-500 dark:text-zinc-400">{{ $inq->service_topic }} &middot; {{ $inq->email }}</div>
                                 </div>
                                 <div class="text-right">
-                                    <span class="inline-block rounded-full bg-[#14B8A6]/15 px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#14B8A6]">
+                                    <span class="inline-block rounded-full bg-brand-teal/15 px-2.5 py-0.5 text-[11px] font-bold uppercase text-brand-teal">
                                         {{ $inq->status }}
                                     </span>
                                     <div class="mt-1 text-[11px] text-slate-400">{{ $inq->created_at?->diffForHumans() }}</div>
@@ -137,7 +137,7 @@
                             @if(!empty($this->selectedInquiry->blueprint_config))
                                 <div>
                                     <dt class="font-bold text-slate-500">Solution Builder Blueprint:</dt>
-                                    <dd class="mt-1 rounded bg-[#14B8A6]/10 p-2 text-[11px]">
+                                    <dd class="mt-1 rounded bg-brand-teal/10 p-2 text-[11px]">
                                         {{ $this->selectedInquiry->blueprint_config['tierLabel'] ?? '' }} &middot;
                                         {{ $this->selectedInquiry->blueprint_config['cadenceLabel'] ?? '' }} &middot;
                                         {{ $this->selectedInquiry->blueprint_config['aiName'] ?? '' }} &middot;
@@ -162,7 +162,7 @@
                                 <label for="inq-notes" class="mb-1 block text-xs font-medium">Internal Notes</label>
                                 <textarea id="inq-notes" rows="3" wire:model="selectedInquiryNotes" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs dark:border-zinc-700 dark:bg-zinc-950"></textarea>
                             </div>
-                            <button type="submit" class="rounded-lg bg-[#0B3B60] px-4 py-2 text-xs font-semibold text-white cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
+                            <button type="submit" class="rounded-lg bg-brand-navy px-4 py-2 text-xs font-semibold text-white cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
                                 Save Lead Update
                             </button>
                         </form>
@@ -181,7 +181,7 @@
                 <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-900/90">
                     <div class="flex items-center justify-between">
                         <h2 class="font-serif text-lg font-medium">Published &amp; Draft Insights</h2>
-                        <button type="button" wire:click="newPost" class="rounded-lg bg-[#14B8A6] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer">
+                        <button type="button" wire:click="newPost" class="rounded-lg bg-brand-teal px-3 py-1.5 text-xs font-semibold text-white cursor-pointer">
                             + New Post
                         </button>
                     </div>
@@ -189,7 +189,7 @@
                         @foreach($this->posts as $post)
                             <div class="flex items-start justify-between gap-3 py-3">
                                 <button type="button" wire:click="editPost({{ $post->id }})" class="text-left cursor-pointer">
-                                    <div class="text-sm font-semibold hover:text-[#14B8A6]">{{ $post->title }}</div>
+                                    <div class="text-sm font-semibold hover:text-brand-teal">{{ $post->title }}</div>
                                     <div class="mt-0.5 text-[11px] text-slate-500">{{ $post->category }} &middot; {{ $post->is_published ? 'Published' : 'Draft' }}</div>
                                 </button>
                                 <button type="button" wire:click="deletePost({{ $post->id }})" wire:confirm="Delete this article?" class="text-xs text-rose-600 hover:underline cursor-pointer">
@@ -250,10 +250,10 @@
 
                         <div class="flex items-center justify-between pt-2">
                             <label class="inline-flex items-center gap-2">
-                                <input type="checkbox" wire:model="postPublished" class="h-4 w-4 accent-[#14B8A6]">
+                                <input type="checkbox" wire:model="postPublished" class="h-4 w-4 accent-brand-teal">
                                 <span>Publish immediately</span>
                             </label>
-                            <button type="submit" class="rounded-lg bg-[#0B3B60] px-5 py-2.5 text-xs font-semibold text-white cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
+                            <button type="submit" class="rounded-lg bg-brand-navy px-5 py-2.5 text-xs font-semibold text-white cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
                                 Save Article
                             </button>
                         </div>
@@ -326,7 +326,7 @@
                                 <label for="svc-seo-desc" class="mb-1 block font-medium">SEO Description</label>
                                 <textarea id="svc-seo-desc" rows="3" wire:model="serviceSeoDescription" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 dark:border-zinc-700 dark:bg-zinc-950"></textarea>
                             </div>
-                            <button type="submit" class="rounded-lg bg-[#0B3B60] px-5 py-2.5 text-xs font-semibold text-white cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
+                            <button type="submit" class="rounded-lg bg-brand-navy px-5 py-2.5 text-xs font-semibold text-white cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
                                 Update Service
                             </button>
                         </form>
@@ -366,7 +366,7 @@
                         <label for="set-vision" class="mb-1 block font-medium">Vision Statement</label>
                         <textarea id="set-vision" rows="3" wire:model="settingVision" required class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 dark:border-zinc-700 dark:bg-zinc-950"></textarea>
                     </div>
-                    <button type="submit" class="rounded-lg bg-[#0B3B60] px-5 py-2.5 text-xs font-semibold text-white cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
+                    <button type="submit" class="rounded-lg bg-brand-navy px-5 py-2.5 text-xs font-semibold text-white cursor-pointer dark:bg-teal-400 dark:text-zinc-950">
                         Save Corporate Settings
                     </button>
                 </form>

@@ -61,7 +61,7 @@
 </head>
 <body class="min-h-screen bg-[#F8FAFC] text-slate-900 transition-colors duration-300 selection:bg-teal-500/20 selection:text-teal-700 dark:bg-zinc-950 dark:text-zinc-100">
     {{-- Skip link for keyboard accessibility --}}
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#0B3B60] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
         Skip to main content
     </a>
 
@@ -83,7 +83,7 @@
         class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/90 backdrop-blur-md transition-colors dark:border-zinc-800/90 dark:bg-zinc-950/90"
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}" class="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14B8A6] rounded-md">
+            <a href="{{ route('home') }}" class="shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal rounded-md">
                 <x-dual-brand-logo :showCorporateMark="false" />
             </a>
 
@@ -95,8 +95,8 @@
                         @if($isActive) aria-current="page" @endif
                         @class([
                             'relative py-1 transition-colors',
-                            'text-[#0B3B60] dark:text-teal-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-[#14B8A6]' => $isActive,
-                            'text-slate-600 hover:text-[#0B3B60] dark:text-zinc-300 dark:hover:text-teal-300' => ! $isActive,
+                            'text-brand-navy dark:text-teal-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-teal' => $isActive,
+                            'text-slate-600 hover:text-brand-navy dark:text-zinc-300 dark:hover:text-teal-300' => ! $isActive,
                         ])
                     >
                         {{ $item['label'] }}
@@ -120,14 +120,14 @@
                     onclick="window.openNativeModal('profile-dialog')"
                     class="hidden items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 sm:inline-flex cursor-pointer dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
                 >
-                    <x-icon name="file-text" class="h-3.5 w-3.5 text-[#14B8A6]" />
+                    <x-icon name="file-text" class="h-3.5 w-3.5 text-brand-teal" />
                     <span>Profile</span>
                 </button>
 
                 <button
                     type="button"
                     onclick="window.openConsultationModal('Cloud Bookkeeping & Xero Discovery')"
-                    class="hidden rounded-lg bg-[#0B3B60] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#082d4a] sm:inline-flex cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
+                    class="hidden rounded-lg bg-brand-navy px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-navy-dark sm:inline-flex cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
                 >
                     Get Started
                 </button>
@@ -162,8 +162,8 @@
                         @if($isActive) aria-current="page" @endif
                         @class([
                             'py-1.5 transition-colors',
-                            'font-semibold text-[#14B8A6]' => $isActive,
-                            'hover:text-[#14B8A6]' => ! $isActive,
+                            'font-semibold text-brand-teal' => $isActive,
+                            'hover:text-brand-teal' => ! $isActive,
                         ])
                     >
                         {{ $item['mobileLabel'] }}
@@ -181,7 +181,7 @@
                     <button
                         type="button"
                         @click="mobileOpen = false; window.openConsultationModal('Cloud Bookkeeping & Xero Discovery')"
-                        class="flex-1 rounded-lg bg-[#0B3B60] py-2.5 text-xs font-semibold text-white cursor-pointer"
+                        class="flex-1 rounded-lg bg-brand-navy py-2.5 text-xs font-semibold text-white cursor-pointer"
                     >
                         Book Consultation
                     </button>
@@ -203,9 +203,9 @@
             <div class="space-y-2 text-left sm:text-right leading-relaxed">
                 <div class="flex flex-wrap gap-x-5 gap-y-1 sm:justify-end text-xs font-medium text-slate-600 dark:text-zinc-400">
                     @foreach($navItems as $item)
-                        <a href="{{ route($item['route']) }}" class="hover:text-[#0B3B60] dark:hover:text-teal-300">{{ $item['label'] }}</a>
+                        <a href="{{ route($item['route']) }}" class="hover:text-brand-navy dark:hover:text-teal-300">{{ $item['label'] }}</a>
                     @endforeach
-                    <a href="{{ route('sitemap') }}" class="hover:text-[#0B3B60] dark:hover:text-teal-300">Sitemap</a>
+                    <a href="{{ route('sitemap') }}" class="hover:text-brand-navy dark:hover:text-teal-300">Sitemap</a>
                 </div>
                 <p class="font-semibold text-slate-700 dark:text-zinc-300">
                     DAS KAPITAL LIMITED &middot; {{ \App\Data\CorporateProfile::ADDRESS }}
@@ -230,7 +230,7 @@
                 <h2 id="profile-doc-title" class="mt-3 font-serif text-2xl font-medium">
                     DAS KAPITAL LIMITED &mdash; Business Profile
                 </h2>
-                <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-[#14B8A6]">
+                <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-brand-teal">
                     Cloud Bookkeeping &middot; AI-Powered Financial Analytics
                 </p>
             </div>
@@ -258,7 +258,7 @@
                 {{ \App\Data\CorporateProfile::VISION }}
             </p>
             <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-                <div class="mb-2 text-xs font-bold uppercase tracking-wider text-[#0B3B60] dark:text-teal-300">
+                <div class="mb-2 text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-teal-300">
                     Port Moresby Contact Details
                 </div>
                 <ul class="space-y-1 text-xs">
@@ -281,7 +281,7 @@
             <button
                 type="button"
                 onclick="window.closeNativeModal('profile-dialog'); window.openConsultationModal('Business Profile & Service Consultation');"
-                class="inline-flex items-center gap-1.5 rounded-lg bg-[#14B8A6] px-4 py-2.5 text-xs font-semibold text-white hover:bg-teal-600 cursor-pointer"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-brand-teal px-4 py-2.5 text-xs font-semibold text-white hover:bg-teal-600 cursor-pointer"
             >
                 <x-icon name="send" class="h-3.5 w-3.5" />
                 <span>Contact DAS KAPITAL LIMITED</span>

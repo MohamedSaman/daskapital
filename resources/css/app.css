@@ -31,8 +31,11 @@
 @theme {
     --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-    --color-brand-navy: #0B3B60;
-    --color-brand-teal: #14B8A6;
+    /* Brand colours measured from the client's logo. */
+    --color-brand-navy: #123B5C;
+    --color-brand-navy-dark: #0D2D47; /* hover state for navy fills */
+    --color-brand-teal: #22B7A7; /* fills, borders, icons, text on navy/dark */
+    --color-brand-teal-deep: #0F7F74; /* teal text and links on light backgrounds */
 }
 
 :root {
