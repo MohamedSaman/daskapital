@@ -132,7 +132,7 @@
                 <button
                     type="button"
                     onclick="window.openConsultationModal('AI Financial Analytics Demo & Assessment')"
-                    class="mt-5 inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand-teal px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-600 sm:mt-0 cursor-pointer"
+                    class="mt-5 inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand-teal px-6 py-3 text-sm font-semibold text-brand-navy transition-colors hover:brightness-110 sm:mt-0 cursor-pointer"
                 >
                     <span>Book AI Analytics Demo</span>
                     <x-icon name="arrow-up-right" class="h-4 w-4" />

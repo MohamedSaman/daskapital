@@ -181,7 +181,7 @@
                 <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-900/90">
                     <div class="flex items-center justify-between">
                         <h2 class="font-serif text-lg font-medium">Published &amp; Draft Insights</h2>
-                        <button type="button" wire:click="newPost" class="rounded-lg bg-brand-teal px-3 py-1.5 text-xs font-semibold text-white cursor-pointer">
+                        <button type="button" wire:click="newPost" class="rounded-lg bg-brand-teal px-3 py-1.5 text-xs font-semibold text-brand-navy hover:brightness-110 cursor-pointer">
                             + New Post
                         </button>
                     </div>
