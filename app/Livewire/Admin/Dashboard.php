@@ -201,6 +201,12 @@ class Dashboard extends Component
             'postPublished' => ['boolean'],
         ]);
 
+        // Keep the original publish date when a published article is edited;
+        // set it only when publishing for the first time. Drafts have none.
+        $existingPublishedAt = $this->editingPostId
+            ? Post::whereKey($this->editingPostId)->value('published_at')
+            : null;
+
         $post = Post::updateOrCreate(
             ['id' => $this->editingPostId],
             [
@@ -213,7 +219,7 @@ class Dashboard extends Component
                 'seo_description' => $validated['postSeoDescription'] ?: Str::limit($validated['postExcerpt'], 155),
                 'read_minutes' => $validated['postReadMinutes'],
                 'is_published' => $validated['postPublished'],
-                'published_at' => $validated['postPublished'] ? now() : null,
+                'published_at' => $validated['postPublished'] ? ($existingPublishedAt ?? now()) : null,
             ]
         );
 
