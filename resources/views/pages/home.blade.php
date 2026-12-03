@@ -87,7 +87,7 @@
 
                     <h1 class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]">
                         Smarter Numbers. Stronger Business.
-                        <span class="text-brand-teal dark:text-teal-400">Built for Papua New Guinea.</span>
+                        <span class="text-brand-teal-deep dark:text-teal-400">Built for Papua New Guinea.</span>
                     </h1>
 
                     <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-zinc-400">
@@ -127,7 +127,7 @@
                             </div>
                         </div>
                         <div>
-                            <div class="text-lg font-bold text-brand-teal sm:text-2xl">
+                            <div class="text-lg font-bold text-brand-teal-deep dark:text-brand-teal sm:text-2xl">
                                 AI-Aided
                             </div>
                             <div class="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
@@ -186,7 +186,7 @@
                                 </div>
                                 <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
                                     <span class="text-xs text-slate-600 dark:text-zinc-400">GST &amp; Statutory Status</span>
-                                    <div class="mt-1 text-lg font-bold text-brand-teal">Reconciled</div>
+                                    <div class="mt-1 text-lg font-bold text-brand-teal-deep dark:text-brand-teal">Reconciled</div>
                                     <span class="text-[11px] text-slate-600 dark:text-zinc-400">Zero uncoded bank lines</span>
                                 </div>
                             </div>
@@ -238,7 +238,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         About DAS KAPITAL LIMITED
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -307,7 +307,7 @@
                     </div>
 
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                             Our Vision
                         </span>
                         <p class="mt-3 font-serif text-lg leading-relaxed sm:text-xl">
@@ -326,7 +326,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         Our Services
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -363,7 +363,7 @@
                                 </div>
                                 <div>
                                     <span
-                                        :class="activeService === '{{ $service['id'] }}' ? 'text-teal-300' : 'text-brand-teal'"
+                                        :class="activeService === '{{ $service['id'] }}' ? 'text-teal-300' : 'text-brand-teal-deep dark:text-brand-teal'"
                                         class="text-[11px] font-bold tracking-widest"
                                     >
                                         {{ $service['code'] }}
@@ -474,7 +474,7 @@
     <section id="sectors" class="py-20" x-data="{ activeSector: '{{ $sectors[0]['id'] }}' }">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                     Who We Serve
                 </span>
                 <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -537,7 +537,7 @@
                             </div>
                             <div class="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-7 md:col-span-8">
                                 <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-brand-teal">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">
                                         Sector Focus &middot; {{ $sector['kpiFocus'] }}
                                     </span>
                                     <h3 class="mt-1 font-serif text-xl font-medium">
@@ -569,7 +569,7 @@
             {{-- Why Choose DAS KAPITAL LIMITED --}}
             <div class="mt-20">
                 <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         Why Choose DAS KAPITAL LIMITED
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -597,7 +597,7 @@
             {{-- How We Work — 5-Step Process --}}
             <div id="process" class="mt-20">
                 <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         How We Work
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -608,7 +608,7 @@
                 <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     @foreach($howWeWork as $item)
                         <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-teal/15 text-xs font-bold text-brand-teal">
+                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-teal/15 text-xs font-bold text-brand-navy dark:text-brand-teal">
                                 {{ $item['step'] }}
                             </span>
                             <h3 class="mt-4 font-serif text-base font-semibold">
@@ -625,7 +625,7 @@
             {{-- SEO FAQ Accordion (Native <details>) --}}
             <div class="mt-20">
                 <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         Frequently Asked Questions
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -638,7 +638,7 @@
                         <details class="group rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-semibold">
                                 <span>{{ $faq['q'] }}</span>
-                                <span class="shrink-0 text-brand-teal transition-transform group-open:rotate-45">+</span>
+                                <span class="shrink-0 text-brand-teal-deep dark:text-brand-teal transition-transform group-open:rotate-45">+</span>
                             </summary>
                             <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
                                 {{ $faq['a'] }}

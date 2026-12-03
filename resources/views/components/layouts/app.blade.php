@@ -162,7 +162,7 @@
                         @if($isActive) aria-current="page" @endif
                         @class([
                             'py-1.5 transition-colors',
-                            'font-semibold text-brand-teal' => $isActive,
+                            'font-semibold text-brand-teal-deep dark:text-brand-teal' => $isActive,
                             'hover:text-brand-teal' => ! $isActive,
                         ])
                     >
@@ -230,7 +230,7 @@
                 <h2 id="profile-doc-title" class="mt-3 font-serif text-2xl font-medium">
                     DAS KAPITAL LIMITED &mdash; Business Profile
                 </h2>
-                <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-brand-teal">
+                <p class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">
                     Cloud Bookkeeping &middot; AI-Powered Financial Analytics
                 </p>
             </div>

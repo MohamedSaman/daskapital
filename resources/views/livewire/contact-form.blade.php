@@ -1,5 +1,5 @@
 <div class="rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
+    <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal-deep dark:text-brand-teal">
         Direct Consultation Form
     </span>
     <h2 class="mt-1 font-serif text-2xl font-medium text-brand-navy dark:text-white">

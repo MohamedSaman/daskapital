@@ -27,7 +27,7 @@
 
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         About Our Firm
                     </span>
                     <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
@@ -52,7 +52,7 @@
                         <p class="mt-3 font-serif text-lg leading-relaxed">&ldquo;{{ \App\Data\CorporateProfile::MISSION }}&rdquo;</p>
                     </div>
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">Our Vision</span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Our Vision</span>
                         <p class="mt-3 font-serif text-lg leading-relaxed">&ldquo;{{ \App\Data\CorporateProfile::VISION }}&rdquo;</p>
                     </div>
                 </div>
@@ -80,7 +80,7 @@
                 <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     @foreach($howWeWork as $step)
                         <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
-                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-brand-teal/15 text-xs font-bold text-brand-teal">{{ $step['step'] }}</span>
+                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-brand-teal/15 text-xs font-bold text-brand-navy dark:text-brand-teal">{{ $step['step'] }}</span>
                             <h3 class="mt-3 font-serif text-base font-semibold">{{ $step['title'] }}</h3>
                             <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">{{ $step['description'] }}</p>
                         </div>

@@ -7,7 +7,7 @@
 >
     <div class="flex items-start justify-between gap-4 border-b border-slate-200 pb-4 dark:border-zinc-800">
         <div>
-            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal-deep dark:text-brand-teal">
                 Port Moresby Advisory Desk
             </span>
             <h2 id="inquiry-title" class="mt-1 font-serif text-2xl font-medium">

@@ -49,7 +49,7 @@
 
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         Our Delivery Methodology
                     </span>
                     <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
@@ -99,7 +99,7 @@
                                 {{ $step['step'] }}
                             </span>
                             <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal">{{ $meta['timeline'] }}</span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">{{ $meta['timeline'] }}</span>
                                 <h2 class="font-serif text-xl font-semibold">{{ $step['title'] }}</h2>
                             </div>
                         </div>

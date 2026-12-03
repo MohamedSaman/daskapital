@@ -6,7 +6,7 @@
     <section class="py-20">
         <div class="mx-auto max-w-md px-4">
             <div class="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/90">
-                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-teal-deep dark:text-brand-teal">
                     DAS KAPITAL LIMITED &middot; Backend
                 </span>
                 <h1 class="mt-2 font-serif text-2xl font-medium text-brand-navy dark:text-white">

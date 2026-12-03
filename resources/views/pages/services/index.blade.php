@@ -26,7 +26,7 @@
             </nav>
 
             <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">Our Services</span>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Our Services</span>
                 <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
                     Cloud Accounting &amp; AI Financial Analytics Suite
                 </h1>

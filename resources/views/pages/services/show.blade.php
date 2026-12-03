@@ -104,7 +104,7 @@
                                     <details class="group rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950" open>
                                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-semibold">
                                             <span>{{ $faq['q'] }}</span>
-                                            <span class="text-brand-teal">+</span>
+                                            <span class="text-brand-teal-deep dark:text-brand-teal">+</span>
                                         </summary>
                                         <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{{ $faq['a'] }}</p>
                                     </details>

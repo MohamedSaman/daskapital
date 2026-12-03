@@ -3,7 +3,7 @@
         {{-- Admin Top Bar --}}
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6 dark:border-zinc-800">
             <div>
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                     MySQL Backend &middot; kapital
                 </span>
                 <h1 class="mt-1 font-serif text-3xl font-medium">
@@ -32,7 +32,7 @@
             </div>
             <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                 <span class="text-xs text-slate-500 dark:text-zinc-400">New Leads</span>
-                <div class="mt-1 text-2xl font-bold text-brand-teal">{{ $stats['newInquiries'] }}</div>
+                <div class="mt-1 text-2xl font-bold text-brand-teal-deep dark:text-brand-teal">{{ $stats['newInquiries'] }}</div>
             </div>
             <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                 <span class="text-xs text-slate-500 dark:text-zinc-400">Published Insights</span>
@@ -110,7 +110,7 @@
                                     <div class="text-xs text-slate-500 dark:text-zinc-400">{{ $inq->service_topic }} &middot; {{ $inq->email }}</div>
                                 </div>
                                 <div class="text-right">
-                                    <span class="inline-block rounded-full bg-brand-teal/15 px-2.5 py-0.5 text-[11px] font-bold uppercase text-brand-teal">
+                                    <span class="inline-block rounded-full bg-brand-teal/15 px-2.5 py-0.5 text-[11px] font-bold uppercase text-brand-navy dark:text-brand-teal">
                                         {{ $inq->status }}
                                     </span>
                                     <div class="mt-1 text-[11px] text-slate-400">{{ $inq->created_at?->diffForHumans() }}</div>

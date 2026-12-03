@@ -28,7 +28,7 @@
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-5 space-y-6">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal">Port Moresby Advisory Desk</span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Port Moresby Advisory Desk</span>
                         <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight">
                             Talk to DAS KAPITAL LIMITED
                         </h1>
