@@ -131,13 +131,18 @@
         </label>
         <select
             id="{{ $idPrefix }}-sector"
+            required
             wire:model="sector"
+            @error('sector') aria-invalid="true" aria-describedby="{{ $idPrefix }}-sector-error" @enderror
             class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
         >
             @foreach($this->sectorOptions as $sec)
                 <option value="{{ $sec['name'] }}">{{ $sec['name'] }}</option>
             @endforeach
         </select>
+        @error('sector')
+            <p id="{{ $idPrefix }}-sector-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+        @enderror
     </div>
 
     <div>
@@ -150,8 +155,12 @@
             enterkeyhint="done"
             placeholder="Let us know if you already use Xero or need migration from spreadsheets/legacy software..."
             wire:model.blur="message"
+            @error('message') aria-invalid="true" aria-describedby="{{ $idPrefix }}-message-error" @enderror
             class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
         ></textarea>
+        @error('message')
+            <p id="{{ $idPrefix }}-message-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+        @enderror
     </div>
 
     <div class="flex justify-end gap-3 pt-2">
