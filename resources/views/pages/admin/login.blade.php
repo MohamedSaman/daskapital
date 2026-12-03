@@ -34,7 +34,7 @@
                             autocorrect="off"
                             autocapitalize="none"
                             spellcheck="false"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
                         >
                         @error('email')
                             <p role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -51,7 +51,7 @@
                             name="password"
                             required
                             autocomplete="current-password"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
                         >
                     </div>
 

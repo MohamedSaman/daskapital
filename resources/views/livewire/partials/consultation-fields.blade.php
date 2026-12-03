@@ -22,7 +22,7 @@
             wire:model.blur="serviceTopic"
             enterkeyhint="next"
             @error('serviceTopic') aria-invalid="true" aria-describedby="{{ $idPrefix }}-topic-error" @enderror
-            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
         >
         @error('serviceTopic')
             <p id="{{ $idPrefix }}-topic-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -52,7 +52,7 @@
                 placeholder="Full Name"
                 wire:model.blur="fullName"
                 @error('fullName') aria-invalid="true" aria-describedby="{{ $idPrefix }}-full-name-error" @enderror
-                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
             >
             @error('fullName')
                 <p id="{{ $idPrefix }}-full-name-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -72,7 +72,7 @@
                 placeholder="Company Name"
                 wire:model.blur="businessName"
                 @error('businessName') aria-invalid="true" aria-describedby="{{ $idPrefix }}-business-name-error" @enderror
-                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
             >
             @error('businessName')
                 <p id="{{ $idPrefix }}-business-name-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -97,7 +97,7 @@
                 placeholder="you@company.com.pg"
                 wire:model.blur="email"
                 @error('email') aria-invalid="true" aria-describedby="{{ $idPrefix }}-email-error" @enderror
-                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
             >
             @error('email')
                 <p id="{{ $idPrefix }}-email-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -117,7 +117,7 @@
                 placeholder="+675 ..."
                 wire:model.blur="phone"
                 @error('phone') aria-invalid="true" aria-describedby="{{ $idPrefix }}-phone-error" @enderror
-                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
             >
             @error('phone')
                 <p id="{{ $idPrefix }}-phone-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
@@ -132,7 +132,7 @@
         <select
             id="{{ $idPrefix }}-sector"
             wire:model="sector"
-            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
         >
             @foreach($this->sectorOptions as $sec)
                 <option value="{{ $sec['name'] }}">{{ $sec['name'] }}</option>
@@ -150,7 +150,7 @@
             enterkeyhint="done"
             placeholder="Let us know if you already use Xero or need migration from spreadsheets/legacy software..."
             wire:model.blur="message"
-            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/30 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
         ></textarea>
     </div>
 
