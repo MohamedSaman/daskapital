@@ -7,10 +7,8 @@ use App\Models\Post;
 use App\Models\Sector;
 use App\Models\Service;
 use App\Models\SiteSetting;
-use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -18,15 +16,6 @@ class DatabaseSeeder extends Seeder
 
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@kapitalpng.com'],
-            [
-                'name' => 'DAS KAPITAL Admin',
-                'password' => Hash::make('KapitalAdmin2026!'),
-                'email_verified_at' => now(),
-            ]
-        );
-
         foreach (CorporateProfile::defaultServices() as $index => $item) {
             Service::updateOrCreate(
                 ['key' => $item['id']],

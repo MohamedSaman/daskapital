@@ -155,7 +155,7 @@ class WebsiteTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
         $this->get('/admin/login')->assertOk()->assertSee('Admin Sign In');
 
-        $admin = User::where('email', 'admin@kapitalpng.com')->firstOrFail();
+        $admin = User::factory()->create();
 
         $this->actingAs($admin)
             ->get('/admin')
