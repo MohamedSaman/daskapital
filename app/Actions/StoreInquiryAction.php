@@ -5,12 +5,18 @@ namespace App\Actions;
 use App\Data\CorporateProfile;
 use App\Mail\NewConsultationInquiry;
 use App\Models\Inquiry;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class StoreInquiryAction
 {
     /**
-     * Persist a consultation inquiry and send notification mail.
+     * Persist a consultation inquiry and queue the notification mail.
+     *
+     * The enquiry is saved first. A mail failure (queue unavailable, or the
+     * mail server failing while QUEUE_CONNECTION=sync sends inside the
+     * request) is logged and never reaches the visitor.
      *
      * @param  array<string, mixed>  $data
      */
@@ -30,8 +36,15 @@ class StoreInquiryAction
             'status' => 'new',
         ]);
 
-        $recipient = CorporateProfile::setting('email', config('daskapital.email'));
-        Mail::to($recipient)->send(new NewConsultationInquiry($inquiry));
+        try {
+            $recipient = CorporateProfile::setting('email', config('daskapital.email'));
+            Mail::to($recipient)->queue(new NewConsultationInquiry($inquiry));
+        } catch (Throwable $exception) {
+            Log::error('Enquiry saved but notification mail could not be sent or queued.', [
+                'inquiry_id' => $inquiry->id,
+                'error' => $exception->getMessage(),
+            ]);
+        }
 
         return $inquiry;
     }

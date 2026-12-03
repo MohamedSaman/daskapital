@@ -125,7 +125,7 @@ class WebsiteTest extends TestCase
             'source_page' => 'consultation-modal',
         ]);
 
-        Mail::assertSent(NewConsultationInquiry::class);
+        Mail::assertQueued(NewConsultationInquiry::class);
     }
 
     public function test_contact_form_validates_required_fields_and_blocks_honeypot(): void
