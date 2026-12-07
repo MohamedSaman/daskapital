@@ -86,9 +86,10 @@ class CorporateProfile
                 'title' => 'Cloud Bookkeeping Services',
                 'shortTitle' => 'Cloud Bookkeeping',
                 'icon' => 'cloud',
-                'image' => '/images/services/cloud-bookkeeping.webp',
-                'fallbackImage' => '/images/services/cloud-bookkeeping.jpg',
-                'imageAlt' => 'Cloud bookkeeping and Xero ledger reconciliation on laptop for PNG SMEs',
+                // No photo: the previous one showed US tax forms.
+                'image' => '',
+                'fallbackImage' => '',
+                'imageAlt' => '',
                 'tagline' => 'Accurate, up-to-date books maintained directly in your cloud accounting system, so you always know where your business stands.',
                 'badge' => 'Xero & Cloud Platforms',
                 'seoTitle' => 'Cloud Bookkeeping Services & Xero Experts in Papua New Guinea | DAS KAPITAL LIMITED',

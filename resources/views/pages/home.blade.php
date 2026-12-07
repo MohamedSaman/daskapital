@@ -49,21 +49,9 @@
     {{-- ------------------------------------------------------------------ --}}
     {{-- HERO SECTION WITH ATMOSPHERIC ARCHITECTURAL BACKGROUND IMAGE       --}}
     {{-- ------------------------------------------------------------------ --}}
-    <section id="top" class="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24">
-        <div class="pointer-events-none absolute inset-0">
-            <x-picture
-                webp="images/hero-architecture.webp"
-                fallback="images/hero-architecture.jpg"
-                alt="Modern corporate architecture and financial district"
-                width="1600"
-                height="1067"
-                :lazy="false"
-                class="h-full w-full object-cover object-center opacity-20"
-            />
-            <div class="absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/85 via-[#F8FAFC]/90 to-[#F8FAFC]"></div>
-        </div>
+    <section id="top" class="pt-12 pb-16 sm:pt-16 sm:pb-20">
 
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                 {{-- Hero Left Copy --}}
                 <div class="lg:col-span-7">
@@ -196,20 +184,9 @@
     </section>
 
     {{-- Closing --}}
-    <section id="contact" class="relative overflow-hidden py-16 text-white sm:py-20">
-        <div class="pointer-events-none absolute inset-0">
-            <x-picture
-                webp="images/contact-bg.webp"
-                fallback="images/contact-bg.jpg"
-                alt=""
-                width="1600"
-                height="1067"
-                class="h-full w-full object-cover object-center"
-            />
-            <div class="absolute inset-0 bg-brand-navy/92"></div>
-        </div>
+    <section id="contact" class="bg-brand-navy py-16 text-white sm:py-20">
 
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="max-w-3xl font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
                 Ready to move your bookkeeping to the cloud and put AI-aided insight behind your numbers?
             </h2>

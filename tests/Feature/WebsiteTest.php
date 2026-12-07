@@ -59,6 +59,19 @@ class WebsiteTest extends TestCase
         $this->assertStringNotContainsString('infinite', $css);
     }
 
+    public function test_tax_form_photo_and_home_photos_are_gone(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->get('/services/cloud-bookkeeping-png')->assertOk()
+            ->assertDontSee('cloud-bookkeeping.jpg', false)
+            ->assertDontSee('<picture', false);
+        $this->get('/')->assertOk()->assertDontSee('<picture', false);
+        $this->get('/services/ai-financial-analytics')->assertOk()->assertSee('images/services/ai-analytics.webp', false);
+
+        $this->assertFileDoesNotExist(public_path('images/services/cloud-bookkeeping.jpg'));
+    }
+
     public function test_public_pages_are_light_only_with_rules_instead_of_shadows(): void
     {
         $this->seed(DatabaseSeeder::class);
