@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="About Das Kapital Limited | Kapital PNG"
-    description="Kapital PNG is the cloud bookkeeping and analytics service of Das Kapital Limited, a Port Moresby consulting firm."
+    title="About Kapital PNG"
+    description="Kapital PNG is a Port Moresby firm providing cloud bookkeeping and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
     :canonical="route('about')"
 >
     @push('structured-data')
@@ -21,7 +21,7 @@
         <div class="mx-auto max-w-3xl px-4 sm:px-6">
             <x-page-header
                 title="About us"
-                intro="Kapital PNG is the cloud bookkeeping and analytics service of Das Kapital Limited, a Port Moresby consulting firm with a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
+                intro="Kapital PNG is a Port Moresby firm providing cloud bookkeeping and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
                 :crumbs="[['label' => 'About']]"
             />
 

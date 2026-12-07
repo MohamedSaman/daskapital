@@ -73,23 +73,50 @@ class WebsiteTest extends TestCase
         $this->assertFileDoesNotExist(public_path('images/services/cloud-bookkeeping.jpg'));
     }
 
-    public function test_kapital_png_leads_and_das_kapital_limited_is_the_legal_name(): void
+    public function test_kapital_png_is_the_only_visible_brand(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         $home = $this->get('/')->assertOk();
         $home->assertSee('<meta property="og:site_name" content="Kapital PNG">', false)
+            ->assertSee('<meta property="og:image" content="'.asset('images/logo-kapital-png.png').'">', false)
             ->assertSee('"name": "Kapital PNG"', false)
             ->assertSee('"legalName": "Das Kapital Limited"', false)
-            ->assertSee('A service of Das Kapital Limited', false);
+            ->assertSee('"logo": "'.asset('images/logo-kapital-png.png').'"', false)
+            ->assertSee('href="'.asset('favicon.ico').'"', false)
+            ->assertSee('href="'.asset('apple-touch-icon.png').'"', false)
+            ->assertDontSee('logo-das-kapital', false)
+            ->assertDontSee('A service of Das Kapital Limited', false);
 
-        foreach (['/', '/services', '/services/xero-setup-migration', '/industries', '/industries/agriculture-businesses-png', '/how-we-work', '/about', '/insights', '/contact'] as $url) {
+        $this->get('/about')->assertOk()->assertSee('<title>About Kapital PNG</title>', false);
+
+        // The legal entity is visible in exactly two places: the footer copyright and the privacy policy "Who we are" line.
+        $copyright = '&copy; '.date('Y').' Kapital PNG, a trading name of Das Kapital Limited';
+
+        foreach (['/', '/services', '/services/advisory-outsourced-support', '/industries', '/industries/agriculture-businesses-png', '/how-we-work', '/about', '/insights', '/insights/xero-cloud-bookkeeping-png-gst-compliance', '/insights/ai-aided-financial-analytics-for-png-business-owners', '/contact', '/book-assessment', '/privacy-policy'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
-            $this->assertMatchesRegularExpression('/<title>[^<]+\| Kapital PNG<\/title>/', $html, "{$url} title");
-            $this->assertStringNotContainsString('DAS KAPITAL LIMITED', $html, $url);
+            $this->assertStringNotContainsStringIgnoringCase('das kapital', $this->visibleText($html), $url);
+            $this->assertStringContainsString($copyright, $html, $url);
+
+            if ($url !== '/about') {
+                $this->assertMatchesRegularExpression('/<title>[^<]+\\| Kapital PNG<\\/title>/', $html, "{$url} title");
+            }
         }
 
-        $this->get('/about')->assertSee('Das Kapital Limited');
+        $this->get('/privacy-policy')->assertSee('This website is run by Das Kapital Limited', false);
+    }
+
+    /**
+     * Page text a visitor can see or a crawler shows, with the footer copyright,
+     * the privacy "Who we are" line and JSON-LD removed.
+     */
+    private function visibleText(string $html): string
+    {
+        $html = preg_replace('#<script\b[^>]*>.*?</script>#is', '', $html);
+        $html = str_replace(' a trading name of Das Kapital Limited', '', $html);
+        $html = str_replace('This website is run by Das Kapital Limited', '', $html);
+
+        return $html;
     }
 
     public function test_public_pages_are_light_only_with_rules_instead_of_shadows(): void
@@ -161,10 +188,10 @@ class WebsiteTest extends TestCase
             ->assertSee('Does this sound like your business?')
             ->assertSee('Reports in plain language')
             ->assertSee('Latest insights')
-            ->assertSee('<mark class="to-confirm">[To confirm: Xero partner badge, if Das Kapital is a Xero partner]</mark>', false)
+            ->assertSee('<mark class="to-confirm">[To confirm: Xero partner badge, if Kapital PNG is a Xero partner]</mark>', false)
             ->assertSee('<mark class="to-confirm">[To confirm: business email on daskapitalpng.com]</mark>', false)
             ->assertSee('href="mailto:daskapitalltd@gmail.com"', false)
-            ->assertSee('&copy; '.date('Y').' Das Kapital Limited', false);
+            ->assertSee('&copy; '.date('Y').' Kapital PNG, a trading name of Das Kapital Limited', false);
 
         $this->get('/contact')
             ->assertOk()

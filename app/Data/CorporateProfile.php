@@ -213,13 +213,13 @@ class CorporateProfile
                     'Financial planning, budgeting and forecasting',
                     'An outsourced finance function for growing businesses',
                     'Business performance reviews',
-                    "Access to Das Kapital Limited's wider services: tax, import and export, and business advisory",
+                    'Access to our wider services: tax, import and export, and business advisory',
                     'Advice on digital systems: technology choices, cybersecurity, and data and AI',
                 ],
                 'outcomes' => [],
                 'faqs' => [
                     ['q' => 'How is this different from bookkeeping?', 'a' => 'Bookkeeping keeps your records current. Advisory and outsourced support goes further: budgets, forecasts, reports for your board or donors, and advice on decisions.'],
-                    ['q' => 'Can you help with tax?', 'a' => "Yes, through Das Kapital Limited's wider tax and advisory services."],
+                    ['q' => 'Can you help with tax?', 'a' => 'Yes, through our wider tax and advisory services.'],
                     ['q' => 'Do you work with businesses outside Port Moresby?', 'a' => 'Yes. Because we work in the cloud, we can support businesses anywhere in Papua New Guinea.'],
                 ],
                 'related' => [
@@ -479,7 +479,7 @@ class CorporateProfile
     public static function whyChooseUs(): array
     {
         return [
-            ['title' => 'A local team.', 'description' => "Based in Port Moresby and backed by Das Kapital Limited's accounting and advisory experience."],
+            ['title' => 'A local team.', 'description' => 'Based in Port Moresby and backed by our accounting and advisory experience.'],
             ['title' => 'Built around cloud accounting.', 'description' => 'We specialise in Xero and other cloud platforms.'],
             ['title' => 'Numbers you can understand.', 'description' => 'Every report comes with a plain-language summary.'],
             ['title' => 'Your books, any time.', 'description' => 'Your accounts are current and available from anywhere.'],

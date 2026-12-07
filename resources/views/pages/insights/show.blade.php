@@ -22,7 +22,7 @@
                     '@type' => 'Organization',
                     'name' => \App\Data\CorporateProfile::BRAND_NAME,
                     'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
-                    'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo-das-kapital.png')],
+                    'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo-kapital-png.png')],
                 ],
                 'mainEntityOfPage' => route('insights.show', $post->slug),
             ];

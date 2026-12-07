@@ -2,7 +2,7 @@
     :title="$service['seoTitle']"
     :description="$service['seoDescription']"
     :canonical="route('services.show', $service['slug'])"
-    :ogImage="$service['fallbackImage'] ?: '/images/logo-das-kapital.png'"
+    :ogImage="$service['fallbackImage'] ?: '/images/logo-kapital-png.png'"
 >
     @push('structured-data')
         @php

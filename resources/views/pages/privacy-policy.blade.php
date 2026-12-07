@@ -1,11 +1,11 @@
 <x-layouts.app
     title="Privacy policy | Kapital PNG"
-    description="How Kapital PNG, a service of Das Kapital Limited, collects and uses the details you send through this website."
+    description="How Kapital PNG collects and uses the details you send through this website."
     :canonical="route('privacy-policy')"
 >
     <section class="py-14 sm:py-20">
         <div class="mx-auto max-w-2xl px-4 sm:px-6">
-            <p class="text-sm">{{ \App\Support\Copy::mark('[To confirm: draft for Das Kapital Limited to review with its own adviser before launch]') }}</p>
+            <p class="text-sm">{{ \App\Support\Copy::mark('[To confirm: draft for Kapital PNG to review with its own adviser before launch]') }}</p>
 
             <h1 class="mt-6 font-serif text-4xl font-medium tracking-tight sm:text-5xl">Privacy policy</h1>
             <p class="mt-3 text-sm text-slate-600">Last updated: {{ \App\Support\Copy::mark('[To confirm: date]') }}</p>

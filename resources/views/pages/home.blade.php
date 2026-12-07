@@ -12,8 +12,8 @@
                 'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
                 'description' => 'Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.',
                 'url' => route('home'),
-                'logo' => asset('images/logo-das-kapital.png'),
-                'image' => asset('images/logo-das-kapital.png'),
+                'logo' => asset('images/logo-kapital-png.png'),
+                'image' => asset('images/logo-kapital-png.png'),
                 'telephone' => \App\Data\CorporateProfile::PHONE,
                 'email' => \App\Data\CorporateProfile::EMAIL,
                 'address' => [
@@ -123,7 +123,7 @@
             @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
                 <span>{{ $item }}</span>
             @endforeach
-            <span>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Das Kapital is a Xero partner]') }}</span>
+            <span>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Kapital PNG is a Xero partner]') }}</span>
         </p>
     </div>
 

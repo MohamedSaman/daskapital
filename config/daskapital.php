@@ -6,7 +6,7 @@ return [
     'email' => env('DASKAPITAL_CONTACT_EMAIL', 'daskapitalltd@gmail.com'),
     'phone' => env('DASKAPITAL_CONTACT_PHONE', '+675 75388212'),
     'address' => env('DASKAPITAL_ADDRESS', 'P.O. Box 414, Vision City, Waigani, Port Moresby, Papua New Guinea'),
-    'default_og_image' => '/images/logo-das-kapital.png',
+    'default_og_image' => '/images/logo-kapital-png.png',
 
     // Brand colours for places that cannot use the Tailwind theme (inline email styles).
     // Keep in step with the @theme block in resources/css/app.css.

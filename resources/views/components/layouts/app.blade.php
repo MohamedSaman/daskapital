@@ -2,7 +2,7 @@
     'title' => 'Kapital PNG',
     'description' => 'Books kept up to date in Xero, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby.',
     'canonical' => null,
-    'ogImage' => '/images/logo-das-kapital.png',
+    'ogImage' => '/images/logo-kapital-png.png',
     'ogType' => 'website',
     'robots' => 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
 ])
@@ -44,7 +44,10 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $ogImageUrl }}">
 
-    <link rel="icon" type="image/png" href="{{ asset('images/logo-das-kapital.png') }}">
+    {{-- Temporary favicon (navy square, white K) until the client supplies a square mark. --}}
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
     <link rel="preload" href="{{ \Illuminate\Support\Facades\Vite::asset('node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css'])
@@ -77,7 +80,7 @@
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal-deep rounded-md">
-                <x-dual-brand-logo :showCorporateMark="false" />
+                <x-brand-logo />
             </a>
 
             <nav aria-label="Primary Navigation" class="hidden items-center gap-5 xl:gap-7 text-sm font-medium whitespace-nowrap lg:flex">
@@ -156,16 +159,16 @@
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div class="space-y-3 lg:col-span-6">
                 <a href="{{ route('home') }}" class="inline-block">
-                    <x-dual-brand-logo />
+                    <x-brand-logo />
                 </a>
                 <p>Kapital PNG. Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>
-                <p>A service of {{ \App\Data\CorporateProfile::ENTITY_NAME }}, {{ \App\Data\CorporateProfile::ADDRESS }}.</p>
+                <p>{{ \App\Data\CorporateProfile::ADDRESS }}.</p>
                 <p>Phone: <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="text-slate-800 underline underline-offset-2">{{ \App\Data\CorporateProfile::PHONE }}</a></p>
                 <p>
                     Email: <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="text-slate-800 underline underline-offset-2">{{ \App\Data\CorporateProfile::EMAIL }}</a>
                     {{ \App\Support\Copy::mark('[To confirm: business email on daskapitalpng.com]') }}
                 </p>
-                <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
+                <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::BRAND_NAME }}, a trading name of {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
             </div>
 
             <nav aria-label="Footer" class="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:col-span-6">
