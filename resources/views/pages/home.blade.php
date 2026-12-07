@@ -147,11 +147,13 @@
         </div>
     </section>
 
-    {{-- Services: ruled rows --}}
+    {{-- Services: editorial grid, sticky heading left, ruled rows right --}}
     <section id="services" class="bg-white py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="type-h2">What we do</h2>
-            <div class="mt-10">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div class="lg:col-span-4">
+                <h2 class="type-h2 lg:sticky lg:top-28">What we do</h2>
+            </div>
+            <div class="lg:col-span-8">
                 <x-service-rows :services="$services" />
             </div>
         </div>
@@ -173,14 +175,18 @@
         </div>
     </section>
 
-    {{-- Who we work with: two-column ruled list --}}
+    {{-- Who we work with: editorial grid --}}
     <section id="industries" class="bg-white py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="type-h2">Who we work with</h2>
-            <p class="mt-4 type-lead text-slate-600">
-                Small and medium businesses and organisations across Papua New Guinea that use cloud accounting, or want to.
-            </p>
-            <div class="mt-10">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div class="lg:col-span-4">
+                <div class="lg:sticky lg:top-28">
+                    <h2 class="type-h2">Who we work with</h2>
+                    <p class="mt-4 type-lead text-slate-600">
+                        Small and medium businesses and organisations across Papua New Guinea that use cloud accounting, or want to.
+                    </p>
+                </div>
+            </div>
+            <div class="lg:col-span-8">
                 <x-industry-list :sectors="$sectors" />
             </div>
         </div>
@@ -205,11 +211,13 @@
         </div>
     </section>
 
-    {{-- Why: three-column text grid, no boxes --}}
+    {{-- Why: editorial grid, text grid right, no boxes --}}
     <section id="why" class="bg-white py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="type-h2">Why businesses choose Kapital PNG</h2>
-            <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div class="lg:col-span-4">
+                <h2 class="type-h2 lg:sticky lg:top-28">Why businesses choose Kapital PNG</h2>
+            </div>
+            <div class="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:col-span-8">
                 @foreach($whyChooseUs as $reason)
                     <div>
                         <h3 class="type-h3">{{ $reason['title'] }}</h3>

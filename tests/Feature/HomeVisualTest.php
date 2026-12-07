@@ -36,4 +36,18 @@ class HomeVisualTest extends TestCase
             'contact' => 'bg-brand-navy',
         ], array_intersect_key($backgrounds, array_flip(['top', 'problem', 'services', 'process', 'industries', 'reports', 'why', 'insights', 'contact'])));
     }
+
+    public function test_editorial_sections_put_a_sticky_heading_in_four_columns_and_content_in_eight(): void
+    {
+        $html = $this->home();
+
+        foreach (['services' => 'What we do', 'industries' => 'Who we work with', 'why' => 'Why businesses choose Kapital PNG'] as $id => $heading) {
+            preg_match('/<section id="'.$id.'".*?<\/section>/s', $html, $section);
+            $this->assertNotEmpty($section, $id);
+            $this->assertStringContainsString('lg:grid-cols-12', $section[0], $id);
+            $this->assertMatchesRegularExpression('/<div class="lg:col-span-4">\s*(<div class="lg:sticky lg:top-28">\s*)?<h2 class="type-h2[^"]*">'.preg_quote($heading, '/').'<\/h2>/', $section[0], $id);
+            $this->assertStringContainsString('lg:sticky', $section[0], $id);
+            $this->assertStringContainsString('lg:col-span-8', $section[0], $id);
+        }
+    }
 }
