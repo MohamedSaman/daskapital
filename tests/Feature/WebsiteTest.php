@@ -41,6 +41,24 @@ class WebsiteTest extends TestCase
             ->assertDontSee('consultation-dialog', false);
     }
 
+    public function test_hero_shows_the_sample_ledger_in_its_finished_state(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Sample report', $html);
+        $this->assertStringContainsString('Supplier invoice (duplicate)', $html);
+        $this->assertSame(3, substr_count($html, '>Matched</span>'));
+        $this->assertMatchesRegularExpression('/text-variance">Flagged<\/span>/', $html);
+        $this->assertStringContainsString('Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.', $html);
+        $this->assertStringContainsString('Sample figures for illustration only.', $html);
+        $this->assertStringNotContainsString('hero-dashboard', $html);
+
+        // Motion only when allowed: the finished state is the default.
+        $css = file_get_contents(base_path('resources/css/app.css'));
+        $this->assertMatchesRegularExpression('/@media \(prefers-reduced-motion: no-preference\) \{\s*\.ledger-pending/', $css);
+        $this->assertStringNotContainsString('infinite', $css);
+    }
+
     public function test_public_pages_are_light_only_with_rules_instead_of_shadows(): void
     {
         $this->seed(DatabaseSeeder::class);

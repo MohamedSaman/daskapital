@@ -13,7 +13,7 @@
                 'description' => 'Port Moresby-based cloud bookkeeping (Xero) and AI-aided financial analytics consulting firm serving SMEs and organisations across Papua New Guinea.',
                 'url' => route('home'),
                 'logo' => asset('images/logo-das-kapital.png'),
-                'image' => asset('images/hero-dashboard.jpg'),
+                'image' => asset('images/logo-das-kapital.png'),
                 'telephone' => \App\Data\CorporateProfile::PHONE,
                 'email' => \App\Data\CorporateProfile::EMAIL,
                 'address' => [
@@ -89,76 +89,45 @@
                     </div>
                 </div>
 
-                {{-- Hero Right Live Xero + AI Snapshot Card (LCP Candidate Image) --}}
-                <div class="lg:col-span-5">
-                    <div class="overflow-hidden rounded-2xl border border-rule bg-white">
-                        <div class="relative h-36 w-full overflow-hidden">
-                            <x-picture
-                                webp="images/hero-dashboard.webp"
-                                fallback="images/hero-dashboard.jpg"
-                                alt="Real-time financial analytics and cloud bookkeeping dashboard"
-                                width="1000"
-                                height="667"
-                                :priority="true"
-                                class="h-full w-full object-cover"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/45 to-transparent"></div>
-                            <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between text-white">
-                                <div>
-                                    <h2 class="font-serif text-lg font-medium leading-tight">
-                                        Xero + AI Management Pulse
-                                    </h2>
-                                </div>
-                                <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-400/20 px-2.5 py-1 text-[11px] font-semibold text-teal-200 backdrop-blur-sm">
-                                    <span class="h-1.5 w-1.5 rounded-full bg-teal-300"></span>
-                                    Synced
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="p-6 sm:p-7">
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5">
-                                    <span class="text-xs text-slate-600">Operating Cash (PGK)</span>
-                                    <div class="mt-1 text-lg font-semibold">K 418,920</div>
-                                    <span class="text-[11px] font-medium text-emerald-600">
-                                        +12.4% vs prior 30d
-                                    </span>
-                                </div>
-                                <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5">
-                                    <span class="text-xs text-slate-600">GST &amp; Statutory Status</span>
-                                    <div class="mt-1 text-lg font-semibold text-brand-teal-deep">Reconciled</div>
-                                    <span class="text-[11px] text-slate-600">Zero uncoded bank lines</span>
-                                </div>
-                            </div>
-
-                            <div class="mt-4 rounded-xl border border-brand-teal/30 bg-brand-teal/5 p-4">
-                                <div class="flex items-center gap-1.5 text-xs font-semibold text-brand-navy">
-                                    <x-icon name="sparkles" class="h-3.5 w-3.5 text-brand-teal" />
-                                    <span>AI Plain-Language Summary</span>
-                                </div>
-                                <p class="mt-2 text-xs leading-relaxed text-slate-600">
-                                    &ldquo;Gross margin held steady at 34.8%. Two supplier invoices totaling
-                                    <strong class="text-slate-900">K 14,200</strong> were flagged as duplicate entries and paused prior
-                                    to payment run. 90-day cash runway remains strong.&rdquo;
-                                </p>
-                            </div>
-
-                            <div class="mt-5 space-y-2 text-xs">
-                                @foreach([
-                                    'Automated bank feed reconciliations in Xero',
-                                    'Anomaly & variance detection before month-end',
-                                    'Backed by DAS KAPITAL LIMITED advisory team',
-                                ] as $point)
-                                    <div class="flex items-center gap-2">
-                                        <x-icon name="check-circle-2" class="h-4 w-4 shrink-0 text-brand-teal" />
-                                        <span class="text-slate-600">{{ $point }}</span>
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                {{-- Hero visual: sample ledger. Bank lines resolve one by one on load (CSS only, once, under 2 s); reduced motion shows the finished state. --}}
+                <figure class="lg:col-span-5">
+                    <p class="text-sm text-slate-500">Sample report</p>
+                    @php
+                        $ledger = [
+                            ['line' => 'Customer payment', 'amount' => '4,200', 'status' => 'Matched'],
+                            ['line' => 'Supplier invoice', 'amount' => '2,150', 'status' => 'Matched'],
+                            ['line' => 'Fuel and transport', 'amount' => '860', 'status' => 'Matched'],
+                            ['line' => 'Supplier invoice (duplicate)', 'amount' => '2,150', 'status' => 'Flagged'],
+                        ];
+                    @endphp
+                    <table class="mt-3 w-full border-y border-rule bg-white text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-rule text-slate-500">
+                                <th scope="col" class="px-4 py-2.5 font-medium">Bank line</th>
+                                <th scope="col" class="px-4 py-2.5 text-right font-medium">Amount</th>
+                                <th scope="col" class="px-4 py-2.5 text-right font-medium">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-rule">
+                            @foreach($ledger as $i => $row)
+                                <tr>
+                                    <td class="px-4 py-3 text-slate-800">{{ $row['line'] }}</td>
+                                    <td class="px-4 py-3 text-right whitespace-nowrap text-slate-800">K&nbsp;{{ $row['amount'] }}</td>
+                                    <td class="px-4 py-3 text-right">
+                                        <span class="ledger-status" style="--ledger-delay: {{ 0.3 * ($i + 1) }}s">
+                                            <span class="ledger-pending text-slate-400" aria-hidden="true">&hellip;</span>
+                                            <span @class(['ledger-final font-semibold', 'text-brand-teal-deep' => $row['status'] === 'Matched', 'text-variance' => $row['status'] === 'Flagged'])>{{ $row['status'] }}</span>
+                                        </span>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                    <p class="ledger-summary mt-4 text-base font-medium text-slate-900" style="--ledger-delay: 1.5s">
+                        Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.
+                    </p>
+                    <figcaption class="mt-2 text-xs text-slate-500">Sample figures for illustration only.</figcaption>
+                </figure>
             </div>
         </div>
     </section>

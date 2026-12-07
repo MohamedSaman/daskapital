@@ -28,6 +28,7 @@
     --color-brand-teal: #22B7A7; /* fills, borders, icons, text on navy/dark */
     --color-brand-teal-deep: #0F7F74; /* teal text and links on light backgrounds */
     --color-rule: #E2E8F0; /* 1px rules and card borders */
+    --color-variance: #B42318; /* flagged variances; 6.6:1 on white */
 }
 
 :root {
@@ -46,6 +47,47 @@ body {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+}
+
+/* Hero sample ledger. The finished state is the default; the animation
+   only plays when motion is allowed, once, and ends by 1.8 s. */
+.ledger-status {
+    display: inline-grid;
+}
+
+.ledger-status > * {
+    grid-area: 1 / 1;
+}
+
+.ledger-pending {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .ledger-pending {
+        animation: ledger-out 0.01s linear var(--ledger-delay) both;
+    }
+
+    .ledger-final,
+    .ledger-summary {
+        animation: ledger-in 0.3s ease-out var(--ledger-delay) both;
+    }
+}
+
+@keyframes ledger-in {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+}
+
+@keyframes ledger-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
     }
 }
 
