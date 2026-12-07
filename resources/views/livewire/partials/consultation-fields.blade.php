@@ -12,7 +12,7 @@
     </div>
 
     <div>
-        <label for="{{ $idPrefix }}-topic" class="mb-1 block text-xs font-semibold uppercase tracking-wider">
+        <label for="{{ $idPrefix }}-topic" class="mb-1 block text-xs font-semibold">
             Service / Topic <span aria-hidden="true">*</span>
         </label>
         <input
@@ -22,16 +22,16 @@
             wire:model.blur="serviceTopic"
             enterkeyhint="next"
             @error('serviceTopic') aria-invalid="true" aria-describedby="{{ $idPrefix }}-topic-error" @enderror
-            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
         >
         @error('serviceTopic')
-            <p id="{{ $idPrefix }}-topic-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+            <p id="{{ $idPrefix }}-topic-error" role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
         @enderror
     </div>
 
     @if(!empty($this->blueprintConfig))
-        <div class="rounded-xl border border-brand-teal/35 bg-brand-teal/5 px-3.5 py-2.5 text-xs text-slate-700 dark:border-teal-400/25 dark:bg-teal-950/20 dark:text-zinc-300">
-            <span class="font-semibold text-brand-navy dark:text-teal-300">Attached Blueprint:</span>
+        <div class="rounded-xl border border-brand-teal/35 bg-brand-teal/5 px-3.5 py-2.5 text-xs text-slate-700">
+            <span class="font-semibold text-brand-navy">Attached Blueprint:</span>
             {{ $this->blueprintConfig['tierLabel'] ?? '' }} &middot;
             {{ $this->blueprintConfig['cadenceLabel'] ?? '' }} &middot;
             {{ $this->blueprintConfig['aiName'] ?? '' }}
@@ -52,10 +52,10 @@
                 placeholder="Full Name"
                 wire:model.blur="fullName"
                 @error('fullName') aria-invalid="true" aria-describedby="{{ $idPrefix }}-full-name-error" @enderror
-                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
             >
             @error('fullName')
-                <p id="{{ $idPrefix }}-full-name-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                <p id="{{ $idPrefix }}-full-name-error" role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
             @enderror
         </div>
 
@@ -72,10 +72,10 @@
                 placeholder="Company Name"
                 wire:model.blur="businessName"
                 @error('businessName') aria-invalid="true" aria-describedby="{{ $idPrefix }}-business-name-error" @enderror
-                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
             >
             @error('businessName')
-                <p id="{{ $idPrefix }}-business-name-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                <p id="{{ $idPrefix }}-business-name-error" role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
             @enderror
         </div>
     </div>
@@ -97,10 +97,10 @@
                 placeholder="you@company.com.pg"
                 wire:model.blur="email"
                 @error('email') aria-invalid="true" aria-describedby="{{ $idPrefix }}-email-error" @enderror
-                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
             >
             @error('email')
-                <p id="{{ $idPrefix }}-email-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                <p id="{{ $idPrefix }}-email-error" role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
             @enderror
         </div>
 
@@ -117,10 +117,10 @@
                 placeholder="+675 ..."
                 wire:model.blur="phone"
                 @error('phone') aria-invalid="true" aria-describedby="{{ $idPrefix }}-phone-error" @enderror
-                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+                class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
             >
             @error('phone')
-                <p id="{{ $idPrefix }}-phone-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                <p id="{{ $idPrefix }}-phone-error" role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
             @enderror
         </div>
     </div>
@@ -134,14 +134,14 @@
             required
             wire:model="sector"
             @error('sector') aria-invalid="true" aria-describedby="{{ $idPrefix }}-sector-error" @enderror
-            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
         >
             @foreach($this->sectorOptions as $sec)
                 <option value="{{ $sec['name'] }}">{{ $sec['name'] }}</option>
             @endforeach
         </select>
         @error('sector')
-            <p id="{{ $idPrefix }}-sector-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+            <p id="{{ $idPrefix }}-sector-error" role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
         @enderror
     </div>
 
@@ -156,10 +156,10 @@
             placeholder="Let us know if you already use Xero or need migration from spreadsheets/legacy software..."
             wire:model.blur="message"
             @error('message') aria-invalid="true" aria-describedby="{{ $idPrefix }}-message-error" @enderror
-            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep dark:focus:border-brand-teal dark:focus:ring-brand-teal dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
         ></textarea>
         @error('message')
-            <p id="{{ $idPrefix }}-message-error" role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+            <p id="{{ $idPrefix }}-message-error" role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
         @enderror
     </div>
 
@@ -168,7 +168,7 @@
             <button
                 type="button"
                 onclick="window.closeNativeModal('consultation-dialog')"
-                class="rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-semibold hover:bg-slate-100 cursor-pointer dark:border-zinc-700 dark:hover:bg-zinc-900"
+                class="rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-semibold hover:bg-slate-100 cursor-pointer"
             >
                 Cancel
             </button>
@@ -176,7 +176,7 @@
         <button
             type="submit"
             wire:loading.attr="disabled"
-            class="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand-navy-dark disabled:opacity-60 cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-brand-navy-dark disabled:opacity-60 cursor-pointer"
         >
             <x-icon name="send" class="h-3.5 w-3.5" />
             <span wire:loading.remove wire:target="submit">{{ $submitLabel }}</span>

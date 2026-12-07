@@ -19,50 +19,49 @@
 
     <section class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-brand-teal-deep dark:hover:text-brand-teal">Home</a>
+            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500">
+                <a href="{{ route('home') }}" class="hover:text-brand-teal-deep">Home</a>
                 <span class="mx-2">/</span>
-                <span class="font-semibold text-slate-900 dark:text-white">Contact</span>
+                <span class="font-semibold text-slate-900">Contact</span>
             </nav>
 
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-5 space-y-6">
                     <div>
-                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Port Moresby Advisory Desk</span>
-                        <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight">
+                        <h1 class="font-serif text-4xl font-medium tracking-tight">
                             Talk to DAS KAPITAL LIMITED
                         </h1>
-                        <p class="mt-3 text-base text-slate-600 dark:text-zinc-400">
+                        <p class="mt-3 text-base text-slate-600">
                             Ready to move your bookkeeping to Xero and put AI-aided insight behind your numbers? Contact our team today.
                         </p>
                     </div>
 
                     <div class="space-y-4">
-                        <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
+                        <div class="rounded-2xl border border-rule bg-white p-5">
                             <div class="flex items-start gap-3.5">
                                 <x-icon name="map-pin" class="mt-0.5 h-5 w-5 text-brand-teal" />
                                 <div>
-                                    <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-navy dark:text-teal-300">Office Address</h2>
-                                    <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">{{ \App\Data\CorporateProfile::ADDRESS }}</p>
+                                    <h2 class="text-xs font-semibold text-brand-navy">Office Address</h2>
+                                    <p class="mt-1 text-sm text-slate-600">{{ \App\Data\CorporateProfile::ADDRESS }}</p>
                                 </div>
                             </div>
                         </div>
 
-                        <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="block rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-colors hover:border-brand-teal dark:border-zinc-800 dark:bg-zinc-900/90">
+                        <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="block rounded-2xl border border-rule bg-white p-5 transition-colors hover:border-brand-teal">
                             <div class="flex items-start gap-3.5">
                                 <x-icon name="phone" class="mt-0.5 h-5 w-5 text-brand-teal" />
                                 <div>
-                                    <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-navy dark:text-teal-300">Phone</h2>
+                                    <h2 class="text-xs font-semibold text-brand-navy">Phone</h2>
                                     <p class="mt-1 text-base font-semibold">{{ \App\Data\CorporateProfile::PHONE }}</p>
                                 </div>
                             </div>
                         </a>
 
-                        <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="block rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm transition-colors hover:border-brand-teal dark:border-zinc-800 dark:bg-zinc-900/90">
+                        <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="block rounded-2xl border border-rule bg-white p-5 transition-colors hover:border-brand-teal">
                             <div class="flex items-start gap-3.5">
                                 <x-icon name="mail" class="mt-0.5 h-5 w-5 text-brand-teal" />
                                 <div>
-                                    <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-navy dark:text-teal-300">Email</h2>
+                                    <h2 class="text-xs font-semibold text-brand-navy">Email</h2>
                                     <p class="mt-1 text-base font-semibold break-all">{{ \App\Data\CorporateProfile::EMAIL }}</p>
                                 </div>
                             </div>
