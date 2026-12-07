@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Data\CorporateProfile;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 class HomeVisualTest extends TestCase
@@ -59,5 +61,79 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('lg:grid-cols-5', $section[0]);
         $this->assertStringContainsString('lg:before:h-px lg:before:bg-brand-teal', $section[0]);
         $this->assertSame(5, preg_match_all('/font-serif text-5xl leading-none font-medium text-brand-teal[^"]*">\d<\/span>/', $section[0]));
+    }
+
+    public function test_home_renders_seven_industry_tiles_linking_to_the_industry_pages(): void
+    {
+        $html = $this->home();
+
+        preg_match_all('/<a\s+href="([^"]+)"\s+class="industry-tile /', $html, $links);
+        $expected = array_map(fn ($sector) => route('sectors.show', $sector['slug']), CorporateProfile::defaultSectors());
+
+        $this->assertCount(7, $links[1]);
+        $this->assertSame($expected, $links[1]);
+
+        foreach ($expected as $url) {
+            $this->get(parse_url($url, PHP_URL_PATH))->assertOk();
+        }
+    }
+
+    public function test_industry_tiles_fall_back_to_current_photos_or_solid_navy(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<section id="industries".*?<\/section>/s', $html, $section);
+
+        // Retail and professional keep their current photo; the other five are navy tiles.
+        $this->assertSame(2, substr_count($section[0], '<img'));
+        $this->assertStringContainsString('images/sectors/retail.webp', $section[0]);
+        $this->assertStringContainsString('images/sectors/professional.webp', $section[0]);
+        $this->assertSame(2, substr_count($section[0], 'bg-linear-to-t'), 'one gradient per photo tile only');
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+retail\.webp"\s+alt="[^"]+"\s+width="900"\s+height="600"\s+loading="lazy"/', $section[0]);
+        $this->assertStringNotContainsString('<ul class="grid grid-cols-1 border-t', $section[0]);
+    }
+
+    public function test_an_industry_image_in_public_images_industries_takes_precedence(): void
+    {
+        $file = public_path('images/industries/agriculture-businesses-png.webp');
+        $created = ! is_file($file);
+
+        if ($created) {
+            File::ensureDirectoryExists(dirname($file));
+            File::copy(public_path('images/sectors/agriculture.webp'), $file);
+        }
+
+        try {
+            $this->assertStringContainsString('images/industries/agriculture-businesses-png.webp', $this->home());
+        } finally {
+            if ($created) {
+                File::delete($file);
+                if (File::isEmptyDirectory(dirname($file))) {
+                    File::deleteDirectory(dirname($file));
+                }
+            }
+        }
+    }
+
+    public function test_photo_band_shows_the_placeholder_until_the_team_photo_exists(): void
+    {
+        if (is_file(public_path('images/home/team.webp'))) {
+            $this->markTestSkipped('Team photo supplied.');
+        }
+
+        $this->assertStringContainsString('<mark class="to-confirm">[To confirm: photo of your team or office]</mark>', $this->home());
+    }
+
+    public function test_reports_section_has_a_summary_card_and_a_six_bar_sample_chart(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<section id="reports".*?<\/section>/s', $html, $section);
+        $this->assertStringContainsString('Sample summary', $section[0]);
+        $this->assertStringContainsString('Cash is up K&nbsp;12,400', $section[0]);
+        $this->assertSame(5, substr_count($section[0], 'fill="#22B7A7"'));
+        $this->assertSame(1, substr_count($section[0], 'fill="#123B5C"'));
+        $this->assertStringContainsString('Dec K 58,700', $section[0]);
+        $this->assertStringContainsString('<p class="text-sm text-slate-600">Sample</p>', $section[0]);
     }
 }

@@ -89,25 +89,25 @@
                         <div class="absolute inset-0 translate-x-3 translate-y-3 border border-rule bg-white" aria-hidden="true"></div>
 
                         <div class="relative border border-rule bg-white">
-                            <div class="flex items-center gap-3 border-b border-rule px-5 py-3">
-                                <img src="{{ asset('images/logo-kapital-png.png') }}" alt="" width="378" height="175" class="h-10 w-auto shrink-0" fetchpriority="high">
+                            <div class="flex items-center gap-3 border-b border-rule px-3 py-3 sm:px-5">
+                                <img src="{{ asset('images/logo-kapital-png.png') }}" alt="" width="378" height="175" class="-my-3 -ml-3 h-16 w-auto shrink-0" fetchpriority="high">
                                 <p class="text-sm text-slate-600">Kapital PNG &middot; Monthly report &middot; Sample</p>
                             </div>
 
                             <table class="w-full text-left text-[1rem]">
                                 <thead>
                                     <tr class="border-b border-rule text-slate-600">
-                                        <th scope="col" class="px-5 py-2.5 font-medium">Bank line</th>
-                                        <th scope="col" class="px-5 py-2.5 text-right font-medium">Amount</th>
-                                        <th scope="col" class="px-5 py-2.5 text-right font-medium">Status</th>
+                                        <th scope="col" class="px-3 py-2.5 sm:px-5 font-medium">Bank line</th>
+                                        <th scope="col" class="px-3 py-2.5 sm:px-5 text-right font-medium">Amount</th>
+                                        <th scope="col" class="px-3 py-2.5 sm:px-5 text-right font-medium">Status</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-rule">
                                     @foreach($ledger as $i => $row)
                                         <tr>
-                                            <td class="px-5 py-3 text-ink">{{ $row['line'] }}</td>
-                                            <td class="px-5 py-3 text-right whitespace-nowrap text-ink">K&nbsp;{{ $row['amount'] }}</td>
-                                            <td class="px-5 py-3 text-right">
+                                            <td class="px-3 py-3 sm:px-5 text-ink">{{ $row['line'] }}</td>
+                                            <td class="px-3 py-3 sm:px-5 text-right whitespace-nowrap text-ink">K&nbsp;{{ $row['amount'] }}</td>
+                                            <td class="px-3 py-3 sm:px-5 text-right">
                                                 <span class="ledger-status" style="--ledger-delay: {{ 0.3 * ($i + 1) }}s">
                                                     <span class="ledger-pending text-slate-600" aria-hidden="true">&hellip;</span>
                                                     <span @class(['ledger-final font-semibold', 'text-brand-teal-deep' => $row['status'] === 'Matched', 'text-variance' => $row['status'] === 'Flagged'])>{{ $row['status'] }}</span>
@@ -159,6 +159,30 @@
         </div>
     </section>
 
+    {{-- Photo band: public/images/home/team.webp when supplied, otherwise a navy placeholder. --}}
+    @php
+        $teamPhoto = 'images/home/team.webp';
+        $teamPhotoSize = is_file(public_path($teamPhoto)) ? getimagesize(public_path($teamPhoto)) : false;
+    @endphp
+    @if($teamPhotoSize)
+        <figure class="photo-band h-[420px] w-full overflow-hidden bg-brand-navy">
+            {{-- Replace the alt text with a description of the photo once it is supplied. --}}
+            <img
+                src="{{ asset($teamPhoto) }}"
+                alt="The Kapital PNG team"
+                width="{{ $teamPhotoSize[0] }}"
+                height="{{ $teamPhotoSize[1] }}"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+            >
+        </figure>
+    @else
+        <div class="photo-band flex h-[420px] w-full items-center justify-center bg-brand-navy px-4">
+            <p class="type-lead text-center text-white">{{ \App\Support\Copy::mark('[To confirm: photo of your team or office]') }}</p>
+        </div>
+    @endif
+
     {{-- Services: editorial grid, sticky heading left, ruled rows right --}}
     <section id="services" class="bg-white py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
@@ -202,27 +226,63 @@
                 </div>
             </div>
             <div class="lg:col-span-8">
-                <x-industry-list :sectors="$sectors" />
+                <x-industry-tiles :sectors="$sectors" />
             </div>
         </div>
     </section>
 
     {{-- Reports in plain language --}}
     <section id="reports" class="bg-page py-16 sm:py-20">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div class="lg:col-span-5">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div class="lg:col-span-4">
                 <h2 class="type-h2">Reports in plain language</h2>
                 <p class="mt-4 type-lead text-slate-600">
                     Each month you get your key numbers and a short summary of what changed and why, written for owners, not accountants.
                 </p>
             </div>
-            <figure class="lg:col-span-7">
-                <p class="text-sm text-slate-600">Sample summary</p>
-                <blockquote class="mt-3 border-l-2 border-brand-teal-deep pl-5 font-serif text-xl leading-relaxed text-ink">
-                    &ldquo;Sales were steady this month. Cash is up K&nbsp;12,400, mostly because customers paid faster. Freight costs rose on the last two shipments, so check landed costs before the next order.&rdquo;
-                </blockquote>
-                <figcaption class="mt-3 text-xs text-slate-600">Sample for illustration only.</figcaption>
-            </figure>
+            @php
+                // Six months of sample month-end cash (PGK). December minus November matches the K 12,400 in the summary.
+                $cash = ['Jul' => 38200, 'Aug' => 41000, 'Sep' => 39500, 'Oct' => 44100, 'Nov' => 46300, 'Dec' => 58700];
+                $chart = ['width' => 340, 'base' => 170, 'top' => 28, 'max' => 60000, 'bar' => 36];
+                $slot = $chart['width'] / count($cash);
+            @endphp
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-8">
+                {{-- Sample summary as a report card --}}
+                <figure class="border border-rule bg-white">
+                    <p class="border-b border-rule px-5 py-3 text-sm text-slate-600">Sample summary</p>
+                    <blockquote class="px-5 py-5 font-serif text-xl leading-relaxed text-ink">
+                        &ldquo;Sales were steady this month. Cash is up K&nbsp;12,400, mostly because customers paid faster. Freight costs rose on the last two shipments, so check landed costs before the next order.&rdquo;
+                    </blockquote>
+                    <figcaption class="px-5 pb-4 text-xs text-slate-600">Sample for illustration only.</figcaption>
+                </figure>
+
+                {{-- Plain SVG bar chart: teal bars, the latest month in navy. --}}
+                <figure class="cash-chart">
+                    <p class="text-sm text-slate-600">Sample</p>
+                    <svg viewBox="0 0 {{ $chart['width'] }} 200" width="{{ $chart['width'] }}" height="200" class="mt-3 h-auto w-full max-w-[340px]" role="img" aria-labelledby="cash-chart-title">
+                        <title id="cash-chart-title">Sample month-end cash, July to December: @foreach($cash as $month => $value){{ $month }} K {{ number_format($value) }}{{ $loop->last ? '' : ', ' }}@endforeach</title>
+                        <line x1="0" x2="{{ $chart['width'] }}" y1="{{ $chart['base'] }}" y2="{{ $chart['base'] }}" stroke="#E2E8F0" stroke-width="1" />
+                        @foreach($cash as $month => $value)
+                            @php
+                                $height = ($value / $chart['max']) * ($chart['base'] - $chart['top']);
+                                $x = $slot * $loop->index + ($slot - $chart['bar']) / 2;
+                                $y = $chart['base'] - $height;
+                                $w = $chart['bar'];
+                                $cx = $x + $w / 2;
+                            @endphp
+                            <g>
+                                <title>{{ $month }}: K {{ number_format($value) }}</title>
+                                <path
+                                    d="M{{ $x }},{{ $chart['base'] }} V{{ $y + 4 }} Q{{ $x }},{{ $y }} {{ $x + 4 }},{{ $y }} H{{ $x + $w - 4 }} Q{{ $x + $w }},{{ $y }} {{ $x + $w }},{{ $y + 4 }} V{{ $chart['base'] }} Z"
+                                    fill="{{ $loop->last ? '#123B5C' : '#22B7A7' }}"
+                                />
+                                <text x="{{ $cx }}" y="{{ $y - 7 }}" text-anchor="middle" font-size="13" fill="{{ $loop->last ? '#0F2233' : '#475569' }}" @if($loop->last) font-weight="600" @endif>K{{ number_format($value / 1000, 1) }}k</text>
+                                <text x="{{ $cx }}" y="{{ $chart['base'] + 20 }}" text-anchor="middle" font-size="13" fill="#475569">{{ $month }}</text>
+                            </g>
+                        @endforeach
+                    </svg>
+                </figure>
+            </div>
         </div>
     </section>
 
