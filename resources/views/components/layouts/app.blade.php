@@ -55,7 +55,7 @@
 
     @stack('structured-data')
 </head>
-<body class="min-h-screen pb-14 lg:pb-0 bg-[#F8FAFC] text-ink selection:bg-teal-500/20 selection:text-teal-700">
+<body class="min-h-screen pb-14 lg:pb-0 bg-page text-ink selection:bg-teal-500/20 selection:text-teal-700">
     {{-- Skip link for keyboard accessibility --}}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
         Skip to main content

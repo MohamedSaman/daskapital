@@ -49,7 +49,7 @@
     {{-- ------------------------------------------------------------------ --}}
     {{-- HERO SECTION WITH ATMOSPHERIC ARCHITECTURAL BACKGROUND IMAGE       --}}
     {{-- ------------------------------------------------------------------ --}}
-    <section id="top" class="pt-12 pb-16 sm:pt-16 sm:pb-20">
+    <section id="top" class="bg-white pt-12 pb-16 sm:pt-16 sm:pb-20">
 
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
@@ -128,7 +128,7 @@
     </div>
 
     {{-- Problem --}}
-    <section id="problem" class="py-16 sm:py-20">
+    <section id="problem" class="bg-page py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="type-h2">Does this sound like your business?</h2>
             <ul class="mt-8 max-w-3xl divide-y divide-rule border-y border-rule text-base text-ink">
@@ -148,7 +148,7 @@
     </section>
 
     {{-- Services: ruled rows --}}
-    <section id="services" class="border-t border-rule py-16 sm:py-20">
+    <section id="services" class="bg-white py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="type-h2">What we do</h2>
             <div class="mt-10">
@@ -158,15 +158,15 @@
     </section>
 
     {{-- How we work: the only numbered list on the site --}}
-    <section id="process" class="border-t border-rule py-16 sm:py-20">
+    <section id="process" class="bg-brand-navy py-16 text-white sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="type-h2">How we work with you</h2>
+            <h2 class="type-h2 text-white">How we work with you</h2>
             <ol class="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
                 @foreach($howWeWork as $index => $item)
-                    <li class="border-t border-rule pt-5">
-                        <span class="font-serif text-lg font-medium text-brand-navy">{{ $index + 1 }}</span>
-                        <h3 class="mt-2 type-h3">{{ $item['title'] }}</h3>
-                        <p class="mt-2 text-base text-slate-600">{{ $item['description'] }}</p>
+                    <li class="border-t border-white/20 pt-5">
+                        <span class="font-serif text-lg font-medium text-brand-teal">{{ $index + 1 }}</span>
+                        <h3 class="mt-2 type-h3 text-white">{{ $item['title'] }}</h3>
+                        <p class="mt-2 text-base text-white/80">{{ $item['description'] }}</p>
                     </li>
                 @endforeach
             </ol>
@@ -174,7 +174,7 @@
     </section>
 
     {{-- Who we work with: two-column ruled list --}}
-    <section id="industries" class="border-t border-rule py-16 sm:py-20">
+    <section id="industries" class="bg-white py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="type-h2">Who we work with</h2>
             <p class="mt-4 type-lead text-slate-600">
@@ -187,7 +187,7 @@
     </section>
 
     {{-- Reports in plain language --}}
-    <section id="reports" class="border-t border-rule py-16 sm:py-20">
+    <section id="reports" class="bg-page py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div class="lg:col-span-5">
                 <h2 class="type-h2">Reports in plain language</h2>
@@ -206,7 +206,7 @@
     </section>
 
     {{-- Why: three-column text grid, no boxes --}}
-    <section id="why" class="border-t border-rule py-16 sm:py-20">
+    <section id="why" class="bg-white py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="type-h2">Why businesses choose Kapital PNG</h2>
             <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
@@ -222,7 +222,7 @@
 
     @if($posts->isNotEmpty())
         {{-- Latest insights: cards allowed here --}}
-        <section id="insights" class="border-t border-rule py-16 sm:py-20">
+        <section id="insights" class="bg-page py-16 sm:py-20">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-wrap items-baseline justify-between gap-4">
                     <h2 class="type-h2">Latest insights</h2>
@@ -241,13 +241,13 @@
     <section id="contact" class="bg-brand-navy py-16 text-white sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="max-w-3xl type-h2 text-white">Find out where your books stand</h2>
-            <p class="mt-4 type-lead text-slate-200">
+            <p class="mt-4 type-lead text-white/80">
                 Book a free assessment. We'll review your current bookkeeping and tell you what it would take to get it current.
             </p>
             <a href="{{ route('book-assessment') }}" class="mt-8 inline-flex items-center rounded-lg bg-brand-teal px-6 py-3.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-white">
                 Book a free assessment
             </a>
-            <p class="mt-5 text-sm text-slate-200">
+            <p class="mt-5 text-base text-white/80">
                 Or call <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-white underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a>
             </p>
         </div>
