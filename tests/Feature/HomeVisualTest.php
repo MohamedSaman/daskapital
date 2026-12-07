@@ -50,4 +50,14 @@ class HomeVisualTest extends TestCase
             $this->assertStringContainsString('lg:col-span-8', $section[0], $id);
         }
     }
+
+    public function test_how_we_work_is_a_timeline_with_teal_numerals(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<section id="process".*?<\/section>/s', $html, $section);
+        $this->assertStringContainsString('lg:grid-cols-5', $section[0]);
+        $this->assertStringContainsString('lg:before:h-px lg:before:bg-brand-teal', $section[0]);
+        $this->assertSame(5, preg_match_all('/font-serif text-5xl leading-none font-medium text-brand-teal[^"]*">\d<\/span>/', $section[0]));
+    }
 }

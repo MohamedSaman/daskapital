@@ -175,12 +175,15 @@
     <section id="process" class="bg-brand-navy py-16 text-white sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="type-h2 text-white">How we work with you</h2>
-            <ol class="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
+            {{-- Timeline from lg: numerals on one thin teal line. Below lg: a vertical list. --}}
+            <ol class="relative mt-12 grid grid-cols-1 gap-y-10 lg:grid-cols-5 lg:gap-x-8 lg:before:absolute lg:before:top-6 lg:before:right-[17%] lg:before:left-0 lg:before:h-px lg:before:bg-brand-teal">
                 @foreach($howWeWork as $index => $item)
-                    <li class="border-t border-white/20 pt-5">
-                        <span class="font-serif text-lg font-medium text-brand-teal">{{ $index + 1 }}</span>
-                        <h3 class="mt-2 type-h3 text-white">{{ $item['title'] }}</h3>
-                        <p class="mt-2 text-base text-white/80">{{ $item['description'] }}</p>
+                    <li class="grid grid-cols-[3.5rem_1fr] gap-x-4 lg:block">
+                        <span class="relative inline-block bg-brand-navy font-serif text-5xl leading-none font-medium text-brand-teal lg:pr-4">{{ $index + 1 }}</span>
+                        <div class="lg:mt-6">
+                            <h3 class="type-h3 text-white">{{ $item['title'] }}</h3>
+                            <p class="mt-2 text-base text-white/80">{{ $item['description'] }}</p>
+                        </div>
                     </li>
                 @endforeach
             </ol>
