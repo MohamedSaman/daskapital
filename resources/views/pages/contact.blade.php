@@ -28,7 +28,7 @@
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-5 space-y-6">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Port Moresby Advisory Desk</span>
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Port Moresby Advisory Desk</span>
                         <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight">
                             Talk to DAS KAPITAL LIMITED
                         </h1>
@@ -42,7 +42,7 @@
                             <div class="flex items-start gap-3.5">
                                 <x-icon name="map-pin" class="mt-0.5 h-5 w-5 text-brand-teal" />
                                 <div>
-                                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-teal-300">Office Address</h2>
+                                    <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-navy dark:text-teal-300">Office Address</h2>
                                     <p class="mt-1 text-sm text-slate-600 dark:text-zinc-400">{{ \App\Data\CorporateProfile::ADDRESS }}</p>
                                 </div>
                             </div>
@@ -52,7 +52,7 @@
                             <div class="flex items-start gap-3.5">
                                 <x-icon name="phone" class="mt-0.5 h-5 w-5 text-brand-teal" />
                                 <div>
-                                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-teal-300">Phone</h2>
+                                    <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-navy dark:text-teal-300">Phone</h2>
                                     <p class="mt-1 text-base font-semibold">{{ \App\Data\CorporateProfile::PHONE }}</p>
                                 </div>
                             </div>
@@ -62,7 +62,7 @@
                             <div class="flex items-start gap-3.5">
                                 <x-icon name="mail" class="mt-0.5 h-5 w-5 text-brand-teal" />
                                 <div>
-                                    <h2 class="text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-teal-300">Email</h2>
+                                    <h2 class="text-xs font-semibold uppercase tracking-wider text-brand-navy dark:text-teal-300">Email</h2>
                                     <p class="mt-1 text-base font-semibold break-all">{{ \App\Data\CorporateProfile::EMAIL }}</p>
                                 </div>
                             </div>

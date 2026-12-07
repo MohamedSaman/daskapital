@@ -12,7 +12,7 @@
     </div>
 
     <div>
-        <label for="{{ $idPrefix }}-topic" class="mb-1 block text-xs font-bold uppercase tracking-wider">
+        <label for="{{ $idPrefix }}-topic" class="mb-1 block text-xs font-semibold uppercase tracking-wider">
             Service / Topic <span aria-hidden="true">*</span>
         </label>
         <input
@@ -31,7 +31,7 @@
 
     @if(!empty($this->blueprintConfig))
         <div class="rounded-xl border border-brand-teal/35 bg-brand-teal/5 px-3.5 py-2.5 text-xs text-slate-700 dark:border-teal-400/25 dark:bg-teal-950/20 dark:text-zinc-300">
-            <span class="font-bold text-brand-navy dark:text-teal-300">Attached Blueprint:</span>
+            <span class="font-semibold text-brand-navy dark:text-teal-300">Attached Blueprint:</span>
             {{ $this->blueprintConfig['tierLabel'] ?? '' }} &middot;
             {{ $this->blueprintConfig['cadenceLabel'] ?? '' }} &middot;
             {{ $this->blueprintConfig['aiName'] ?? '' }}

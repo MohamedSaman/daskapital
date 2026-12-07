@@ -54,6 +54,7 @@
 
     <link rel="icon" type="image/png" href="{{ asset('images/logo-das-kapital.png') }}">
 
+    <link rel="preload" href="{{ \Illuminate\Support\Facades\Vite::asset('node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 
@@ -260,7 +261,7 @@
                 {{ \App\Data\CorporateProfile::VISION }}
             </p>
             <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-                <div class="mb-2 text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-teal-300">
+                <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-brand-navy dark:text-teal-300">
                     Port Moresby Contact Details
                 </div>
                 <ul class="space-y-1 text-xs">

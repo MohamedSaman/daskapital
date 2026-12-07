@@ -26,7 +26,7 @@
             </nav>
 
             <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Our Services</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Our Services</span>
                 <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
                     Cloud Accounting &amp; AI Financial Analytics Suite
                 </h1>
@@ -50,7 +50,7 @@
                                 />
                                 <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/40 to-transparent"></div>
                                 <div class="absolute bottom-4 left-6 right-6 text-white">
-                                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">{{ $service['code'] }} &middot; {{ $service['badge'] }}</span>
+                                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">{{ $service['code'] }} &middot; {{ $service['badge'] }}</span>
                                     <h2 class="mt-1 font-serif text-2xl font-medium">{{ $service['title'] }}</h2>
                                 </div>
                             </div>

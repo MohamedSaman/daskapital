@@ -17,7 +17,7 @@
         >
             <div
                 @class([
-                    'flex items-center justify-center px-2.5 py-1.5 sm:px-3 sm:py-2 font-bold tracking-[0.14em] text-xs sm:text-sm',
+                    'flex items-center justify-center px-2.5 py-1.5 sm:px-3 sm:py-2 font-semibold tracking-[0.14em] text-xs sm:text-sm',
                     'bg-black text-white' => $forceLight,
                     'bg-black text-white dark:bg-zinc-100 dark:text-zinc-950' => ! $forceLight,
                 ])
@@ -26,7 +26,7 @@
             </div>
             <div
                 @class([
-                    'flex items-center justify-center px-2.5 py-1.5 sm:px-3.5 sm:py-2 font-extrabold tracking-[0.08em] text-xs sm:text-sm',
+                    'flex items-center justify-center px-2.5 py-1.5 sm:px-3.5 sm:py-2 font-semibold tracking-[0.08em] text-xs sm:text-sm',
                     'text-black' => $forceLight,
                     'text-black dark:text-white' => ! $forceLight,
                 ])
@@ -39,7 +39,7 @@
     {{-- Right Logo: Kapital PNG — CLOUD BOOKKEEPING • AI-AIDED ANALYTICS --}}
     @unless($compact)
         <div class="flex flex-col leading-none whitespace-nowrap">
-            <div class="flex items-baseline gap-1.5 text-lg sm:text-[21px] font-bold tracking-tight">
+            <div class="flex items-baseline gap-1.5 text-lg sm:text-[21px] font-semibold tracking-tight">
                 <span @class([
                     'text-brand-navy' => $forceLight,
                     'text-brand-navy dark:text-sky-300' => ! $forceLight,

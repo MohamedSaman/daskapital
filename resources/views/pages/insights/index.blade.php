@@ -26,7 +26,7 @@
             </nav>
 
             <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Knowledge Hub</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Knowledge Hub</span>
                 <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
                     PNG Cloud Bookkeeping &amp; AI Insights
                 </h1>
@@ -40,7 +40,7 @@
                     <article class="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                         <div>
                             <div class="flex items-center justify-between gap-2 text-xs">
-                                <span class="rounded-md bg-brand-teal/15 px-2.5 py-1 font-bold text-brand-navy dark:text-brand-teal">{{ $post->category }}</span>
+                                <span class="rounded-md bg-brand-teal/15 px-2.5 py-1 font-semibold text-brand-navy dark:text-brand-teal">{{ $post->category }}</span>
                                 <span class="text-slate-500 dark:text-zinc-400">{{ $post->read_minutes }} min read</span>
                             </div>
                             <h2 class="mt-4 font-serif text-xl font-medium leading-snug">

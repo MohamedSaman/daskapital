@@ -89,7 +89,7 @@
     <section class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Real-World Output Examples</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Real-World Output Examples</span>
                 <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
                     What Owners Receive Instead of Dense Spreadsheets
                 </h2>
@@ -100,7 +100,7 @@
 
             <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
                 <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">Retail &amp; Trade Brief</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">Retail &amp; Trade Brief</span>
                     <h3 class="mt-2 font-serif text-xl font-medium">Gross Margin &amp; Stock Watch</h3>
                     <p class="mt-3 rounded-xl border border-slate-200/80 bg-slate-50 p-4 text-xs italic leading-relaxed text-slate-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
                         &ldquo;Waigani outlet margin improved 2.1% after supplier rebate reconciliation. Slow-moving inventory above 60 days currently ties up K 42,800 in working capital.&rdquo;
@@ -108,7 +108,7 @@
                 </div>
 
                 <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">Import &amp; Export Brief</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">Import &amp; Export Brief</span>
                     <h3 class="mt-2 font-serif text-xl font-medium">Landed Cost &amp; FX Variance</h3>
                     <p class="mt-3 rounded-xl border border-slate-200/80 bg-slate-50 p-4 text-xs italic leading-relaxed text-slate-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
                         &ldquo;Customs &amp; wharfage fees on Shipment #408 ran 14.2% above 6-month baseline. USD payable exposure over the next 45 days totals $38,500.&rdquo;
@@ -116,7 +116,7 @@
                 </div>
 
                 <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">NGO &amp; Grant Brief</span>
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">NGO &amp; Grant Brief</span>
                     <h3 class="mt-2 font-serif text-xl font-medium">Donor Acquittal &amp; Burn Rate</h3>
                     <p class="mt-3 rounded-xl border border-slate-200/80 bg-slate-50 p-4 text-xs italic leading-relaxed text-slate-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
                         &ldquo;Program B is 64% expended at month 8 of 12—tracking 4% under budget. All supporting tax invoices are attached in Xero for donor acquittal.&rdquo;

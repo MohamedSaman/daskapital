@@ -16,7 +16,7 @@
 
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                 Interactive Solution Builder
             </span>
             <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -53,7 +53,7 @@
                                     'border-slate-200 bg-slate-50 hover:bg-slate-100 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700' => ! $active,
                                 ])
                             >
-                                <div class="text-xs font-bold">{{ $opt['label'] }}</div>
+                                <div class="text-xs font-semibold">{{ $opt['label'] }}</div>
                                 <div @class([
                                     'mt-0.5 text-[11px]',
                                     'text-slate-200 dark:text-teal-200' => $active,
@@ -72,7 +72,7 @@
                         <label for="tx-slider" class="text-sm font-semibold">
                             2. Monthly Bank &amp; Invoice Volume
                         </label>
-                        <span class="text-base font-bold text-brand-teal-deep dark:text-brand-teal">
+                        <span class="text-base font-semibold text-brand-teal-deep dark:text-brand-teal">
                             ~{{ $monthlyTxVolume }} transactions/mo
                         </span>
                     </div>
@@ -114,7 +114,7 @@
                                     'border-slate-200 bg-slate-50 hover:bg-slate-100 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-zinc-700' => ! $active,
                                 ])
                             >
-                                <div class="text-xs font-bold">{{ $tier['name'] }}</div>
+                                <div class="text-xs font-semibold">{{ $tier['name'] }}</div>
                                 <div @class([
                                     'mt-0.5 text-[11px]',
                                     'text-slate-200 dark:text-teal-200' => $active,
@@ -164,7 +164,7 @@
             <div class="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 lg:col-span-6 dark:border-zinc-800 dark:bg-zinc-900/90">
                 <div>
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="rounded-md bg-brand-teal/15 px-2.5 py-1 text-xs font-bold text-brand-navy dark:text-brand-teal">
+                        <span class="rounded-md bg-brand-teal/15 px-2.5 py-1 text-xs font-semibold text-brand-navy dark:text-brand-teal">
                             {{ $bp['tierLabel'] }}
                         </span>
                         <span class="text-xs font-medium text-slate-600 dark:text-zinc-400">
@@ -182,7 +182,7 @@
 
                     {{-- Simulated Plain-Language AI Insight Preview --}}
                     <div class="mt-5 rounded-xl border border-brand-navy/15 bg-slate-50 p-4 dark:border-teal-400/25 dark:bg-zinc-950">
-                        <div class="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">
+                        <div class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">
                             <x-icon name="sparkles" class="h-3.5 w-3.5" />
                             <span>Sample AI Plain-Language Owner Summary</span>
                         </div>

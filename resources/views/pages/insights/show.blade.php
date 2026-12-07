@@ -53,7 +53,7 @@
                 <div class="lg:col-span-8">
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-10 dark:border-zinc-800 dark:bg-zinc-900/90">
                         <div class="flex flex-wrap items-center gap-3 text-xs">
-                            <span class="rounded-md bg-brand-teal/15 px-2.5 py-1 font-bold text-brand-navy dark:text-brand-teal">{{ $post->category }}</span>
+                            <span class="rounded-md bg-brand-teal/15 px-2.5 py-1 font-semibold text-brand-navy dark:text-brand-teal">{{ $post->category }}</span>
                             <time datetime="{{ $post->published_at?->toDateString() }}" class="text-slate-500 dark:text-zinc-400">
                                 {{ $post->published_at?->format('d M Y') }}
                             </time>
@@ -86,7 +86,7 @@
                                 @foreach($relatedPosts as $related)
                                     <li>
                                         <a href="{{ route('insights.show', $related->slug) }}" class="block rounded-lg border border-slate-200/80 p-3 hover:border-brand-teal dark:border-zinc-800">
-                                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">{{ $related->category }}</span>
+                                            <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">{{ $related->category }}</span>
                                             <div class="mt-1 text-sm font-medium">{{ $related->title }}</div>
                                         </a>
                                     </li>

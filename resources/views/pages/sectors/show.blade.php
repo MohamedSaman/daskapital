@@ -44,7 +44,7 @@
                             />
                             <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/45 to-transparent"></div>
                             <div class="absolute bottom-5 left-6 right-6 text-white">
-                                <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">KPI Focus &middot; {{ $sector['kpiFocus'] }}</span>
+                                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">KPI Focus &middot; {{ $sector['kpiFocus'] }}</span>
                                 <h1 class="mt-1 font-serif text-3xl font-medium sm:text-4xl">{{ $sector['name'] }}</h1>
                             </div>
                         </div>
@@ -66,7 +66,7 @@
                             <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 @foreach($services as $service)
                                     <a href="{{ route('services.show', $service['slug']) }}" class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 transition-colors hover:border-brand-teal dark:border-zinc-800 dark:bg-zinc-950">
-                                        <span class="text-xs font-bold text-brand-teal-deep dark:text-brand-teal">{{ $service['code'] }}</span>
+                                        <span class="text-xs font-semibold text-brand-teal-deep dark:text-brand-teal">{{ $service['code'] }}</span>
                                         <h3 class="mt-1 font-serif text-base font-semibold">{{ $service['shortTitle'] }}</h3>
                                         <p class="mt-1 text-xs text-slate-600 dark:text-zinc-400">{{ $service['badge'] }}</p>
                                     </a>

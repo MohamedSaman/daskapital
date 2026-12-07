@@ -71,7 +71,7 @@
                             />
                             <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/45 to-transparent"></div>
                             <div class="absolute bottom-5 left-6 right-6 text-white">
-                                <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">{{ $service['badge'] }}</span>
+                                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">{{ $service['badge'] }}</span>
                                 <h1 class="mt-1 font-serif text-3xl font-medium sm:text-4xl">{{ $service['title'] }}</h1>
                             </div>
                         </div>

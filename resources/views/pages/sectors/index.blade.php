@@ -26,7 +26,7 @@
             </nav>
 
             <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Who We Serve</span>
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">Who We Serve</span>
                 <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
                     Papua New Guinea Industries &amp; SME Sectors
                 </h1>
@@ -50,7 +50,7 @@
                                 />
                             </div>
                             <div class="p-6">
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">{{ $sector['kpiFocus'] }}</span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">{{ $sector['kpiFocus'] }}</span>
                                 <h2 class="mt-1 font-serif text-xl font-medium">{{ $sector['name'] }}</h2>
                                 <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{{ $sector['description'] }}</p>
                             </div>

@@ -49,7 +49,7 @@
 
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         Our Delivery Methodology
                     </span>
                     <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
@@ -95,11 +95,11 @@
                     @php $meta = $stepDetails[$step['step']] ?? ['timeline' => 'Scheduled', 'deliverable' => $step['description']]; @endphp
                     <div class="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm md:grid-cols-12 md:items-center sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/90">
                         <div class="flex items-center gap-4 md:col-span-4">
-                            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-navy font-serif text-lg font-bold text-white dark:bg-teal-400 dark:text-zinc-950">
+                            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-navy font-serif text-lg font-semibold text-white dark:bg-teal-400 dark:text-zinc-950">
                                 {{ $step['step'] }}
                             </span>
                             <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">{{ $meta['timeline'] }}</span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">{{ $meta['timeline'] }}</span>
                                 <h2 class="font-serif text-xl font-semibold">{{ $step['title'] }}</h2>
                             </div>
                         </div>
@@ -109,7 +109,7 @@
                         </p>
 
                         <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 text-xs md:col-span-4 dark:border-zinc-800 dark:bg-zinc-950">
-                            <span class="block font-bold uppercase tracking-wider text-brand-navy dark:text-teal-300">Key Output</span>
+                            <span class="block font-semibold uppercase tracking-wider text-brand-navy dark:text-teal-300">Key Output</span>
                             <span class="mt-1 block text-slate-600 dark:text-zinc-400">{{ $meta['deliverable'] }}</span>
                         </div>
                     </div>

@@ -119,7 +119,7 @@
                     {{-- Core Trust Highlights --}}
                     <div class="mt-10 grid grid-cols-3 gap-4 border-t border-slate-200 pt-7 sm:gap-6 dark:border-zinc-800">
                         <div>
-                            <div class="text-lg font-bold text-brand-navy sm:text-2xl dark:text-sky-300">
+                            <div class="text-lg font-semibold text-brand-navy sm:text-2xl dark:text-sky-300">
                                 Xero Cloud
                             </div>
                             <div class="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
@@ -127,7 +127,7 @@
                             </div>
                         </div>
                         <div>
-                            <div class="text-lg font-bold text-brand-teal-deep dark:text-brand-teal sm:text-2xl">
+                            <div class="text-lg font-semibold text-brand-teal-deep dark:text-brand-teal sm:text-2xl">
                                 AI-Aided
                             </div>
                             <div class="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
@@ -135,7 +135,7 @@
                             </div>
                         </div>
                         <div>
-                            <div class="text-lg font-bold sm:text-2xl">
+                            <div class="text-lg font-semibold sm:text-2xl">
                                 Port Moresby
                             </div>
                             <div class="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
@@ -161,7 +161,7 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/45 to-transparent"></div>
                             <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between text-white">
                                 <div>
-                                    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-300">
+                                    <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-300">
                                         Kapital PNG &middot; Live Cloud Feed
                                     </span>
                                     <h2 class="font-serif text-lg font-medium leading-tight">
@@ -179,20 +179,20 @@
                             <div class="grid grid-cols-2 gap-3">
                                 <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
                                     <span class="text-xs text-slate-600 dark:text-zinc-400">Operating Cash (PGK)</span>
-                                    <div class="mt-1 text-lg font-bold">K 418,920</div>
+                                    <div class="mt-1 text-lg font-semibold">K 418,920</div>
                                     <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                                         +12.4% vs prior 30d
                                     </span>
                                 </div>
                                 <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
                                     <span class="text-xs text-slate-600 dark:text-zinc-400">GST &amp; Statutory Status</span>
-                                    <div class="mt-1 text-lg font-bold text-brand-teal-deep dark:text-brand-teal">Reconciled</div>
+                                    <div class="mt-1 text-lg font-semibold text-brand-teal-deep dark:text-brand-teal">Reconciled</div>
                                     <span class="text-[11px] text-slate-600 dark:text-zinc-400">Zero uncoded bank lines</span>
                                 </div>
                             </div>
 
                             <div class="mt-4 rounded-xl border border-brand-teal/30 bg-brand-teal/5 p-4 dark:border-teal-400/25 dark:bg-teal-950/20">
-                                <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-teal-300">
+                                <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-navy dark:text-teal-300">
                                     <x-icon name="sparkles" class="h-3.5 w-3.5 text-brand-teal" />
                                     <span>AI Plain-Language Summary</span>
                                 </div>
@@ -238,7 +238,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         About DAS KAPITAL LIMITED
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -281,7 +281,7 @@
                             <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
                             <div class="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-white">
                                 <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-widest text-teal-300">
+                                    <span class="text-[11px] font-semibold uppercase tracking-widest text-teal-300">
                                         Vision City, Waigani &middot; Port Moresby
                                     </span>
                                     <p class="text-sm font-medium">
@@ -298,7 +298,7 @@
 
                 <div class="flex flex-col justify-center gap-6 lg:col-span-5">
                     <div class="rounded-2xl border border-brand-navy/15 bg-brand-navy p-6 text-white sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-300">
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">
                             Our Mission
                         </span>
                         <p class="mt-3 font-serif text-lg leading-relaxed sm:text-xl">
@@ -307,7 +307,7 @@
                     </div>
 
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                             Our Vision
                         </span>
                         <p class="mt-3 font-serif text-lg leading-relaxed sm:text-xl">
@@ -326,7 +326,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         Our Services
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -364,7 +364,7 @@
                                 <div>
                                     <span
                                         :class="activeService === '{{ $service['id'] }}' ? 'text-teal-300' : 'text-brand-teal-deep dark:text-brand-teal'"
-                                        class="text-[11px] font-bold tracking-widest"
+                                        class="text-[11px] font-semibold tracking-widest"
                                     >
                                         {{ $service['code'] }}
                                     </span>
@@ -402,7 +402,7 @@
                                 />
                                 <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/45 to-transparent"></div>
                                 <div class="absolute bottom-4 left-6 right-6 text-white">
-                                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
+                                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
                                         {{ $service['badge'] }}
                                     </span>
                                     <h3 class="mt-1 font-serif text-2xl font-medium sm:text-3xl">
@@ -426,7 +426,7 @@
                                 </div>
 
                                 <div class="mt-7">
-                                    <h4 class="text-xs font-bold uppercase tracking-wider opacity-75">
+                                    <h4 class="text-xs font-semibold uppercase tracking-wider opacity-75">
                                         Included Scope &amp; Deliverables
                                     </h4>
                                     <ul class="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -474,7 +474,7 @@
     <section id="sectors" class="py-20" x-data="{ activeSector: '{{ $sectors[0]['id'] }}' }">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                     Who We Serve
                 </span>
                 <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -505,7 +505,7 @@
                             />
                             <span
                                 :class="activeSector === '{{ $sector['id'] }}' ? 'text-teal-200' : 'text-slate-600 dark:text-zinc-400'"
-                                class="text-[10px] font-bold uppercase tracking-wider"
+                                class="text-[10px] font-semibold uppercase tracking-wider"
                             >
                                 {{ $sector['kpiFocus'] }}
                             </span>
@@ -537,7 +537,7 @@
                             </div>
                             <div class="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-7 md:col-span-8">
                                 <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-teal-deep dark:text-brand-teal">
                                         Sector Focus &middot; {{ $sector['kpiFocus'] }}
                                     </span>
                                     <h3 class="mt-1 font-serif text-xl font-medium">
@@ -569,7 +569,7 @@
             {{-- Why Choose DAS KAPITAL LIMITED --}}
             <div class="mt-20">
                 <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         Why Choose DAS KAPITAL LIMITED
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -597,7 +597,7 @@
             {{-- How We Work — 5-Step Process --}}
             <div id="process" class="mt-20">
                 <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         How We Work
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -608,7 +608,7 @@
                 <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                     @foreach($howWeWork as $item)
                         <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-teal/15 text-xs font-bold text-brand-navy dark:text-brand-teal">
+                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-teal/15 text-xs font-semibold text-brand-navy dark:text-brand-teal">
                                 {{ $item['step'] }}
                             </span>
                             <h3 class="mt-4 font-serif text-base font-semibold">
@@ -625,7 +625,7 @@
             {{-- SEO FAQ Accordion (Native <details>) --}}
             <div class="mt-20">
                 <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                         Frequently Asked Questions
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
@@ -669,7 +669,7 @@
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-300">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-teal-300">
                         Get In Touch
                     </span>
                     <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
@@ -684,7 +684,7 @@
                     <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
                         <div class="rounded-xl border border-white/15 bg-white/5 p-4">
                             <x-icon name="map-pin" class="h-5 w-5 text-teal-300" />
-                            <div class="mt-2.5 text-xs font-bold uppercase tracking-wider text-teal-200">
+                            <div class="mt-2.5 text-xs font-semibold uppercase tracking-wider text-teal-200">
                                 Office Address
                             </div>
                             <p class="mt-1 text-xs leading-relaxed text-slate-200">
@@ -697,7 +697,7 @@
                             class="rounded-xl border border-white/15 bg-white/5 p-4 transition-colors hover:bg-white/10"
                         >
                             <x-icon name="phone" class="h-5 w-5 text-teal-300" />
-                            <div class="mt-2.5 text-xs font-bold uppercase tracking-wider text-teal-200">
+                            <div class="mt-2.5 text-xs font-semibold uppercase tracking-wider text-teal-200">
                                 Phone
                             </div>
                             <p class="mt-1 text-sm font-semibold text-white">{{ \App\Data\CorporateProfile::PHONE }}</p>
@@ -711,7 +711,7 @@
                             class="rounded-xl border border-white/15 bg-white/5 p-4 transition-colors hover:bg-white/10"
                         >
                             <x-icon name="mail" class="h-5 w-5 text-teal-300" />
-                            <div class="mt-2.5 text-xs font-bold uppercase tracking-wider text-teal-200">
+                            <div class="mt-2.5 text-xs font-semibold uppercase tracking-wider text-teal-200">
                                 Email
                             </div>
                             <p class="mt-1 break-all text-xs font-semibold text-white sm:text-sm">

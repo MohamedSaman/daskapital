@@ -3,7 +3,7 @@
         {{-- Admin Top Bar --}}
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6 dark:border-zinc-800">
             <div>
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep dark:text-brand-teal">
                     MySQL Backend &middot; kapital
                 </span>
                 <h1 class="mt-1 font-serif text-3xl font-medium">
@@ -28,19 +28,19 @@
         <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                 <span class="text-xs text-slate-500 dark:text-zinc-400">Total Inquiries</span>
-                <div class="mt-1 text-2xl font-bold">{{ $stats['totalInquiries'] }}</div>
+                <div class="mt-1 text-2xl font-semibold">{{ $stats['totalInquiries'] }}</div>
             </div>
             <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                 <span class="text-xs text-slate-500 dark:text-zinc-400">New Leads</span>
-                <div class="mt-1 text-2xl font-bold text-brand-teal-deep dark:text-brand-teal">{{ $stats['newInquiries'] }}</div>
+                <div class="mt-1 text-2xl font-semibold text-brand-teal-deep dark:text-brand-teal">{{ $stats['newInquiries'] }}</div>
             </div>
             <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                 <span class="text-xs text-slate-500 dark:text-zinc-400">Published Insights</span>
-                <div class="mt-1 text-2xl font-bold">{{ $stats['publishedPosts'] }}</div>
+                <div class="mt-1 text-2xl font-semibold">{{ $stats['publishedPosts'] }}</div>
             </div>
             <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
                 <span class="text-xs text-slate-500 dark:text-zinc-400">Active Services</span>
-                <div class="mt-1 text-2xl font-bold">{{ $stats['activeServices'] }}</div>
+                <div class="mt-1 text-2xl font-semibold">{{ $stats['activeServices'] }}</div>
             </div>
         </div>
 
@@ -110,7 +110,7 @@
                                     <div class="text-xs text-slate-500 dark:text-zinc-400">{{ $inq->service_topic }} &middot; {{ $inq->email }}</div>
                                 </div>
                                 <div class="text-right">
-                                    <span class="inline-block rounded-full bg-brand-teal/15 px-2.5 py-0.5 text-[11px] font-bold uppercase text-brand-navy dark:text-brand-teal">
+                                    <span class="inline-block rounded-full bg-brand-teal/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-brand-navy dark:text-brand-teal">
                                         {{ $inq->status }}
                                     </span>
                                     <div class="mt-1 text-[11px] text-slate-400">{{ $inq->created_at?->diffForHumans() }}</div>
@@ -126,17 +126,17 @@
                     @if($this->selectedInquiry)
                         <h2 class="font-serif text-xl font-medium">Lead Details #{{ $this->selectedInquiry->id }}</h2>
                         <dl class="mt-4 space-y-2 text-xs">
-                            <div><dt class="font-bold text-slate-500">Name:</dt><dd>{{ $this->selectedInquiry->full_name }}</dd></div>
-                            <div><dt class="font-bold text-slate-500">Organisation:</dt><dd>{{ $this->selectedInquiry->business_name }}</dd></div>
-                            <div><dt class="font-bold text-slate-500">Email / Phone:</dt><dd>{{ $this->selectedInquiry->email }} &middot; {{ $this->selectedInquiry->phone ?: 'N/A' }}</dd></div>
-                            <div><dt class="font-bold text-slate-500">Sector:</dt><dd>{{ $this->selectedInquiry->sector }}</dd></div>
-                            <div><dt class="font-bold text-slate-500">Topic:</dt><dd>{{ $this->selectedInquiry->service_topic }}</dd></div>
+                            <div><dt class="font-semibold text-slate-500">Name:</dt><dd>{{ $this->selectedInquiry->full_name }}</dd></div>
+                            <div><dt class="font-semibold text-slate-500">Organisation:</dt><dd>{{ $this->selectedInquiry->business_name }}</dd></div>
+                            <div><dt class="font-semibold text-slate-500">Email / Phone:</dt><dd>{{ $this->selectedInquiry->email }} &middot; {{ $this->selectedInquiry->phone ?: 'N/A' }}</dd></div>
+                            <div><dt class="font-semibold text-slate-500">Sector:</dt><dd>{{ $this->selectedInquiry->sector }}</dd></div>
+                            <div><dt class="font-semibold text-slate-500">Topic:</dt><dd>{{ $this->selectedInquiry->service_topic }}</dd></div>
                             @if($this->selectedInquiry->message)
-                                <div><dt class="font-bold text-slate-500">Message:</dt><dd class="mt-1 rounded bg-slate-50 p-2 dark:bg-zinc-950">{{ $this->selectedInquiry->message }}</dd></div>
+                                <div><dt class="font-semibold text-slate-500">Message:</dt><dd class="mt-1 rounded bg-slate-50 p-2 dark:bg-zinc-950">{{ $this->selectedInquiry->message }}</dd></div>
                             @endif
                             @if(!empty($this->selectedInquiry->blueprint_config))
                                 <div>
-                                    <dt class="font-bold text-slate-500">Solution Builder Blueprint:</dt>
+                                    <dt class="font-semibold text-slate-500">Solution Builder Blueprint:</dt>
                                     <dd class="mt-1 rounded bg-brand-teal/10 p-2 text-[11px]">
                                         {{ $this->selectedInquiry->blueprint_config['tierLabel'] ?? '' }} &middot;
                                         {{ $this->selectedInquiry->blueprint_config['cadenceLabel'] ?? '' }} &middot;
