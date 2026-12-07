@@ -13,9 +13,14 @@
 @import '@fontsource/newsreader/600.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
 @source '../../app/Livewire/**/*.php';
+
+/* Reference material and project notes: not site markup. */
+@source not '../../reference';
+@source not '../../AUDIT.md';
+@source not '../../COPY.md';
+@source not '../../copy.md';
 
 @custom-variant dark {
     &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
