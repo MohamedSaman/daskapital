@@ -57,7 +57,7 @@
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3">
                         <a
-                            href="{{ url('/book-assessment') }}"
+                            href="{{ route('book-assessment') }}"
                             class="inline-flex items-center rounded-lg bg-brand-navy px-5 py-3 text-sm font-semibold text-white hover:bg-brand-navy-dark"
                         >
                             Book a free assessment

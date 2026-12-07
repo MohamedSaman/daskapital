@@ -27,7 +27,7 @@ class EnquiryMailTest extends TestCase
     {
         Mail::fake();
 
-        $this->submitContactForm()->assertSet('submitted', true);
+        $this->submitContactForm()->assertRedirect(route('thank-you'));
 
         Mail::assertQueued(NewConsultationInquiry::class);
         Mail::assertNotSent(NewConsultationInquiry::class);
@@ -39,7 +39,7 @@ class EnquiryMailTest extends TestCase
 
         $this->submitContactForm()
             ->assertHasNoErrors()
-            ->assertSet('submitted', true);
+            ->assertRedirect(route('thank-you'));
 
         $this->assertSame(1, Inquiry::count());
         $this->assertSame(1, DB::table('jobs')->count());
@@ -54,7 +54,7 @@ class EnquiryMailTest extends TestCase
 
         $this->submitContactForm()
             ->assertHasNoErrors()
-            ->assertSet('submitted', true);
+            ->assertRedirect(route('thank-you'));
 
         $inquiry = Inquiry::sole();
         $this->assertSame('Kila Vagi', $inquiry->full_name);
@@ -75,7 +75,7 @@ class EnquiryMailTest extends TestCase
 
         $this->submitContactForm()
             ->assertHasNoErrors()
-            ->assertSet('submitted', true);
+            ->assertRedirect(route('thank-you'));
 
         $this->assertSame(1, Inquiry::count());
 
@@ -109,6 +109,7 @@ class EnquiryMailTest extends TestCase
             ->set('fullName', 'Kila Vagi')
             ->set('businessName', 'Waigani Trading Ltd')
             ->set('email', 'kila@waiganitrading.com.pg')
+            ->set('message', 'Looking to move from Excel to Xero.')
             ->call('submit');
     }
 

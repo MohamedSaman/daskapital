@@ -13,15 +13,14 @@ class FormErrorMessagesTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_contact_form_shows_sector_and_message_errors_linked_to_their_fields(): void
+    public function test_contact_form_shows_name_and_message_errors_linked_to_their_fields(): void
     {
         Livewire::test(ContactForm::class)
-            ->set('sector', '')
             ->set('message', str_repeat('a', 2001))
             ->call('submit')
-            ->assertHasErrors(['sector', 'message'])
-            ->assertSeeHtml('aria-describedby="contact-sector-error"')
-            ->assertSeeHtml('id="contact-sector-error"')
+            ->assertHasErrors(['fullName', 'message'])
+            ->assertSeeHtml('aria-describedby="contact-full-name-error"')
+            ->assertSeeHtml('id="contact-full-name-error"')
             ->assertSeeHtml('aria-describedby="contact-message-error"')
             ->assertSeeHtml('id="contact-message-error"');
     }

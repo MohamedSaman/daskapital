@@ -34,10 +34,18 @@
                 <td style="padding: 8px 0; font-weight: 600; color: #475569;">Phone:</td>
                 <td style="padding: 8px 0;">{{ $inquiry->phone ?: 'Not provided' }}</td>
             </tr>
-            <tr>
-                <td style="padding: 8px 0; font-weight: 600; color: #475569;">Industry:</td>
-                <td style="padding: 8px 0;">{{ $inquiry->sector }}</td>
-            </tr>
+            @if($inquiry->sector)
+                <tr>
+                    <td style="padding: 8px 0; font-weight: 600; color: #475569;">Industry:</td>
+                    <td style="padding: 8px 0;">{{ $inquiry->sector }}</td>
+                </tr>
+            @endif
+            @if($inquiry->books_method)
+                <tr>
+                    <td style="padding: 8px 0; font-weight: 600; color: #475569;">Books kept in:</td>
+                    <td style="padding: 8px 0;">{{ $inquiry->books_method }}</td>
+                </tr>
+            @endif
         </table>
 
         @if($inquiry->message)

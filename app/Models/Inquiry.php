@@ -13,6 +13,7 @@ class Inquiry extends Model
         'email',
         'phone',
         'sector',
+        'books_method',
         'message',
         'blueprint_config',
         'source_page',

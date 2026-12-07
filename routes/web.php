@@ -16,6 +16,9 @@ Route::get('/how-we-work', [SiteController::class, 'process'])->name('process');
 Route::get('/insights', [SiteController::class, 'insightsIndex'])->name('insights.index');
 Route::get('/insights/{slug}', [SiteController::class, 'insightShow'])->name('insights.show');
 Route::get('/contact', [SiteController::class, 'contact'])->name('contact');
+Route::view('/book-assessment', 'pages.book-assessment')->name('book-assessment');
+Route::get('/thank-you', [SiteController::class, 'thankYou'])->name('thank-you');
+Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy-policy');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 
 Route::prefix('admin')->name('admin.')->group(function () {

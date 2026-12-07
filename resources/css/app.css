@@ -49,6 +49,14 @@ body {
     }
 }
 
+/* Wording the client still has to supply: visible on the page until confirmed. */
+mark.to-confirm {
+    background-color: #FEF08A;
+    color: #0F172A;
+    padding: 0 0.2em;
+    border-radius: 2px;
+}
+
 /* Livewire cloak helper */
 [x-cloak] {
     display: none !important;

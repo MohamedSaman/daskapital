@@ -71,7 +71,7 @@
                                 View Full Details
                             </a>
                             <a
-                                href="{{ url('/book-assessment') }}"
+                                href="{{ route('book-assessment') }}"
                                 class="rounded-lg bg-brand-navy px-4 py-2 text-sm font-semibold text-white hover:bg-brand-navy-dark"
                             >
                                 Book a free assessment

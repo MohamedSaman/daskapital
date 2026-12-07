@@ -1,35 +1,11 @@
-<div class="rounded-2xl border border-rule bg-white p-6 sm:p-8">
-    <h2 class="font-serif text-2xl font-medium text-brand-navy">
-        Request a Discovery Assessment
-    </h2>
-    <p class="mt-1.5 text-sm text-slate-600">
-        Share your current accounting setup and our Port Moresby team will respond within one business day.
-    </p>
+<form wire:submit="submit" novalidate class="space-y-4 rounded-2xl border border-rule bg-white p-6 sm:p-8">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <x-form-field id="contact-full-name" label="Your name" model="fullName" :error="$errors->first('fullName')" required autocomplete="name" />
+        <x-form-field id="contact-business-name" label="Business name" model="businessName" :error="$errors->first('businessName')" required autocomplete="organization" />
+        <x-form-field id="contact-email" label="Email" model="email" type="email" :error="$errors->first('email')" required autocomplete="email" />
+        <x-form-field id="contact-phone" label="Phone" model="phone" type="tel" :error="$errors->first('phone')" autocomplete="tel" />
+    </div>
+    <x-form-field id="contact-message" label="Message" model="message" as="textarea" :error="$errors->first('message')" required />
 
-    @if($submitted)
-        <div role="status" aria-live="polite" class="mt-6 rounded-xl border border-brand-teal/30 bg-brand-teal/5 p-6 text-center">
-            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-500/15 text-brand-teal">
-                <x-icon name="check" class="h-6 w-6" />
-            </div>
-            <h3 class="mt-4 font-serif text-xl font-medium">
-                Enquiry Sent to Port Moresby Desk
-            </h3>
-            <p class="mt-2 text-sm text-slate-600">
-                Thank you, <strong>{{ $fullName }}</strong>. We have logged your inquiry regarding
-                <strong>{{ $serviceTopic }}</strong> and notified <strong>{{ \App\Data\CorporateProfile::EMAIL }}</strong>.
-            </p>
-            <button
-                type="button"
-                wire:click="resetInquiryForm"
-                class="mt-5 rounded-lg bg-brand-navy px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-navy-dark cursor-pointer"
-            >
-                Send Another Inquiry
-            </button>
-        </div>
-    @else
-        @include('livewire.partials.consultation-fields', [
-            'idPrefix' => 'contact',
-            'submitLabel' => 'Send Consultation Request',
-        ])
-    @endif
-</div>
+    <x-form-footer prefix="contact" button="Send message" />
+</form>

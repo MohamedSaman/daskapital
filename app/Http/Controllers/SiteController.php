@@ -82,6 +82,13 @@ class SiteController extends Controller
         ]);
     }
 
+    public function thankYou(): View
+    {
+        return view('pages.thank-you', [
+            'fromBooking' => session('enquiry_source') === 'book-assessment',
+        ]);
+    }
+
     public function process(): View
     {
         return view('pages.process', [
@@ -123,6 +130,8 @@ class SiteController extends Controller
             ['loc' => route('process'), 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => route('insights.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('contact'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('book-assessment'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('privacy-policy'), 'priority' => '0.3', 'changefreq' => 'yearly'],
         ];
 
         foreach (CorporateProfile::services() as $service) {

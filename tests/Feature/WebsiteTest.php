@@ -104,10 +104,9 @@ class WebsiteTest extends TestCase
             ->set('businessName', 'Waigani Trading Ltd')
             ->set('email', 'kila@waiganitrading.com.pg')
             ->set('phone', '+675 7000 1234')
-            ->set('sector', 'Retail, Trade & Services')
             ->set('message', 'Looking to move from Excel to Xero.')
             ->call('submit')
-            ->assertSet('submitted', true);
+            ->assertRedirect(route('thank-you'));
 
         $this->assertDatabaseHas('inquiries', [
             'full_name' => 'Kila Vagi',
@@ -125,7 +124,7 @@ class WebsiteTest extends TestCase
 
         Livewire::test(ContactForm::class)
             ->call('submit')
-            ->assertHasErrors(['fullName', 'businessName', 'email']);
+            ->assertHasErrors(['fullName', 'businessName', 'email', 'message']);
 
         Livewire::test(ContactForm::class)
             ->set('websiteUrl', 'https://spam.example.com')
@@ -133,7 +132,7 @@ class WebsiteTest extends TestCase
             ->set('businessName', 'Spam Co')
             ->set('email', 'bot@example.com')
             ->call('submit')
-            ->assertSet('submitted', true);
+            ->assertRedirect(route('thank-you'));
 
         $this->assertSame(0, Inquiry::count());
         Mail::assertNothingSent();

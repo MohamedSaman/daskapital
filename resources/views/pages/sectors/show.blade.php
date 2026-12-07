@@ -75,7 +75,7 @@
                 </div>
 
                 <aside class="space-y-6 lg:col-span-4">
-                    <livewire:contact-form :topic="'Sector Inquiry: '.$sector['name']" />
+                    <livewire:contact-form />
 
                     <div class="rounded-2xl border border-rule bg-white p-6">
                         <h2 class="font-serif text-lg font-semibold">Other PNG Industries</h2>

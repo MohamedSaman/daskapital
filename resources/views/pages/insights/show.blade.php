@@ -77,7 +77,7 @@
                 </div>
 
                 <aside class="space-y-6 lg:col-span-4">
-                    <livewire:contact-form :topic="'Article Inquiry: '.$post->title" />
+                    <livewire:contact-form />
 
                     @if($relatedPosts->isNotEmpty())
                         <div class="rounded-2xl border border-rule bg-white p-6">

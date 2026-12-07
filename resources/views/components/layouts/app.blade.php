@@ -99,7 +99,7 @@
 
             <div class="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
                 <a
-                    href="{{ url('/book-assessment') }}"
+                    href="{{ route('book-assessment') }}"
                     class="hidden rounded-lg bg-brand-navy px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark sm:inline-flex"
                 >
                     Book a free assessment
@@ -184,7 +184,7 @@
             <x-icon name="message-circle" class="h-4 w-4" />
             WhatsApp
         </a>
-        <a href="{{ url('/book-assessment') }}" class="flex items-center justify-center bg-brand-navy py-3.5 text-white">
+        <a href="{{ route('book-assessment') }}" class="flex items-center justify-center bg-brand-navy py-3.5 text-white">
             Book
         </a>
     </nav>

@@ -129,7 +129,12 @@
                             <div><dt class="font-semibold text-slate-500">Name:</dt><dd>{{ $this->selectedInquiry->full_name }}</dd></div>
                             <div><dt class="font-semibold text-slate-500">Organisation:</dt><dd>{{ $this->selectedInquiry->business_name }}</dd></div>
                             <div><dt class="font-semibold text-slate-500">Email / Phone:</dt><dd>{{ $this->selectedInquiry->email }} &middot; {{ $this->selectedInquiry->phone ?: 'N/A' }}</dd></div>
-                            <div><dt class="font-semibold text-slate-500">Industry:</dt><dd>{{ $this->selectedInquiry->sector }}</dd></div>
+                            @if($this->selectedInquiry->sector)
+                                <div><dt class="font-semibold text-slate-500">Industry:</dt><dd>{{ $this->selectedInquiry->sector }}</dd></div>
+                            @endif
+                            @if($this->selectedInquiry->books_method)
+                                <div><dt class="font-semibold text-slate-500">Books kept in:</dt><dd>{{ $this->selectedInquiry->books_method }}</dd></div>
+                            @endif
                             <div><dt class="font-semibold text-slate-500">Topic:</dt><dd>{{ $this->selectedInquiry->service_topic }}</dd></div>
                             @if($this->selectedInquiry->message)
                                 <div><dt class="font-semibold text-slate-500">Message:</dt><dd class="mt-1 rounded bg-slate-50 p-2">{{ $this->selectedInquiry->message }}</dd></div>
