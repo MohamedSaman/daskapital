@@ -23,9 +23,6 @@ trait HandlesConsultationSubmission
 
     public string $message = '';
 
-    /** @var array<string, mixed>|null */
-    public ?array $blueprintConfig = null;
-
     /** Honeypot field: must remain empty */
     public string $websiteUrl = '';
 
@@ -92,7 +89,6 @@ trait HandlesConsultationSubmission
             'phone' => $validated['phone'],
             'sector' => $validated['sector'],
             'message' => $validated['message'],
-            'blueprint_config' => $this->blueprintConfig,
             'source_page' => $sourcePage,
         ]);
 
@@ -101,7 +97,7 @@ trait HandlesConsultationSubmission
 
     public function resetInquiryForm(): void
     {
-        $this->reset(['fullName', 'businessName', 'email', 'phone', 'message', 'blueprintConfig', 'websiteUrl', 'submitted']);
+        $this->reset(['fullName', 'businessName', 'email', 'phone', 'message', 'websiteUrl', 'submitted']);
         $this->sector = 'Retail, Trade & Services';
         $this->resetValidation();
     }

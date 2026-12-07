@@ -6,7 +6,6 @@ use App\Data\CorporateProfile;
 use App\Livewire\Admin\Dashboard;
 use App\Livewire\ConsultationModal;
 use App\Livewire\ContactForm;
-use App\Livewire\SolutionBuilder;
 use App\Mail\NewConsultationInquiry;
 use App\Models\Inquiry;
 use App\Models\Post;
@@ -35,7 +34,6 @@ class WebsiteTest extends TestCase
             ->assertSee('application/ld+json', false)
             ->assertSee('AccountingService', false)
             ->assertSee('FAQPage', false)
-            ->assertSeeLivewire(SolutionBuilder::class)
             ->assertSeeLivewire(ConsultationModal::class);
     }
 
@@ -45,7 +43,6 @@ class WebsiteTest extends TestCase
 
         $this->get('/about')->assertOk()->assertSee('Our Mission');
         $this->get('/services')->assertOk()->assertSee('Cloud Bookkeeping Services');
-        $this->get('/ai-studio')->assertOk()->assertSee('Kapital PNG AI Analytics')->assertSeeLivewire(SolutionBuilder::class);
         $this->get('/industries')->assertOk()->assertSee('Import &amp; Export Businesses', false)
             ->assertSee('>Industries</a>', false)
             ->assertDontSee('>Sectors</a>', false);
@@ -78,27 +75,20 @@ class WebsiteTest extends TestCase
         $this->get('/sitemap.xml')
             ->assertOk()
             ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
-            ->assertSee('/ai-studio', false)
+            ->assertDontSee('/ai-studio', false)
             ->assertSee('/how-we-work', false)
             ->assertSee('/services/cloud-bookkeeping-png', false)
             ->assertSee('/industries/ngos-not-for-profit-png', false)
             ->assertSee('/insights/xero-cloud-bookkeeping-png-gst-compliance', false);
     }
 
-    public function test_solution_builder_computes_tiers_and_dispatches_consultation_event(): void
+    public function test_ai_studio_redirects_permanently_to_the_analytics_service(): void
     {
-        Livewire::test(SolutionBuilder::class)
-            ->assertSee('Growth Enterprise Tier')
-            ->set('monthlyTxVolume', 200)
-            ->assertSee('Emerging SME Tier')
-            ->set('monthlyTxVolume', 1200)
-            ->assertSee('Multi-Unit Commercial Tier')
-            ->call('setCadence', 'daily')
-            ->assertSee('Daily Live Treasury &amp; Books', false)
-            ->call('setAiLevel', 'cfo')
-            ->assertSee('Outsourced Finance + Full AI Advisory')
-            ->call('requestProposal')
-            ->assertDispatched('open-consultation');
+        $this->get('/ai-studio')
+            ->assertStatus(301)
+            ->assertRedirect('/services/ai-financial-analytics');
+
+        $this->get('/')->assertDontSee('AI Studio');
     }
 
     public function test_consultation_modal_validates_stores_inquiry_and_sends_mail(): void
@@ -106,13 +96,7 @@ class WebsiteTest extends TestCase
         Mail::fake();
 
         Livewire::test(ConsultationModal::class)
-            ->call('prepareModal', 'Cloud Bookkeeping Services', [
-                'tierLabel' => 'Growth Enterprise Tier',
-                'cadenceLabel' => 'Weekly Cloud Pulse',
-                'aiName' => 'Executive AI Analytics Suite',
-                'monthlyTxVolume' => 350,
-                'needsXeroMigration' => true,
-            ])
+            ->call('prepareModal', 'Cloud Bookkeeping Services')
             ->set('fullName', 'Kila Vagi')
             ->set('businessName', 'Waigani Trading Ltd')
             ->set('email', 'kila@waiganitrading.com.pg')

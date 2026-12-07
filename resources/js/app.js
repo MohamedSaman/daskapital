@@ -55,11 +55,10 @@ window.closeNativeModal = function (id) {
     }
 };
 
-window.openConsultationModal = function (topic, blueprint = null) {
+window.openConsultationModal = function (topic) {
     if (window.Livewire) {
         window.Livewire.dispatch('open-consultation', {
             topic: topic || 'Cloud Bookkeeping & Xero Discovery',
-            blueprint: blueprint,
         });
     }
     window.openNativeModal('consultation-dialog');

@@ -11,14 +11,10 @@ class ConsultationModal extends Component
 {
     use HandlesConsultationSubmission;
 
-    /**
-     * @param  array<string, mixed>|null  $blueprint
-     */
     #[On('open-consultation')]
-    public function prepareModal(string $topic = 'Cloud Bookkeeping & Xero Discovery', ?array $blueprint = null): void
+    public function prepareModal(string $topic = 'Cloud Bookkeeping & Xero Discovery'): void
     {
         $this->serviceTopic = $topic;
-        $this->blueprintConfig = $blueprint;
         $this->submitted = false;
         $this->resetValidation();
     }

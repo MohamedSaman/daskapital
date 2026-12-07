@@ -65,7 +65,6 @@
             ['label' => 'How we work', 'route' => 'process', 'match' => ['process']],
             ['label' => 'About', 'route' => 'about', 'match' => ['about']],
             ['label' => 'Insights', 'route' => 'insights.index', 'match' => ['insights.*']],
-            ['label' => 'AI Studio', 'route' => 'ai-studio', 'match' => ['ai-studio']],
             ['label' => 'Contact', 'route' => 'contact', 'match' => ['contact']],
         ];
     @endphp

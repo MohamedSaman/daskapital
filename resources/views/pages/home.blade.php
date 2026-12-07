@@ -100,14 +100,6 @@
                         >
                             <span>Book a Discovery Assessment</span>
                         </button>
-
-                        <a
-                            href="#configurator"
-                            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50"
-                        >
-                            <x-icon name="cpu" class="h-4 w-4 text-brand-teal" />
-                            <span>Preview AI Analytics Output</span>
-                        </a>
                     </div>
 
                     {{-- Core Trust Highlights --}}
@@ -432,11 +424,6 @@
             </div>
         </div>
     </section>
-
-    {{-- ------------------------------------------------------------------ --}}
-    {{-- INTERACTIVE XERO + AI ANALYTICS BLUEPRINT STUDIO (LIVEWIRE)        --}}
-    {{-- ------------------------------------------------------------------ --}}
-    <livewire:solution-builder />
 
     {{-- ------------------------------------------------------------------ --}}
     {{-- WHO WE SERVE (7 PNG SECTORS), WHY CHOOSE US & HOW WE WORK          --}}

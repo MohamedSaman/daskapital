@@ -29,15 +29,6 @@
         @enderror
     </div>
 
-    @if(!empty($this->blueprintConfig))
-        <div class="rounded-xl border border-brand-teal/35 bg-brand-teal/5 px-3.5 py-2.5 text-xs text-slate-700">
-            <span class="font-semibold text-brand-navy">Attached Blueprint:</span>
-            {{ $this->blueprintConfig['tierLabel'] ?? '' }} &middot;
-            {{ $this->blueprintConfig['cadenceLabel'] ?? '' }} &middot;
-            {{ $this->blueprintConfig['aiName'] ?? '' }}
-        </div>
-    @endif
-
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
             <label for="{{ $idPrefix }}-full-name" class="mb-1 block text-xs font-medium">

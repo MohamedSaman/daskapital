@@ -9,7 +9,7 @@ Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/about', [SiteController::class, 'about'])->name('about');
 Route::get('/services', [SiteController::class, 'servicesIndex'])->name('services.index');
 Route::get('/services/{slug}', [SiteController::class, 'serviceShow'])->name('services.show');
-Route::get('/ai-studio', [SiteController::class, 'aiStudio'])->name('ai-studio');
+Route::permanentRedirect('/ai-studio', '/services/ai-financial-analytics');
 Route::get('/industries', [SiteController::class, 'sectorsIndex'])->name('sectors.index');
 Route::get('/industries/{slug}', [SiteController::class, 'sectorShow'])->name('sectors.show');
 Route::get('/how-we-work', [SiteController::class, 'process'])->name('process');

@@ -63,9 +63,6 @@
                         >
                             <span>Start Step 01: Discovery</span>
                         </button>
-                        <a href="{{ route('ai-studio') }}" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:bg-slate-50">
-                            <span>Open Solution Builder</span>
-                        </a>
                     </div>
                 </div>
 

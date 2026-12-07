@@ -82,13 +82,6 @@ class SiteController extends Controller
         ]);
     }
 
-    public function aiStudio(): View
-    {
-        return view('pages.ai-studio', [
-            'services' => CorporateProfile::services(),
-        ]);
-    }
-
     public function process(): View
     {
         return view('pages.process', [
@@ -126,7 +119,6 @@ class SiteController extends Controller
             ['loc' => route('home'), 'priority' => '1.0', 'changefreq' => 'weekly'],
             ['loc' => route('about'), 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => route('services.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-            ['loc' => route('ai-studio'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('sectors.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('process'), 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => route('insights.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
