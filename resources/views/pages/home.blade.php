@@ -54,7 +54,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                 {{-- Hero Left Copy --}}
-                <div class="lg:col-span-7">
+                <div class="lg:col-span-6 xl:col-span-7">
                     <h1 class="type-h1">
                         Smarter numbers. Stronger business. Built for Papua New Guinea.
                     </h1>
@@ -74,9 +74,8 @@
                     </div>
                 </div>
 
-                {{-- Hero visual: sample ledger. Bank lines resolve one by one on load (CSS only, once, under 2 s); reduced motion shows the finished state. --}}
-                <figure class="lg:col-span-5">
-                    <p class="text-sm text-slate-600">Sample report</p>
+                {{-- Hero visual: the sample ledger as a printed monthly report. Bank lines resolve one by one on load (CSS only, once, under 2 s); reduced motion shows the finished state. --}}
+                <figure class="lg:col-span-6 xl:col-span-5">
                     @php
                         $ledger = [
                             ['line' => 'Customer payment', 'amount' => '4,200', 'status' => 'Matched'],
@@ -85,33 +84,46 @@
                             ['line' => 'Supplier invoice (duplicate)', 'amount' => '2,150', 'status' => 'Flagged'],
                         ];
                     @endphp
-                    <table class="mt-3 w-full border-y border-rule bg-white text-left text-sm">
-                        <thead>
-                            <tr class="border-b border-rule text-slate-600">
-                                <th scope="col" class="px-4 py-2.5 font-medium">Bank line</th>
-                                <th scope="col" class="px-4 py-2.5 text-right font-medium">Amount</th>
-                                <th scope="col" class="px-4 py-2.5 text-right font-medium">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-rule">
-                            @foreach($ledger as $i => $row)
-                                <tr>
-                                    <td class="px-4 py-3 text-ink">{{ $row['line'] }}</td>
-                                    <td class="px-4 py-3 text-right whitespace-nowrap text-ink">K&nbsp;{{ $row['amount'] }}</td>
-                                    <td class="px-4 py-3 text-right">
-                                        <span class="ledger-status" style="--ledger-delay: {{ 0.3 * ($i + 1) }}s">
-                                            <span class="ledger-pending text-slate-600" aria-hidden="true">&hellip;</span>
-                                            <span @class(['ledger-final font-semibold', 'text-brand-teal-deep' => $row['status'] === 'Matched', 'text-variance' => $row['status'] === 'Flagged'])>{{ $row['status'] }}</span>
-                                        </span>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                    <p class="ledger-summary mt-4 text-base font-medium text-ink" style="--ledger-delay: 1.5s">
-                        Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.
-                    </p>
-                    <figcaption class="mt-2 text-xs text-slate-600">Sample figures for illustration only.</figcaption>
+                    <div class="report-sheet relative mr-3 mb-3 lg:-rotate-1">
+                        {{-- Second sheet: border only, 12px behind. --}}
+                        <div class="absolute inset-0 translate-x-3 translate-y-3 border border-rule bg-white" aria-hidden="true"></div>
+
+                        <div class="relative border border-rule bg-white">
+                            <div class="flex items-center gap-3 border-b border-rule px-5 py-3">
+                                <img src="{{ asset('images/logo-kapital-png.png') }}" alt="" width="378" height="175" class="h-10 w-auto shrink-0" fetchpriority="high">
+                                <p class="text-sm text-slate-600">Kapital PNG &middot; Monthly report &middot; Sample</p>
+                            </div>
+
+                            <table class="w-full text-left text-[1rem]">
+                                <thead>
+                                    <tr class="border-b border-rule text-slate-600">
+                                        <th scope="col" class="px-5 py-2.5 font-medium">Bank line</th>
+                                        <th scope="col" class="px-5 py-2.5 text-right font-medium">Amount</th>
+                                        <th scope="col" class="px-5 py-2.5 text-right font-medium">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-rule">
+                                    @foreach($ledger as $i => $row)
+                                        <tr>
+                                            <td class="px-5 py-3 text-ink">{{ $row['line'] }}</td>
+                                            <td class="px-5 py-3 text-right whitespace-nowrap text-ink">K&nbsp;{{ $row['amount'] }}</td>
+                                            <td class="px-5 py-3 text-right">
+                                                <span class="ledger-status" style="--ledger-delay: {{ 0.3 * ($i + 1) }}s">
+                                                    <span class="ledger-pending text-slate-600" aria-hidden="true">&hellip;</span>
+                                                    <span @class(['ledger-final font-semibold', 'text-brand-teal-deep' => $row['status'] === 'Matched', 'text-variance' => $row['status'] === 'Flagged'])>{{ $row['status'] }}</span>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+
+                            <p class="ledger-summary border-t border-rule px-5 py-4 text-[1rem] font-medium text-ink" style="--ledger-delay: 1.5s">
+                                Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.
+                            </p>
+                        </div>
+                    </div>
+                    <figcaption class="mt-3 text-xs text-slate-600">Sample figures for illustration only.</figcaption>
                 </figure>
             </div>
         </div>

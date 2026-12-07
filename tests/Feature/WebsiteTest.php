@@ -46,7 +46,10 @@ class WebsiteTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        $this->assertStringContainsString('Sample report', $html);
+        $this->assertStringContainsString('Kapital PNG &middot; Monthly report &middot; Sample', $html);
+        $this->assertStringContainsString('report-sheet relative mr-3 mb-3 lg:-rotate-1', $html);
+        $this->assertStringContainsString('absolute inset-0 translate-x-3 translate-y-3 border border-rule bg-white', $html);
+        $this->assertStringContainsString('images/logo-kapital-png.png', $html);
         $this->assertStringContainsString('Supplier invoice (duplicate)', $html);
         $this->assertSame(3, substr_count($html, '>Matched</span>'));
         $this->assertMatchesRegularExpression('/text-variance">Flagged<\/span>/', $html);
