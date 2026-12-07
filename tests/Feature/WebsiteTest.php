@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Data\CorporateProfile;
 use App\Livewire\Admin\Dashboard;
-use App\Livewire\ConsultationModal;
 use App\Livewire\ContactForm;
 use App\Mail\NewConsultationInquiry;
 use App\Models\Inquiry;
@@ -34,7 +33,12 @@ class WebsiteTest extends TestCase
             ->assertSee('application/ld+json', false)
             ->assertSee('AccountingService', false)
             ->assertSee('FAQPage', false)
-            ->assertSeeLivewire(ConsultationModal::class);
+            ->assertSee('href="'.url('/book-assessment').'"', false)
+            ->assertSee('href="tel:+67575388212"', false)
+            ->assertSee('href="https://wa.me/67575388212"', false)
+            ->assertDontSee('Get Started')
+            ->assertDontSee('profile-dialog', false)
+            ->assertDontSee('consultation-dialog', false);
     }
 
     public function test_all_public_seo_pages_insights_and_sitemap_return_ok(): void
@@ -91,12 +95,11 @@ class WebsiteTest extends TestCase
         $this->get('/')->assertDontSee('AI Studio');
     }
 
-    public function test_consultation_modal_validates_stores_inquiry_and_sends_mail(): void
+    public function test_contact_form_stores_inquiry_and_queues_mail(): void
     {
         Mail::fake();
 
-        Livewire::test(ConsultationModal::class)
-            ->call('prepareModal', 'Cloud Bookkeeping Services')
+        Livewire::test(ContactForm::class)
             ->set('fullName', 'Kila Vagi')
             ->set('businessName', 'Waigani Trading Ltd')
             ->set('email', 'kila@waiganitrading.com.pg')
@@ -110,7 +113,7 @@ class WebsiteTest extends TestCase
             'full_name' => 'Kila Vagi',
             'business_name' => 'Waigani Trading Ltd',
             'email' => 'kila@waiganitrading.com.pg',
-            'source_page' => 'consultation-modal',
+            'source_page' => 'contact-page',
         ]);
 
         Mail::assertQueued(NewConsultationInquiry::class);

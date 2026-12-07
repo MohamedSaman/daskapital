@@ -56,13 +56,12 @@
                         Whether you are moving off spreadsheets or already running Xero, our Port Moresby team follows a predictable, low-disruption onboarding and monthly delivery cycle built for Papua New Guinea SMEs.
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3">
-                        <button
-                            type="button"
-                            onclick="window.openConsultationModal('Step 1: Discovery & Assessment')"
-                            class="inline-flex items-center gap-2 rounded-lg bg-brand-navy px-5 py-3 text-sm font-semibold text-white hover:bg-brand-navy-dark cursor-pointer"
+                        <a
+                            href="{{ url('/book-assessment') }}"
+                            class="inline-flex items-center rounded-lg bg-brand-navy px-5 py-3 text-sm font-semibold text-white hover:bg-brand-navy-dark"
                         >
-                            <span>Start Step 01: Discovery</span>
-                        </button>
+                            Book a free assessment
+                        </a>
                     </div>
                 </div>
 

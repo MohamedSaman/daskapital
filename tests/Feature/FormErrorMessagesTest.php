@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Livewire\Admin\Dashboard;
-use App\Livewire\ConsultationModal;
 use App\Livewire\ContactForm;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -25,15 +24,6 @@ class FormErrorMessagesTest extends TestCase
             ->assertSeeHtml('id="contact-sector-error"')
             ->assertSeeHtml('aria-describedby="contact-message-error"')
             ->assertSeeHtml('id="contact-message-error"');
-    }
-
-    public function test_consultation_modal_uses_its_own_error_ids(): void
-    {
-        Livewire::test(ConsultationModal::class)
-            ->set('sector', '')
-            ->call('submit')
-            ->assertSeeHtml('aria-describedby="modal-sector-error"')
-            ->assertSeeHtml('id="modal-sector-error"');
     }
 
     public function test_admin_post_form_shows_errors_on_every_failing_field(): void

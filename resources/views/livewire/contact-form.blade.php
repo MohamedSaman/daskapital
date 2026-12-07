@@ -30,7 +30,6 @@
         @include('livewire.partials.consultation-fields', [
             'idPrefix' => 'contact',
             'submitLabel' => 'Send Consultation Request',
-            'showCancel' => false,
         ])
     @endif
 </div>

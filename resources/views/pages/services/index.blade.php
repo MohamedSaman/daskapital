@@ -70,13 +70,12 @@
                             <a href="{{ route('services.show', $service['slug']) }}" class="text-xs font-semibold text-brand-teal-deep hover:text-brand-teal-deep hover:underline underline-offset-4">
                                 View Full Details
                             </a>
-                            <button
-                                type="button"
-                                onclick='window.openConsultationModal(@json($service["title"]))'
-                                class="rounded-lg bg-brand-navy px-4 py-2 text-xs font-semibold text-white hover:bg-brand-navy-dark cursor-pointer"
+                            <a
+                                href="{{ url('/book-assessment') }}"
+                                class="rounded-lg bg-brand-navy px-4 py-2 text-sm font-semibold text-white hover:bg-brand-navy-dark"
                             >
-                                Enquire Now
-                            </button>
+                                Book a free assessment
+                            </a>
                         </div>
                     </article>
                 @endforeach

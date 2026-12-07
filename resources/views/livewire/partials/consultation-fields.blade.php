@@ -155,15 +155,6 @@
     </div>
 
     <div class="flex justify-end gap-3 pt-2">
-        @if($showCancel)
-            <button
-                type="button"
-                onclick="window.closeNativeModal('consultation-dialog')"
-                class="rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-semibold hover:bg-slate-100 cursor-pointer"
-            >
-                Cancel
-            </button>
-        @endif
         <button
             type="submit"
             wire:loading.attr="disabled"

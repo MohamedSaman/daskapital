@@ -93,13 +93,12 @@
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center gap-3.5">
-                        <button
-                            type="button"
-                            onclick="window.openConsultationModal('Bookkeeping & Xero Discovery Assessment')"
-                            class="inline-flex items-center gap-2 rounded-lg bg-brand-navy px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-brand-navy-dark cursor-pointer"
+                        <a
+                            href="{{ url('/book-assessment') }}"
+                            class="inline-flex items-center rounded-lg bg-brand-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark"
                         >
-                            <span>Book a Discovery Assessment</span>
-                        </button>
+                            Book a free assessment
+                        </a>
                     </div>
 
                     {{-- Core Trust Highlights --}}
@@ -198,15 +197,6 @@
                                     </div>
                                 @endforeach
                             </div>
-
-                            <button
-                                type="button"
-                                onclick="window.openNativeModal('profile-dialog')"
-                                class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-brand-navy/20 bg-brand-navy/5 py-3 text-xs font-semibold text-brand-navy transition-colors hover:bg-brand-navy/10 cursor-pointer"
-                            >
-                                <x-icon name="file-text" class="h-3.5 w-3.5 text-brand-teal" />
-                                <span>Read Full Business Profile</span>
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -409,13 +399,12 @@
                                     >
                                         View Full {{ $service['shortTitle'] }} Page
                                     </a>
-                                    <button
-                                        type="button"
-                                        onclick='window.openConsultationModal(@json($service["title"]))'
-                                        class="inline-flex items-center gap-2 rounded-lg bg-brand-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark cursor-pointer"
+                                    <a
+                                        href="{{ url('/book-assessment') }}"
+                                        class="inline-flex items-center rounded-lg bg-brand-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark"
                                     >
-                                        <span>Enquire About This Service</span>
-                                    </button>
+                                        Book a free assessment
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -504,13 +493,6 @@
                                         Explore {{ $sector['name'] }} Solutions
                                     </a>
                                 </div>
-                                <button
-                                    type="button"
-                                    onclick='window.openConsultationModal(@json("Sector Inquiry: ".$sector["name"]))'
-                                    class="shrink-0 rounded-lg border border-brand-navy px-4 py-2.5 text-xs font-semibold text-brand-navy transition-colors hover:bg-brand-navy/5 cursor-pointer"
-                                >
-                                    Consult For This Sector
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -676,22 +658,12 @@
                         </p>
 
                         <div class="mt-6 space-y-3">
-                            <button
-                                type="button"
-                                onclick="window.openConsultationModal('Discovery & Xero Assessment')"
-                                class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-navy px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark cursor-pointer"
+                            <a
+                                href="{{ url('/book-assessment') }}"
+                                class="flex w-full items-center justify-center rounded-xl bg-brand-navy px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark"
                             >
-                                <span>Book a Consultation</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                onclick="window.openNativeModal('profile-dialog')"
-                                class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-5 py-3.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 cursor-pointer"
-                            >
-                                <x-icon name="file-text" class="h-4 w-4 text-brand-teal" />
-                                <span>View Complete Business Profile</span>
-                            </button>
+                                Book a free assessment
+                            </a>
                         </div>
                     </div>
                 </div>
