@@ -169,10 +169,9 @@
     @endphp
     @if($teamPhotoSize)
         <figure class="photo-band h-[420px] w-full overflow-hidden bg-brand-navy">
-            {{-- Replace the alt text with a description of the photo once it is supplied. --}}
             <img
                 src="{{ asset($teamPhoto) }}"
-                alt="The Kapital PNG team"
+                alt="Two professionals reviewing financial reports at a table in a bright office"
                 width="{{ $teamPhotoSize[0] }}"
                 height="{{ $teamPhotoSize[1] }}"
                 loading="lazy"

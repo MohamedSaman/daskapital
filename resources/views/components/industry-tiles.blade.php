@@ -12,15 +12,25 @@
         'professional' => 'An empty modern office corridor with glass-walled rooms',
     ];
 
-    $tiles = array_map(function (array $sector) use ($currentPhotos) {
+    // Alt text for the photos in public/images/industries/, keyed by industry.
+    $industryPhotos = [
+        'retail' => "Shop owner checking the day's sales on a tablet behind the counter",
+        'import-export' => 'Logistics manager with a tablet at a container port',
+        'professional' => 'Consultant meeting a client in a small office',
+        'hospitality' => 'Guesthouse manager at the reception desk with a laptop',
+        'ngos' => 'Two staff members reviewing a project budget on a laptop',
+        'agriculture' => 'Coffee cooperative manager with a tablet among coffee plants',
+        'startups' => 'Founder working on a laptop in a co-working space',
+    ];
+
+    $tiles = array_map(function (array $sector) use ($currentPhotos, $industryPhotos) {
         $custom = 'images/industries/'.$sector['slug'].'.webp';
         $photo = null;
         $alt = '';
 
         if (is_file(public_path($custom))) {
             $photo = $custom;
-            // Replace with a description of the photo once it is supplied.
-            $alt = 'Photo for '.($sector['shortName'] ?? $sector['name']);
+            $alt = $industryPhotos[$sector['id'] ?? ''] ?? ($sector['shortName'] ?? $sector['name']);
         } elseif (isset($currentPhotos[$sector['id'] ?? '']) && ! empty($sector['image']) && is_file(public_path(ltrim($sector['image'], '/')))) {
             $photo = ltrim($sector['image'], '/');
             $alt = $currentPhotos[$sector['id']];

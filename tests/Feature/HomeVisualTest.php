@@ -104,7 +104,8 @@ class HomeVisualTest extends TestCase
         }
 
         try {
-            $this->assertStringContainsString('images/industries/agriculture-businesses-png.webp', $this->home());
+            $html = $this->home();
+            $this->assertMatchesRegularExpression('/<img\\s+src="[^"]+images\\/industries\\/agriculture-businesses-png\\.webp"\\s+alt="Coffee cooperative manager with a tablet among coffee plants"/', $html);
         } finally {
             if ($created) {
                 File::delete($file);

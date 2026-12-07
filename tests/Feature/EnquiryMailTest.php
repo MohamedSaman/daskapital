@@ -103,6 +103,23 @@ class EnquiryMailTest extends TestCase
             ->once();
     }
 
+    public function test_mail_header_is_plain_sentence_case_text(): void
+    {
+        $inquiry = Inquiry::create([
+            'service_topic' => 'Xero Migration',
+            'full_name' => 'Maria Gere',
+            'business_name' => 'NCD Logistics',
+            'email' => 'maria@ncdlogistics.com.pg',
+            'sector' => 'Import & Export Businesses',
+            'status' => 'new',
+        ]);
+
+        $html = (new NewConsultationInquiry($inquiry))->render();
+
+        $this->assertMatchesRegularExpression('/<p style="font-size: 14px; font-weight: 600; color: [^;]+; margin: 0 0 8px;">\s*Kapital PNG\s*<\/p>/', $html);
+        $this->assertDoesNotMatchRegularExpression('/letter-spacing[^>]*>\s*Kapital PNG/', $html);
+    }
+
     private function submitContactForm(): Testable
     {
         return Livewire::test(ContactForm::class)
