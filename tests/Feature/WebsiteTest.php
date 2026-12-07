@@ -30,7 +30,7 @@ class WebsiteTest extends TestCase
             ->assertSee('@keydown.escape.window="if (mobileOpen) { mobileOpen = false; $refs.menuToggle.focus() }"', false)
             ->assertSee('Das Kapital Limited')
             ->assertDontSee('DAS KAPITAL LIMITED')
-            ->assertSee('Smarter Numbers. Stronger Business.')
+            ->assertSee('Smarter numbers. Stronger business. Built for Papua New Guinea.')
             ->assertSee('application/ld+json', false)
             ->assertSee('AccountingService', false)
             ->assertDontSee('FAQPage', false)
@@ -110,13 +110,13 @@ class WebsiteTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->get('/about')->assertOk()->assertSee('Our Mission');
-        $this->get('/services')->assertOk()->assertSee('Cloud Bookkeeping Services');
-        $this->get('/industries')->assertOk()->assertSee('Import &amp; Export Businesses', false)
+        $this->get('/about')->assertOk()->assertSee('Our mission');
+        $this->get('/services')->assertOk()->assertSee('Our services');
+        $this->get('/industries')->assertOk()->assertSee('Import and export')
             ->assertSee('>Industries</a>', false)
             ->assertDontSee('>Sectors</a>', false);
-        $this->get('/how-we-work')->assertOk()->assertSee('Five Structured Steps to Real-Time Financial Clarity');
-        $this->get('/insights')->assertOk()->assertSee('PNG Cloud Bookkeeping');
+        $this->get('/how-we-work')->assertOk()->assertSee('What we need from you');
+        $this->get('/insights')->assertOk()->assertSee('Practical articles on Xero, GST, payroll and cash flow');
         $this->get('/contact')->assertOk()->assertSeeLivewire(ContactForm::class);
 
         foreach (CorporateProfile::services() as $service) {
@@ -149,6 +149,56 @@ class WebsiteTest extends TestCase
             ->assertSee('/services/cloud-bookkeeping-png', false)
             ->assertSee('/industries/ngos-not-for-profit-png', false)
             ->assertSee('/insights/xero-cloud-bookkeeping-png-gst-compliance', false);
+    }
+
+    public function test_copy_v1_wording_and_to_confirm_highlights(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<title>Cloud bookkeeping and Xero services in PNG | Kapital PNG</title>', false)
+            ->assertSee('Does this sound like your business?')
+            ->assertSee('Reports in plain language')
+            ->assertSee('Latest insights')
+            ->assertSee('<mark class="to-confirm">[To confirm: Xero partner badge, if Das Kapital is a Xero partner]</mark>', false)
+            ->assertSee('<mark class="to-confirm">[To confirm: business email on daskapitalpng.com]</mark>', false)
+            ->assertSee('href="mailto:daskapitalltd@gmail.com"', false)
+            ->assertSee('&copy; '.date('Y').' Das Kapital Limited', false);
+
+        $this->get('/contact')
+            ->assertOk()
+            ->assertSee('<mark class="to-confirm">[To confirm: reply time]</mark>', false)
+            ->assertSee('<mark class="to-confirm">[To confirm: street address and opening hours]</mark>', false);
+
+        $this->get('/about')->assertOk()
+            ->assertSee('<mark class="to-confirm">[To confirm: team names, roles, qualifications and photos]</mark>', false);
+
+        $this->get('/industries/ngos-not-for-profit-png')->assertOk()
+            ->assertSee('Bookkeeping for NGOs and not-for-profits')
+            ->assertSee('Common problems we fix')
+            ->assertSee('How we help');
+    }
+
+    public function test_service_faq_schema_leaves_out_placeholders(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $response = $this->get('/services/ai-financial-analytics')->assertOk()
+            ->assertSee('"@type": "FAQPage"', false)
+            ->assertSee('<mark class="to-confirm">[To confirm: which AI tools are used and how client data is handled]</mark>', false);
+
+        preg_match_all('/<script type="application\/ld\+json">(.*?)<\/script>/s', $response->getContent(), $blocks);
+        $faq = collect($blocks[1])->map(fn ($json) => json_decode($json, true))->firstWhere('@type', 'FAQPage');
+
+        $this->assertNotNull($faq);
+        $this->assertStringNotContainsString('To confirm', json_encode($faq));
+        $this->assertNotContains('Is my data shared with AI companies?', array_column($faq['mainEntity'], 'name'));
+        $this->assertCount(3, $faq['mainEntity']);
+
+        $this->get('/services/cloud-bookkeeping-png')->assertOk()
+            ->assertSee('What you get')
+            ->assertSee('Related:');
     }
 
     public function test_ai_studio_redirects_permanently_to_the_analytics_service(): void

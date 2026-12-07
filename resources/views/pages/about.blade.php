@@ -1,6 +1,6 @@
 <x-layouts.app
     title="About Das Kapital Limited | Kapital PNG"
-    description="Learn about Kapital PNG, a service of Das Kapital Limited:, our mission, vision, Port Moresby accounting governance, and 5-step cloud transition process for PNG SMEs."
+    description="Kapital PNG is the cloud bookkeeping and analytics service of Das Kapital Limited, a Port Moresby consulting firm."
     :canonical="route('about')"
 >
     @push('structured-data')
@@ -20,21 +20,36 @@
     <section class="py-14 sm:py-20">
         <div class="mx-auto max-w-3xl px-4 sm:px-6">
             <x-page-header
-                title="Qualified Port Moresby Accounting. Built for the Cloud Era."
-                intro="Das Kapital Limited is a trusted Port Moresby-based consulting firm with a long-standing track record in accounting, bookkeeping, finance, and business advisory services across Papua New Guinea."
+                title="About us"
+                intro="Kapital PNG is the cloud bookkeeping and analytics service of Das Kapital Limited, a Port Moresby consulting firm with a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
                 :crumbs="[['label' => 'About']]"
             />
 
-            <div class="mt-10 space-y-4 text-base leading-relaxed text-slate-700">
-                <p>We were established to meet a specific and growing need: Papua New Guinean small and medium enterprises (SMEs) increasingly run their businesses on cloud platforms such as Xero, yet very few local providers offer bookkeeping and financial analysis built specifically around these tools.</p>
-                <p>Under our Kapital PNG cloud bookkeeping and AI-aided analytics practice, we combine qualified accounting expertise with modern cloud technology to give business owners real-time visibility over their numbers, wherever they are.</p>
-            </div>
+            <h2 class="mt-14 font-serif text-2xl font-medium">Why we started</h2>
+            <p class="mt-4 text-base leading-relaxed text-slate-700">More and more businesses in Papua New Guinea run on cloud platforms like Xero, but few local providers build their bookkeeping and analysis around these tools. We set up Kapital PNG to close that gap, combining qualified accounting expertise with cloud technology and AI-aided analysis.</p>
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">Our Mission</h2>
+            <h2 class="mt-14 font-serif text-2xl font-medium">Our mission</h2>
             <p class="mt-4 text-base leading-relaxed text-slate-700">{{ \App\Data\CorporateProfile::MISSION }}</p>
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">Our Vision</h2>
+            <h2 class="mt-14 font-serif text-2xl font-medium">Our vision</h2>
             <p class="mt-4 text-base leading-relaxed text-slate-700">{{ \App\Data\CorporateProfile::VISION }}</p>
+
+            <h2 class="mt-14 font-serif text-2xl font-medium">What we stand for</h2>
+            <dl class="mt-5 divide-y divide-rule border-y border-rule">
+                @foreach([
+                    ['Accuracy.', 'Books you can rely on.'],
+                    ['Confidentiality.', 'Your financial information stays private.'],
+                    ['Client-focused advice.', 'Advice built around your business, not a template.'],
+                ] as [$value, $meaning])
+                    <div class="py-4 sm:flex sm:gap-4">
+                        <dt class="text-base font-semibold text-slate-900 sm:w-1/3">{{ $value }}</dt>
+                        <dd class="text-base text-slate-700">{{ $meaning }}</dd>
+                    </div>
+                @endforeach
+            </dl>
+
+            <h2 class="mt-14 font-serif text-2xl font-medium">Our team</h2>
+            <p class="mt-4 text-base text-slate-700">{{ \App\Support\Copy::mark('[To confirm: team names, roles, qualifications and photos]') }}</p>
         </div>
     </section>
 

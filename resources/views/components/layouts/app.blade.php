@@ -1,6 +1,6 @@
 @props([
     'title' => 'Kapital PNG',
-    'description' => 'Port Moresby-based Xero cloud bookkeeping, AI-aided financial analytics, accounting setup & migration, and business advisory for Papua New Guinea SMEs.',
+    'description' => 'Books kept up to date in Xero, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby.',
     'canonical' => null,
     'ogImage' => '/images/logo-das-kapital.png',
     'ogType' => 'website',
@@ -152,25 +152,38 @@
     </main>
 
     {{-- Footer --}}
-    <footer class="border-t border-slate-200 bg-white py-10 text-xs text-slate-500">
-        <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-            <a href="{{ route('home') }}">
-                <x-dual-brand-logo />
-            </a>
-            <div class="space-y-2 text-left sm:text-right leading-relaxed">
-                <div class="flex flex-wrap gap-x-5 gap-y-1 sm:justify-end text-xs font-medium text-slate-600">
-                    @foreach($navItems as $item)
-                        <a href="{{ route($item['route']) }}" class="hover:text-brand-teal-deep">{{ $item['label'] }}</a>
-                    @endforeach
-                    <a href="{{ route('sitemap') }}" class="hover:text-brand-teal-deep">Sitemap</a>
-                </div>
-                <p class="font-semibold text-slate-700">
-                    A service of {{ \App\Data\CorporateProfile::ENTITY_NAME }} &middot; {{ \App\Data\CorporateProfile::ADDRESS }}
-                </p>
+    <footer class="border-t border-rule bg-white py-12 text-sm text-slate-600">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div class="space-y-3 lg:col-span-6">
+                <a href="{{ route('home') }}" class="inline-block">
+                    <x-dual-brand-logo />
+                </a>
+                <p>Kapital PNG. Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>
+                <p>A service of {{ \App\Data\CorporateProfile::ENTITY_NAME }}, {{ \App\Data\CorporateProfile::ADDRESS }}.</p>
+                <p>Phone: <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="text-slate-800 underline underline-offset-2">{{ \App\Data\CorporateProfile::PHONE }}</a></p>
                 <p>
-                    Tel: {{ \App\Data\CorporateProfile::PHONE }} &middot; Email: {{ \App\Data\CorporateProfile::EMAIL }} &middot; &copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::ENTITY_NAME }}
+                    Email: <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="text-slate-800 underline underline-offset-2">{{ \App\Data\CorporateProfile::EMAIL }}</a>
+                    {{ \App\Support\Copy::mark('[To confirm: business email on daskapitalpng.com]') }}
                 </p>
+                <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
             </div>
+
+            <nav aria-label="Footer" class="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:col-span-6">
+                @foreach([
+                    ['Cloud bookkeeping', route('services.show', 'cloud-bookkeeping-png')],
+                    ['AI-aided financial analytics', route('services.show', 'ai-financial-analytics')],
+                    ['Xero setup and migration', route('services.show', 'xero-setup-migration')],
+                    ['Advisory and outsourced support', route('services.show', 'advisory-outsourced-support')],
+                    ['Industries', route('sectors.index')],
+                    ['How we work', route('process')],
+                    ['About', route('about')],
+                    ['Insights', route('insights.index')],
+                    ['Contact', route('contact')],
+                    ['Privacy policy', route('privacy-policy')],
+                ] as [$label, $url])
+                    <a href="{{ $url }}" class="text-slate-700 hover:text-brand-teal-deep">{{ $label }}</a>
+                @endforeach
+            </nav>
         </div>
     </footer>
 

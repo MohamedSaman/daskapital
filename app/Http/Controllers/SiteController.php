@@ -16,15 +16,13 @@ class SiteController extends Controller
             'sectors' => CorporateProfile::sectors(),
             'whyChooseUs' => CorporateProfile::whyChooseUs(),
             'howWeWork' => CorporateProfile::howWeWork(),
+            'posts' => Post::published()->limit(3)->get(),
         ]);
     }
 
     public function about(): View
     {
-        return view('pages.about', [
-            'whyChooseUs' => CorporateProfile::whyChooseUs(),
-            'howWeWork' => CorporateProfile::howWeWork(),
-        ]);
+        return view('pages.about');
     }
 
     public function servicesIndex(): View
@@ -39,14 +37,8 @@ class SiteController extends Controller
         $service = CorporateProfile::findServiceBySlug($slug);
         abort_if($service === null, 404);
 
-        $otherServices = array_values(array_filter(
-            CorporateProfile::services(),
-            fn (array $item) => $item['slug'] !== $slug
-        ));
-
         return view('pages.services.show', [
             'service' => $service,
-            'otherServices' => $otherServices,
         ]);
     }
 
@@ -62,15 +54,13 @@ class SiteController extends Controller
         $sector = CorporateProfile::findSectorBySlug($slug);
         abort_if($sector === null, 404);
 
-        $otherSectors = array_values(array_filter(
-            CorporateProfile::sectors(),
-            fn (array $item) => $item['slug'] !== $slug
-        ));
+        // The services that fit this industry, in the order listed for it.
+        $byKey = array_column(CorporateProfile::services(), null, 'id');
+        $services = array_values(array_filter(array_map(fn (string $key) => $byKey[$key] ?? null, $sector['serviceKeys'] ?? [])));
 
         return view('pages.sectors.show', [
             'sector' => $sector,
-            'otherSectors' => $otherSectors,
-            'services' => CorporateProfile::services(),
+            'services' => $services,
         ]);
     }
 
@@ -92,7 +82,6 @@ class SiteController extends Controller
     {
         return view('pages.process', [
             'howWeWork' => CorporateProfile::howWeWork(),
-            'whyChooseUs' => CorporateProfile::whyChooseUs(),
         ]);
     }
 

@@ -10,6 +10,7 @@ class Sector extends Model
         'key',
         'slug',
         'name',
+        'short_name',
         'description',
         'icon',
         'kpi_focus',
@@ -18,6 +19,7 @@ class Sector extends Model
         'seo_title',
         'seo_description',
         'pain_points',
+        'service_keys',
         'sort_order',
         'is_active',
     ];
@@ -26,6 +28,7 @@ class Sector extends Model
     {
         return [
             'pain_points' => 'array',
+            'service_keys' => 'array',
             'is_active' => 'boolean',
         ];
     }
@@ -39,6 +42,7 @@ class Sector extends Model
             'id' => $this->key,
             'slug' => $this->slug,
             'name' => $this->name,
+            'shortName' => $this->short_name ?? $this->name,
             'description' => $this->description,
             'icon' => $this->icon,
             'kpiFocus' => $this->kpi_focus,
@@ -47,6 +51,7 @@ class Sector extends Model
             'seoTitle' => $this->seo_title,
             'seoDescription' => $this->seo_description,
             'painPoints' => $this->pain_points ?? [],
+            'serviceKeys' => $this->service_keys ?? [],
         ];
     }
 }

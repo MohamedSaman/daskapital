@@ -35,16 +35,18 @@
             $faqSchema = [
                 '@context' => 'https://schema.org',
                 '@type' => 'FAQPage',
-                'mainEntity' => array_map(fn ($faq) => [
+                'mainEntity' => array_values(array_filter(array_map(fn ($faq) => ($answer = \App\Support\Copy::withoutPlaceholders($faq['a'])) === '' ? null : [
                     '@type' => 'Question',
                     'name' => $faq['q'],
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['a']],
-                ], $service['faqs']),
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer],
+                ], $service['faqs']))),
             ];
         @endphp
         <script type="application/ld+json">{!! json_encode($serviceSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
-        <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
+        @if($faqSchema['mainEntity'])
+            <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
+        @endif
     @endpush
 
     <section class="py-14 sm:py-20">
@@ -67,15 +69,24 @@
                 />
             @endif
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">Scope &amp; Deliverables</h2>
+            <h2 class="mt-14 font-serif text-2xl font-medium">What's included</h2>
             <ul class="mt-5 divide-y divide-rule border-y border-rule">
                 @foreach($service['deliverables'] as $deliverable)
                     <li class="py-3.5 text-base text-slate-700">{{ $deliverable }}</li>
                 @endforeach
             </ul>
 
+            @if($service['outcomes'] ?? [])
+                <h2 class="mt-14 font-serif text-2xl font-medium">What you get</h2>
+                <ul class="mt-5 divide-y divide-rule border-y border-rule">
+                    @foreach($service['outcomes'] as $outcome)
+                        <li class="py-3.5 text-base text-slate-700">{{ $outcome }}</li>
+                    @endforeach
+                </ul>
+            @endif
+
             @if($service['faqs'])
-                <h2 class="mt-14 font-serif text-2xl font-medium">Common Questions</h2>
+                <h2 class="mt-14 font-serif text-2xl font-medium">Questions</h2>
                 <dl class="mt-5 divide-y divide-rule border-y border-rule">
                     @foreach($service['faqs'] as $faq)
                         <div class="py-5">
@@ -86,12 +97,14 @@
                 </dl>
             @endif
 
-            <p class="mt-14 text-base text-slate-700">
-                <span class="font-semibold">Other Services:</span>
-                @foreach($otherServices as $other)
-                    <a href="{{ route('services.show', $other['slug']) }}" class="text-brand-teal-deep underline underline-offset-4">{{ $other['shortTitle'] }}</a>@if(! $loop->last) &middot; @endif
-                @endforeach
-            </p>
+            @if($service['related'] ?? [])
+                <p class="mt-14 text-base text-slate-700">
+                    <span class="font-semibold">Related:</span>
+                    @foreach($service['related'] as $related)
+                        <a href="{{ url($related['path']) }}" class="text-brand-teal-deep underline underline-offset-4">{{ $related['label'] }}</a>@if(! $loop->last) &middot; @endif
+                    @endforeach
+                </p>
+            @endif
         </div>
     </section>
 

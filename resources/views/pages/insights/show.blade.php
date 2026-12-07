@@ -66,7 +66,7 @@
             </div>
 
             @if($relatedPosts->isNotEmpty())
-                <h2 class="mt-16 font-serif text-2xl font-medium">More PNG Insights</h2>
+                <h2 class="mt-16 font-serif text-2xl font-medium">More insights</h2>
                 <ul class="mt-5 divide-y divide-rule border-y border-rule">
                     @foreach($relatedPosts as $related)
                         <li>

@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="Cloud Bookkeeping & AI-Aided Financial Analytics | Kapital PNG"
-    description="Port Moresby-based Xero cloud bookkeeping, AI-aided financial analytics, cloud accounting migration, and SME advisory services across Papua New Guinea."
+    title="Cloud bookkeeping and Xero services in PNG | Kapital PNG"
+    description="Books kept up to date in Xero, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby."
     :canonical="route('home')"
 >
     @push('structured-data')
@@ -10,7 +10,7 @@
                 '@type' => ['AccountingService', 'LocalBusiness'],
                 'name' => \App\Data\CorporateProfile::BRAND_NAME,
                 'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
-                'description' => 'Port Moresby-based cloud bookkeeping (Xero) and AI-aided financial analytics consulting firm serving SMEs and organisations across Papua New Guinea.',
+                'description' => 'Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.',
                 'url' => route('home'),
                 'logo' => asset('images/logo-das-kapital.png'),
                 'image' => asset('images/logo-das-kapital.png'),
@@ -29,13 +29,13 @@
                 ],
                 'hasOfferCatalog' => [
                     '@type' => 'OfferCatalog',
-                    'name' => 'Cloud Accounting & AI Analytics Services',
+                    'name' => 'Our services',
                     'itemListElement' => array_map(fn ($service) => [
                         '@type' => 'Offer',
                         'itemOffered' => [
                             '@type' => 'Service',
                             'name' => $service['title'],
-                            'description' => $service['tagline'],
+                            'description' => $service['summary'] ?? $service['tagline'],
                             'url' => route('services.show', $service['slug']),
                         ],
                     ], $services),
@@ -56,24 +56,21 @@
                 {{-- Hero Left Copy --}}
                 <div class="lg:col-span-7">
                     <h1 class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]">
-                        Smarter Numbers. Stronger Business.
-                        Built for Papua New Guinea.
+                        Smarter numbers. Stronger business. Built for Papua New Guinea.
                     </h1>
 
                     <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                        <strong class="text-slate-900">Kapital PNG</strong> pairs qualified Port Moresby accounting
-                        expertise with <strong class="text-slate-900">Xero</strong> cloud technology and
-                        <strong class="text-slate-900">AI-aided financial analytics</strong>&mdash;giving PNG small and medium
-                        enterprises real-time visibility over their numbers, wherever they are.
+                        We keep your books up to date in Xero and explain your numbers in plain language, so you always know where your business stands.
                     </p>
 
-                    <div class="mt-8 flex flex-wrap items-center gap-3.5">
+                    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                             href="{{ route('book-assessment') }}"
                             class="inline-flex items-center rounded-lg bg-brand-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark"
                         >
                             Book a free assessment
                         </a>
+                        <a href="{{ route('process') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">See how we work</a>
                     </div>
                 </div>
 
@@ -123,16 +120,37 @@
     {{-- Trust row: plain text, one line --}}
     <div class="border-y border-rule bg-white">
         <p class="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-1 px-4 py-4 text-sm text-slate-700 sm:px-6 lg:px-8">
-            @foreach(['Xero Cloud', 'AI-Aided', 'Port Moresby'] as $item)
+            @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
                 <span>{{ $item }}</span>
             @endforeach
+            <span>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Das Kapital is a Xero partner]') }}</span>
         </p>
     </div>
 
-    {{-- Services: ruled rows --}}
-    <section id="services" class="py-16 sm:py-20">
+    {{-- Problem --}}
+    <section id="problem" class="py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Cloud Accounting &amp; AI Analytics Suite</h2>
+            <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Does this sound like your business?</h2>
+            <ul class="mt-8 max-w-3xl divide-y divide-rule border-y border-rule text-base text-slate-700">
+                @foreach([
+                    'The books are months behind and the receipts keep piling up.',
+                    'You don\'t know your real cash position until the bank statement arrives.',
+                    'GST and payroll deadlines turn into a last-minute rush.',
+                    'You get reports, but no one explains what they mean.',
+                ] as $problem)
+                    <li class="py-3">{{ $problem }}</li>
+                @endforeach
+            </ul>
+            <p class="mt-6 max-w-3xl text-lg leading-relaxed text-slate-900">
+                We fix that with books kept current on a cycle that suits you, and reports you can read.
+            </p>
+        </div>
+    </section>
+
+    {{-- Services: ruled rows --}}
+    <section id="services" class="border-t border-rule py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">What we do</h2>
             <div class="mt-10">
                 <x-service-rows :services="$services" />
             </div>
@@ -142,7 +160,7 @@
     {{-- How we work: the only numbered list on the site --}}
     <section id="process" class="border-t border-rule py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Five Structured Steps to Real-Time Financial Clarity</h2>
+            <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">How we work with you</h2>
             <ol class="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
                 @foreach($howWeWork as $index => $item)
                     <li class="border-t border-rule pt-5">
@@ -158,9 +176,9 @@
     {{-- Who we work with: two-column ruled list --}}
     <section id="industries" class="border-t border-rule py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Supporting Papua New Guinean SMEs &amp; Organisations</h2>
+            <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Who we work with</h2>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
-                Kapital PNG works with organisations across Papua New Guinea that use, or want to move to, cloud accounting systems.
+                Small and medium businesses and organisations across Papua New Guinea that use cloud accounting, or want to.
             </p>
             <div class="mt-10">
                 <x-industry-list :sectors="$sectors" />
@@ -168,10 +186,29 @@
         </div>
     </section>
 
+    {{-- Reports in plain language --}}
+    <section id="reports" class="border-t border-rule py-16 sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <div class="lg:col-span-5">
+                <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Reports in plain language</h2>
+                <p class="mt-4 text-lg leading-relaxed text-slate-600">
+                    Each month you get your key numbers and a short summary of what changed and why, written for owners, not accountants.
+                </p>
+            </div>
+            <figure class="lg:col-span-7">
+                <p class="text-sm text-slate-500">Sample summary</p>
+                <blockquote class="mt-3 border-l-2 border-brand-teal-deep pl-5 font-serif text-xl leading-relaxed text-slate-900">
+                    &ldquo;Sales were steady this month. Cash is up K&nbsp;12,400, mostly because customers paid faster. Freight costs rose on the last two shipments, so check landed costs before the next order.&rdquo;
+                </blockquote>
+                <figcaption class="mt-3 text-xs text-slate-500">Sample for illustration only.</figcaption>
+            </figure>
+        </div>
+    </section>
+
     {{-- Why: three-column text grid, no boxes --}}
     <section id="why" class="border-t border-rule py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Local Port Moresby Trust Meets Modern Cloud Intelligence</h2>
+            <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Why businesses choose Kapital PNG</h2>
             <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
                 @foreach($whyChooseUs as $reason)
                     <div>
@@ -183,22 +220,35 @@
         </div>
     </section>
 
+    @if($posts->isNotEmpty())
+        {{-- Latest insights: cards allowed here --}}
+        <section id="insights" class="border-t border-rule py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-baseline justify-between gap-4">
+                    <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Latest insights</h2>
+                    <a href="{{ route('insights.index') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">All insights</a>
+                </div>
+                <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+                    @foreach($posts as $post)
+                        <x-insight-card :post="$post" level="h3" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- Closing --}}
     <section id="contact" class="bg-brand-navy py-16 text-white sm:py-20">
-
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="max-w-3xl font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
-                Ready to move your bookkeeping to the cloud and put AI-aided insight behind your numbers?
-            </h2>
+            <h2 class="max-w-3xl font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">Find out where your books stand</h2>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-200">
-                Talk to Kapital PNG today. Our Port Moresby team supports SMEs and organisations across Papua New Guinea with Xero onboarding, ongoing cloud bookkeeping, and plain-language financial analytics.
+                Book a free assessment. We'll review your current bookkeeping and tell you what it would take to get it current.
             </p>
             <a href="{{ route('book-assessment') }}" class="mt-8 inline-flex items-center rounded-lg bg-brand-teal px-6 py-3.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-white">
                 Book a free assessment
             </a>
             <p class="mt-5 text-sm text-slate-200">
-                <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-white underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a>
-                &middot; {{ \App\Data\CorporateProfile::ADDRESS }}
+                Or call <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-white underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a>
             </p>
         </div>
     </section>

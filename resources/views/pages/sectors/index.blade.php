@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="Industries We Serve in Papua New Guinea | Kapital PNG"
-    description="Tailored Xero cloud bookkeeping and AI financial analytics for PNG retail, import/export, professional practices, hospitality, NGOs, agriculture, and start-ups."
+    title="Accounting for PNG industries | Kapital PNG"
+    description="Bookkeeping and reporting for retail, import and export, hospitality, NGOs, agriculture, professional firms and start-ups in PNG."
     :canonical="route('sectors.index')"
 >
     @push('structured-data')
@@ -20,8 +20,8 @@
     <section class="py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <x-page-header
-                title="Papua New Guinea Industries"
-                intro="Industry-tailored Xero workflows and AI KPI monitoring built around PNG commercial realities."
+                title="Industries we work with"
+                intro="Every industry has its own bookkeeping problems. Here is what we focus on for each."
                 :crumbs="[['label' => 'Industries']]"
             />
 
@@ -38,7 +38,7 @@
                             <th scope="row" class="py-5 pr-6 font-serif text-lg font-medium sm:w-2/5">
                                 <a href="{{ route('sectors.show', $sector['slug']) }}" class="hover:text-brand-teal-deep">{{ $sector['name'] }}</a>
                             </th>
-                            <td class="py-5 text-base leading-relaxed text-slate-600">{{ $sector['focus'] ?? $sector['description'] }}</td>
+                            <td class="py-5 text-base leading-relaxed text-slate-600">{{ $sector['description'] }}</td>
                         </tr>
                     @endforeach
                 </tbody>

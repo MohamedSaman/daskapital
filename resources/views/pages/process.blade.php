@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="How We Work | Kapital PNG"
-    description="See how Kapital PNG moves PNG businesses onto Xero cloud bookkeeping and AI-aided financial analytics in five structured steps."
+    title="How we work | Kapital PNG"
+    description="Five steps from your first conversation to books that stay current, with reports and regular check-ins."
     :canonical="route('process')"
 >
     @push('structured-data')
@@ -10,7 +10,7 @@
                 '@type' => 'BreadcrumbList',
                 'itemListElement' => [
                     ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
-                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'How We Work', 'item' => route('process')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'How we work', 'item' => route('process')],
                 ],
             ];
             $howToSchema = [
@@ -21,7 +21,7 @@
                     '@type' => 'HowToStep',
                     'position' => $idx + 1,
                     'name' => $step['title'],
-                    'text' => $step['description'],
+                    'text' => $step['what'],
                 ], $howWeWork, array_keys($howWeWork)),
             ];
         @endphp
@@ -34,8 +34,8 @@
             <div class="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-7">
                     <x-page-header
-                        title="Five Structured Steps to Real-Time Financial Clarity"
-                        intro="Whether you are moving off spreadsheets or already running Xero, our Port Moresby team follows a predictable, low-disruption onboarding and monthly delivery cycle built for Papua New Guinea SMEs."
+                        title="How we work"
+                        intro="Five steps from your first conversation to books that stay current."
                         :crumbs="[['label' => 'How we work']]"
                     />
                 </div>
@@ -58,18 +58,21 @@
                         <tr class="border-b border-rule text-sm text-slate-500">
                             <th scope="col" class="py-3 pr-6 font-medium">Step</th>
                             <th scope="col" class="py-3 pr-6 font-medium">What we do</th>
+                            <th scope="col" class="py-3 font-medium">What we need from you</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-rule">
                         @foreach($howWeWork as $index => $step)
                             <tr class="align-baseline">
-                                <th scope="row" class="py-5 pr-6 text-base font-semibold sm:w-1/3">{{ $index + 1 }}. {{ $step['title'] }}</th>
-                                <td class="py-5 pr-6 text-base leading-relaxed text-slate-600">{{ $step['description'] }}</td>
+                                <th scope="row" class="py-5 pr-6 text-base font-semibold sm:w-1/4">{{ $index + 1 }}. {{ $step['title'] }}</th>
+                                <td class="py-5 pr-6 text-base leading-relaxed text-slate-600">{{ $step['what'] }}</td>
+                                <td class="py-5 text-base leading-relaxed text-slate-600">{{ $step['needs'] }}</td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
             </div>
+            <p class="mt-6 text-base text-slate-700">{{ \App\Support\Copy::mark('[To confirm: typical time for steps 1 and 2]') }}</p>
         </div>
     </section>
 

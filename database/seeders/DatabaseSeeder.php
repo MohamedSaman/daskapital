@@ -19,45 +19,14 @@ class DatabaseSeeder extends Seeder
         foreach (CorporateProfile::defaultServices() as $index => $item) {
             Service::updateOrCreate(
                 ['key' => $item['id']],
-                [
-                    'slug' => $item['slug'],
-                    'code' => $item['code'],
-                    'title' => $item['title'],
-                    'short_title' => $item['shortTitle'],
-                    'icon' => $item['icon'],
-                    'image' => $item['image'],
-                    'fallback_image' => $item['fallbackImage'],
-                    'image_alt' => $item['imageAlt'],
-                    'tagline' => $item['tagline'],
-                    'badge' => $item['badge'],
-                    'seo_title' => $item['seoTitle'],
-                    'seo_description' => $item['seoDescription'],
-                    'highlights' => $item['highlights'],
-                    'deliverables' => $item['deliverables'],
-                    'faqs' => $item['faqs'],
-                    'sort_order' => $index + 1,
-                    'is_active' => true,
-                ]
+                CorporateProfile::serviceRow($item) + ['sort_order' => $index + 1, 'is_active' => true]
             );
         }
 
         foreach (CorporateProfile::defaultSectors() as $index => $item) {
             Sector::updateOrCreate(
                 ['key' => $item['id']],
-                [
-                    'slug' => $item['slug'],
-                    'name' => $item['name'],
-                    'description' => $item['description'],
-                    'icon' => $item['icon'],
-                    'kpi_focus' => $item['kpiFocus'],
-                    'image' => $item['image'],
-                    'fallback_image' => $item['fallbackImage'],
-                    'seo_title' => $item['seoTitle'],
-                    'seo_description' => $item['seoDescription'],
-                    'pain_points' => $item['painPoints'],
-                    'sort_order' => $index + 1,
-                    'is_active' => true,
-                ]
+                CorporateProfile::sectorRow($item) + ['sort_order' => $index + 1, 'is_active' => true]
             );
         }
 

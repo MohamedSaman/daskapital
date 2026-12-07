@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="Cloud Accounting, Xero & AI Analytics Services PNG | Kapital PNG"
-    description="Explore Kapital PNG's four core services for Papua New Guinea SMEs: Cloud Bookkeeping, AI-Aided Financial Analytics, Xero Setup & Migration, and Advisory Support."
+    title="Bookkeeping and accounting services in PNG | Kapital PNG"
+    description="Cloud bookkeeping, financial analytics, Xero setup and outsourced finance support for businesses in Papua New Guinea."
     :canonical="route('services.index')"
 >
     @push('structured-data')
@@ -20,8 +20,8 @@
     <section class="py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <x-page-header
-                title="Cloud Accounting & AI Financial Analytics Suite"
-                intro="Purpose-built for Papua New Guinean SMEs using Xero and leading cloud accounting platforms."
+                title="Our services"
+                intro="Four services, built around Xero and other cloud accounting platforms. Use one, or combine them."
                 :crumbs="[['label' => 'Services']]"
             />
             <div class="mt-12">
