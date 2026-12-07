@@ -35,7 +35,7 @@
                 <td style="padding: 8px 0;">{{ $inquiry->phone ?: 'Not provided' }}</td>
             </tr>
             <tr>
-                <td style="padding: 8px 0; font-weight: 600; color: #475569;">Sector:</td>
+                <td style="padding: 8px 0; font-weight: 600; color: #475569;">Industry:</td>
                 <td style="padding: 8px 0;">{{ $inquiry->sector }}</td>
             </tr>
         </table>

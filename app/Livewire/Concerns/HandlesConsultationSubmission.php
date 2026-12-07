@@ -48,6 +48,14 @@ trait HandlesConsultationSubmission
     }
 
     /**
+     * @return array<string, string>
+     */
+    protected function validationAttributes(): array
+    {
+        return ['sector' => 'industry'];
+    }
+
+    /**
      * @return array<int, array<string, mixed>>
      */
     #[Computed]

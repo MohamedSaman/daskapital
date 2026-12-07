@@ -60,13 +60,13 @@
 
     @php
         $navItems = [
-            ['label' => 'About', 'mobileLabel' => 'About DAS KAPITAL LIMITED', 'route' => 'about', 'match' => ['about']],
-            ['label' => 'Services', 'mobileLabel' => 'Our Services', 'route' => 'services.index', 'match' => ['services.*']],
-            ['label' => 'AI Studio', 'mobileLabel' => 'Interactive AI & Xero Studio', 'route' => 'ai-studio', 'match' => ['ai-studio']],
-            ['label' => 'Industries', 'mobileLabel' => 'Industries', 'route' => 'sectors.index', 'match' => ['sectors.*']],
-            ['label' => 'How We Work', 'mobileLabel' => 'How We Work', 'route' => 'process', 'match' => ['process']],
-            ['label' => 'Insights', 'mobileLabel' => 'PNG Cloud Insights', 'route' => 'insights.index', 'match' => ['insights.*']],
-            ['label' => 'Contact', 'mobileLabel' => 'Contact Port Moresby Desk', 'route' => 'contact', 'match' => ['contact']],
+            ['label' => 'Services', 'route' => 'services.index', 'match' => ['services.*']],
+            ['label' => 'Industries', 'route' => 'sectors.index', 'match' => ['sectors.*']],
+            ['label' => 'How we work', 'route' => 'process', 'match' => ['process']],
+            ['label' => 'About', 'route' => 'about', 'match' => ['about']],
+            ['label' => 'Insights', 'route' => 'insights.index', 'match' => ['insights.*']],
+            ['label' => 'AI Studio', 'route' => 'ai-studio', 'match' => ['ai-studio']],
+            ['label' => 'Contact', 'route' => 'contact', 'match' => ['contact']],
         ];
     @endphp
 
@@ -81,7 +81,7 @@
                 <x-dual-brand-logo :showCorporateMark="false" />
             </a>
 
-            <nav aria-label="Primary Navigation" class="hidden items-center gap-5 xl:gap-7 text-xs font-semibold whitespace-nowrap lg:flex">
+            <nav aria-label="Primary Navigation" class="hidden items-center gap-5 xl:gap-7 text-sm font-medium whitespace-nowrap lg:flex">
                 @foreach($navItems as $item)
                     @php $isActive = request()->routeIs(...$item['match']); @endphp
                     <a
@@ -151,7 +151,7 @@
                             'hover:text-brand-teal-deep' => ! $isActive,
                         ])
                     >
-                        {{ $item['mobileLabel'] }}
+                        {{ $item['label'] }}
                     </a>
                 @endforeach
 

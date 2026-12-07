@@ -61,7 +61,7 @@
                                 @endforeach
                             </ul>
 
-                            <h2 class="mt-10 font-serif text-2xl font-medium">Recommended Services for This Sector</h2>
+                            <h2 class="mt-10 font-serif text-2xl font-medium">Recommended Services for This Industry</h2>
                             <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 @foreach($services as $service)
                                     <a href="{{ route('services.show', $service['slug']) }}" class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 transition-colors hover:border-brand-teal">

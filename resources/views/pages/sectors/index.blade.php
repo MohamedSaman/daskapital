@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Industries & Sectors We Serve in Papua New Guinea | DAS KAPITAL LIMITED"
+    title="Industries We Serve in Papua New Guinea | DAS KAPITAL LIMITED"
     description="Tailored Xero cloud bookkeeping and AI financial analytics for PNG retail, import/export, professional practices, hospitality, NGOs, agriculture, and start-ups."
     :canonical="route('sectors.index')"
 >
@@ -27,7 +27,7 @@
 
             <div class="max-w-3xl">
                 <h1 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
-                    Papua New Guinea Industries &amp; SME Sectors
+                    Papua New Guinea Industries
                 </h1>
                 <p class="mt-4 text-base text-slate-600">
                     Industry-tailored Xero workflows and AI KPI monitoring built around PNG commercial realities.
@@ -56,7 +56,7 @@
 
                         <div class="border-t border-slate-200/80 px-6 py-4">
                             <a href="{{ route('sectors.show', $sector['slug']) }}" class="text-xs font-semibold text-brand-teal-deep hover:text-brand-teal-deep hover:underline underline-offset-4">
-                                View Sector Workflow
+                                View Industry Workflow
                             </a>
                         </div>
                     </article>

@@ -449,7 +449,7 @@
                 </h2>
                 <p class="mt-3 text-sm text-slate-600 sm:text-base">
                     DAS KAPITAL LIMITED works with organisations across Papua New Guinea that use, or
-                    want to move to, cloud accounting systems. Select a sector to inspect key focus areas:
+                    want to move to, cloud accounting systems. Select an industry to see key focus areas:
                 </p>
             </div>
 

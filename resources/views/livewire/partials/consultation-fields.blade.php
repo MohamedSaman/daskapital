@@ -127,7 +127,7 @@
 
     <div>
         <label for="{{ $idPrefix }}-sector" class="mb-1 block text-xs font-medium">
-            Sector <span aria-hidden="true">*</span>
+            Industry <span aria-hidden="true">*</span>
         </label>
         <select
             id="{{ $idPrefix }}-sector"
