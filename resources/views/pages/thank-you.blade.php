@@ -5,13 +5,13 @@
     <section class="py-20 sm:py-28">
         <div class="mx-auto max-w-2xl px-4 sm:px-6">
             @if($fromBooking)
-                <h1 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Thank you, we've received your request</h1>
-                <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                <h1 class="type-h1">Thank you, we've received your request</h1>
+                <p class="mt-4 type-lead text-slate-600">
                     We'll contact you within {{ \App\Support\Copy::mark('[To confirm: reply time]') }} to arrange your assessment. If it's urgent, call <a href="tel:+67575388212" class="font-semibold text-brand-navy underline underline-offset-2">+675 7538 8212</a>.
                 </p>
             @else
-                <h1 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Thank you, we've received your message</h1>
-                <p class="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
+                <h1 class="type-h1">Thank you, we've received your message</h1>
+                <p class="mt-4 type-lead text-slate-600">
                     We'll reply within {{ \App\Support\Copy::mark('[To confirm: reply time]') }}. If it's urgent, call <a href="tel:+67575388212" class="font-semibold text-brand-navy underline underline-offset-2">+675 7538 8212</a>.
                 </p>
             @endif

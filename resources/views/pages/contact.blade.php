@@ -29,24 +29,24 @@
 
                     <dl class="mt-10 divide-y divide-rule border-y border-rule text-base">
                         <div class="grid grid-cols-3 gap-4 py-4">
-                            <dt class="text-slate-500">Phone</dt>
-                            <dd class="col-span-2 text-slate-700"><a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a></dd>
+                            <dt class="text-slate-600">Phone</dt>
+                            <dd class="col-span-2 text-ink"><a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a></dd>
                         </div>
                         <div class="grid grid-cols-3 gap-4 py-4">
-                            <dt class="text-slate-500">WhatsApp</dt>
-                            <dd class="col-span-2 text-slate-700"><a href="https://wa.me/67575388212" class="font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a> {{ \App\Support\Copy::mark('[To confirm: is +675 7538 8212 on WhatsApp?]') }}</dd>
+                            <dt class="text-slate-600">WhatsApp</dt>
+                            <dd class="col-span-2 text-ink"><a href="https://wa.me/67575388212" class="font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a> {{ \App\Support\Copy::mark('[To confirm: is +675 7538 8212 on WhatsApp?]') }}</dd>
                         </div>
                         <div class="grid grid-cols-3 gap-4 py-4">
-                            <dt class="text-slate-500">Email</dt>
-                            <dd class="col-span-2 text-slate-700"><a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="break-all font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::EMAIL }}</a> {{ \App\Support\Copy::mark('[To confirm: business email on daskapitalpng.com]') }}</dd>
+                            <dt class="text-slate-600">Email</dt>
+                            <dd class="col-span-2 text-ink"><a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="break-all font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::EMAIL }}</a> {{ \App\Support\Copy::mark('[To confirm: business email on daskapitalpng.com]') }}</dd>
                         </div>
                         <div class="grid grid-cols-3 gap-4 py-4">
-                            <dt class="text-slate-500">Postal address</dt>
-                            <dd class="col-span-2 text-slate-700">{{ \App\Data\CorporateProfile::ADDRESS }}</dd>
+                            <dt class="text-slate-600">Postal address</dt>
+                            <dd class="col-span-2 text-ink">{{ \App\Data\CorporateProfile::ADDRESS }}</dd>
                         </div>
                         <div class="grid grid-cols-3 gap-4 py-4">
-                            <dt class="text-slate-500">Office</dt>
-                            <dd class="col-span-2 text-slate-700">{{ \App\Support\Copy::mark('[To confirm: street address and opening hours]') }}</dd>
+                            <dt class="text-slate-600">Office</dt>
+                            <dd class="col-span-2 text-ink">{{ \App\Support\Copy::mark('[To confirm: street address and opening hours]') }}</dd>
                         </div>
                     </dl>
                 </div>

@@ -55,7 +55,7 @@
             <div class="mt-14 overflow-x-auto">
                 <table class="w-full min-w-[36rem] border-y border-rule text-left">
                     <thead>
-                        <tr class="border-b border-rule text-sm text-slate-500">
+                        <tr class="border-b border-rule text-sm text-slate-600">
                             <th scope="col" class="py-3 pr-6 font-medium">Step</th>
                             <th scope="col" class="py-3 pr-6 font-medium">What we do</th>
                             <th scope="col" class="py-3 font-medium">What we need from you</th>
@@ -65,14 +65,14 @@
                         @foreach($howWeWork as $index => $step)
                             <tr class="align-baseline">
                                 <th scope="row" class="py-5 pr-6 text-base font-semibold sm:w-1/4">{{ $index + 1 }}. {{ $step['title'] }}</th>
-                                <td class="py-5 pr-6 text-base leading-relaxed text-slate-600">{{ $step['what'] }}</td>
-                                <td class="py-5 text-base leading-relaxed text-slate-600">{{ $step['needs'] }}</td>
+                                <td class="py-5 pr-6 text-base text-slate-600">{{ $step['what'] }}</td>
+                                <td class="py-5 text-base text-slate-600">{{ $step['needs'] }}</td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
             </div>
-            <p class="mt-6 text-base text-slate-700">{{ \App\Support\Copy::mark('[To confirm: typical time for steps 1 and 2]') }}</p>
+            <p class="mt-6 text-base text-ink">{{ \App\Support\Copy::mark('[To confirm: typical time for steps 1 and 2]') }}</p>
         </div>
     </section>
 

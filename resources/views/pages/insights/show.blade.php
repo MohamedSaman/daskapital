@@ -43,34 +43,34 @@
 
     <article class="py-14 sm:py-20">
         <div class="mx-auto max-w-3xl px-4 sm:px-6">
-            <nav aria-label="Breadcrumb" class="text-sm text-slate-500">
+            <nav aria-label="Breadcrumb" class="text-sm text-slate-600">
                 <a href="{{ route('home') }}" class="hover:text-brand-teal-deep">Home</a>
                 <span class="mx-1.5" aria-hidden="true">/</span>
                 <a href="{{ route('insights.index') }}" class="hover:text-brand-teal-deep">Insights</a>
             </nav>
 
-            <p class="mt-6 text-sm text-slate-500">
+            <p class="mt-6 text-sm text-slate-600">
                 {{ $post->category }} &middot;
                 <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->format('j M Y') }}</time>
                 &middot; {{ $post->read_minutes }} min read
             </p>
 
-            <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">{{ $post->title }}</h1>
+            <h1 class="mt-3 type-h1">{{ $post->title }}</h1>
 
-            <p class="mt-5 text-lg leading-relaxed text-slate-600">{{ $post->excerpt }}</p>
+            <p class="mt-5 type-lead text-slate-600">{{ $post->excerpt }}</p>
 
-            <div class="mt-10 space-y-5 border-t border-rule pt-10 text-base leading-relaxed text-slate-700">
+            <div class="mt-10 space-y-5 border-t border-rule pt-10 text-base text-ink">
                 @foreach(preg_split("/\r\n|\n\n|\r/", trim($post->body)) as $paragraph)
                     <p>{{ $paragraph }}</p>
                 @endforeach
             </div>
 
             @if($relatedPosts->isNotEmpty())
-                <h2 class="mt-16 font-serif text-2xl font-medium">More insights</h2>
+                <h2 class="mt-16 type-h2">More insights</h2>
                 <ul class="mt-5 divide-y divide-rule border-y border-rule">
                     @foreach($relatedPosts as $related)
                         <li>
-                            <a href="{{ route('insights.show', $related->slug) }}" class="block py-4 text-base font-medium text-slate-800 hover:text-brand-teal-deep">{{ $related->title }}</a>
+                            <a href="{{ route('insights.show', $related->slug) }}" class="block py-4 text-base font-medium text-ink hover:text-brand-teal-deep">{{ $related->title }}</a>
                         </li>
                     @endforeach
                 </ul>

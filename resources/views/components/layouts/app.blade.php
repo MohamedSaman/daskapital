@@ -55,7 +55,7 @@
 
     @stack('structured-data')
 </head>
-<body class="min-h-screen pb-14 lg:pb-0 bg-[#F8FAFC] text-slate-900 selection:bg-teal-500/20 selection:text-teal-700">
+<body class="min-h-screen pb-14 lg:pb-0 bg-[#F8FAFC] text-ink selection:bg-teal-500/20 selection:text-teal-700">
     {{-- Skip link for keyboard accessibility --}}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
         Skip to main content
@@ -83,7 +83,7 @@
                 <x-brand-logo />
             </a>
 
-            <nav aria-label="Primary Navigation" class="hidden items-center gap-5 xl:gap-7 text-sm font-medium whitespace-nowrap lg:flex">
+            <nav aria-label="Primary Navigation" class="hidden items-center gap-5 xl:gap-7 text-[15px] font-medium whitespace-nowrap lg:flex">
                 @foreach($navItems as $item)
                     @php $isActive = request()->routeIs(...$item['match']); @endphp
                     <a
@@ -115,7 +115,7 @@
                     :aria-expanded="mobileOpen.toString()"
                     aria-controls="mobile-nav-drawer"
                     aria-label="Toggle navigation menu"
-                    class="rounded-lg border border-slate-200 p-2 text-slate-700 lg:hidden cursor-pointer"
+                    class="rounded-lg border border-slate-200 p-2 text-ink lg:hidden cursor-pointer"
                 >
                     <span x-show="!mobileOpen"><x-icon name="menu" class="h-5 w-5" /></span>
                     <span x-show="mobileOpen" x-cloak><x-icon name="x" class="h-5 w-5" /></span>
@@ -130,7 +130,7 @@
             x-cloak
             class="border-t border-slate-200 bg-white px-4 py-4 lg:hidden"
         >
-            <nav aria-label="Mobile Navigation" class="flex flex-col space-y-2.5 text-sm font-medium">
+            <nav aria-label="Mobile Navigation" class="flex flex-col space-y-2.5 text-[15px] font-medium">
                 @foreach($navItems as $item)
                     @php $isActive = request()->routeIs(...$item['match']); @endphp
                     <a
@@ -163,9 +163,9 @@
                 </a>
                 <p>Kapital PNG. Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>
                 <p>{{ \App\Data\CorporateProfile::ADDRESS }}.</p>
-                <p>Phone: <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="text-slate-800 underline underline-offset-2">{{ \App\Data\CorporateProfile::PHONE }}</a></p>
+                <p>Phone: <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="text-ink underline underline-offset-2">{{ \App\Data\CorporateProfile::PHONE }}</a></p>
                 <p>
-                    Email: <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="text-slate-800 underline underline-offset-2">{{ \App\Data\CorporateProfile::EMAIL }}</a>
+                    Email: <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="text-ink underline underline-offset-2">{{ \App\Data\CorporateProfile::EMAIL }}</a>
                     {{ \App\Support\Copy::mark('[To confirm: business email on daskapitalpng.com]') }}
                 </p>
                 <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::BRAND_NAME }}, a trading name of {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
@@ -184,7 +184,7 @@
                     ['Contact', route('contact')],
                     ['Privacy policy', route('privacy-policy')],
                 ] as [$label, $url])
-                    <a href="{{ $url }}" class="text-slate-700 hover:text-brand-teal-deep">{{ $label }}</a>
+                    <a href="{{ $url }}" class="text-ink hover:text-brand-teal-deep">{{ $label }}</a>
                 @endforeach
             </nav>
         </div>

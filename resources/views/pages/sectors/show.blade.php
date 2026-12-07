@@ -36,15 +36,15 @@
                 class="mt-10 h-64 w-full rounded-lg object-cover sm:h-80"
             />
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">Common problems we fix</h2>
+            <h2 class="mt-14 type-h2">Common problems we fix</h2>
             <ul class="mt-5 divide-y divide-rule border-y border-rule">
                 @foreach($sector['painPoints'] as $point)
-                    <li class="py-3.5 text-base text-slate-700">{{ $point }}</li>
+                    <li class="py-3.5 text-base text-ink">{{ $point }}</li>
                 @endforeach
             </ul>
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">How we help</h2>
-            <p class="mt-4 text-base leading-relaxed text-slate-700">{{ $sector['description'] }}.</p>
+            <h2 class="mt-14 type-h2">How we help</h2>
+            <p class="mt-4 text-base text-ink">{{ $sector['description'] }}.</p>
             <div class="mt-6">
                 <x-service-rows :services="$services" />
             </div>

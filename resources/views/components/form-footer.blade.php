@@ -21,7 +21,7 @@
     @if($note)
         <p class="text-sm text-slate-600">{{ $note }}</p>
     @endif
-    <p class="text-xs text-slate-500">
+    <p class="text-xs text-slate-600">
         We use your details only to reply to your enquiry. See our <a href="{{ route('privacy-policy') }}" class="underline underline-offset-2 hover:text-brand-teal-deep">privacy policy</a>.
     </p>
 </div>

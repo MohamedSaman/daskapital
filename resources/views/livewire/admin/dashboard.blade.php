@@ -110,10 +110,10 @@
                                     <div class="text-xs text-slate-500">{{ $inq->service_topic }} &middot; {{ $inq->email }}</div>
                                 </div>
                                 <div class="text-right">
-                                    <span class="inline-block rounded-full bg-brand-teal/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase text-brand-navy">
+                                    <span class="inline-block rounded-full bg-brand-teal/15 px-2.5 py-0.5 text-xs font-semibold uppercase text-brand-navy">
                                         {{ $inq->status }}
                                     </span>
-                                    <div class="mt-1 text-[11px] text-slate-400">{{ $inq->created_at?->diffForHumans() }}</div>
+                                    <div class="mt-1 text-xs text-slate-400">{{ $inq->created_at?->diffForHumans() }}</div>
                                 </div>
                             </button>
                         @empty
@@ -142,7 +142,7 @@
                             @if(!empty($this->selectedInquiry->blueprint_config))
                                 <div>
                                     <dt class="font-semibold text-slate-500">Solution Builder Blueprint:</dt>
-                                    <dd class="mt-1 rounded bg-brand-teal/10 p-2 text-[11px]">
+                                    <dd class="mt-1 rounded bg-brand-teal/10 p-2 text-xs">
                                         {{ $this->selectedInquiry->blueprint_config['tierLabel'] ?? '' }} &middot;
                                         {{ $this->selectedInquiry->blueprint_config['cadenceLabel'] ?? '' }} &middot;
                                         {{ $this->selectedInquiry->blueprint_config['aiName'] ?? '' }} &middot;
@@ -197,7 +197,7 @@
                             <div class="flex items-start justify-between gap-3 py-3">
                                 <button type="button" wire:click="editPost({{ $post->id }})" class="text-left cursor-pointer">
                                     <div class="text-sm font-semibold hover:text-brand-teal-deep">{{ $post->title }}</div>
-                                    <div class="mt-0.5 text-[11px] text-slate-500">{{ $post->category }} &middot; {{ $post->is_published ? 'Published' : 'Draft' }}</div>
+                                    <div class="mt-0.5 text-xs text-slate-500">{{ $post->category }} &middot; {{ $post->is_published ? 'Published' : 'Draft' }}</div>
                                 </button>
                                 <button type="button" wire:click="deletePost({{ $post->id }})" wire:confirm="Delete this article?" class="text-xs text-rose-600 hover:underline cursor-pointer">
                                     Delete

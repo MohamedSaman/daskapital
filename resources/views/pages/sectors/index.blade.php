@@ -27,7 +27,7 @@
 
             <table class="mt-12 w-full border-y border-rule text-left">
                 <thead>
-                    <tr class="border-b border-rule text-sm text-slate-500">
+                    <tr class="border-b border-rule text-sm text-slate-600">
                         <th scope="col" class="py-3 pr-6 font-medium">Industry</th>
                         <th scope="col" class="py-3 font-medium">What we focus on</th>
                     </tr>
@@ -38,7 +38,7 @@
                             <th scope="row" class="py-5 pr-6 font-serif text-lg font-medium sm:w-2/5">
                                 <a href="{{ route('sectors.show', $sector['slug']) }}" class="hover:text-brand-teal-deep">{{ $sector['name'] }}</a>
                             </th>
-                            <td class="py-5 text-base leading-relaxed text-slate-600">{{ $sector['description'] }}</td>
+                            <td class="py-5 text-base text-slate-600">{{ $sector['description'] }}</td>
                         </tr>
                     @endforeach
                 </tbody>

@@ -14,11 +14,11 @@
 
 @php
     $errorId = $id.'-error';
-    $control = 'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 sm:text-sm focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep';
+    $control = 'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-ink sm:text-sm focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep';
 @endphp
 
 <div {{ $attributes }}>
-    <label for="{{ $id }}" class="mb-1 block text-sm font-medium text-slate-800">
+    <label for="{{ $id }}" class="mb-1 block text-sm font-medium text-ink">
         {{ $label }}@if($required) <span aria-hidden="true">*</span>@endif
     </label>
 

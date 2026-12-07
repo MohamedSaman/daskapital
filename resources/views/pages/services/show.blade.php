@@ -69,36 +69,36 @@
                 />
             @endif
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">What's included</h2>
+            <h2 class="mt-14 type-h2">What's included</h2>
             <ul class="mt-5 divide-y divide-rule border-y border-rule">
                 @foreach($service['deliverables'] as $deliverable)
-                    <li class="py-3.5 text-base text-slate-700">{{ $deliverable }}</li>
+                    <li class="py-3.5 text-base text-ink">{{ $deliverable }}</li>
                 @endforeach
             </ul>
 
             @if($service['outcomes'] ?? [])
-                <h2 class="mt-14 font-serif text-2xl font-medium">What you get</h2>
+                <h2 class="mt-14 type-h2">What you get</h2>
                 <ul class="mt-5 divide-y divide-rule border-y border-rule">
                     @foreach($service['outcomes'] as $outcome)
-                        <li class="py-3.5 text-base text-slate-700">{{ $outcome }}</li>
+                        <li class="py-3.5 text-base text-ink">{{ $outcome }}</li>
                     @endforeach
                 </ul>
             @endif
 
             @if($service['faqs'])
-                <h2 class="mt-14 font-serif text-2xl font-medium">Questions</h2>
+                <h2 class="mt-14 type-h2">Questions</h2>
                 <dl class="mt-5 divide-y divide-rule border-y border-rule">
                     @foreach($service['faqs'] as $faq)
                         <div class="py-5">
-                            <dt class="text-base font-semibold text-slate-900">{{ $faq['q'] }}</dt>
-                            <dd class="mt-2 text-base leading-relaxed text-slate-600">{{ \App\Support\Copy::mark($faq['a']) }}</dd>
+                            <dt class="text-base font-semibold text-ink">{{ $faq['q'] }}</dt>
+                            <dd class="mt-2 text-base text-slate-600">{{ \App\Support\Copy::mark($faq['a']) }}</dd>
                         </div>
                     @endforeach
                 </dl>
             @endif
 
             @if($service['related'] ?? [])
-                <p class="mt-14 text-base text-slate-700">
+                <p class="mt-14 text-base text-ink">
                     <span class="font-semibold">Related:</span>
                     @foreach($service['related'] as $related)
                         <a href="{{ url($related['path']) }}" class="text-brand-teal-deep underline underline-offset-4">{{ $related['label'] }}</a>@if(! $loop->last) &middot; @endif

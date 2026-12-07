@@ -25,16 +25,16 @@
                 :crumbs="[['label' => 'About']]"
             />
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">Why we started</h2>
-            <p class="mt-4 text-base leading-relaxed text-slate-700">More and more businesses in Papua New Guinea run on cloud platforms like Xero, but few local providers build their bookkeeping and analysis around these tools. We set up Kapital PNG to close that gap, combining qualified accounting expertise with cloud technology and AI-aided analysis.</p>
+            <h2 class="mt-14 type-h2">Why we started</h2>
+            <p class="mt-4 text-base text-ink">More and more businesses in Papua New Guinea run on cloud platforms like Xero, but few local providers build their bookkeeping and analysis around these tools. We set up Kapital PNG to close that gap, combining qualified accounting expertise with cloud technology and AI-aided analysis.</p>
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">Our mission</h2>
-            <p class="mt-4 text-base leading-relaxed text-slate-700">{{ \App\Data\CorporateProfile::MISSION }}</p>
+            <h2 class="mt-14 type-h2">Our mission</h2>
+            <p class="mt-4 text-base text-ink">{{ \App\Data\CorporateProfile::MISSION }}</p>
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">Our vision</h2>
-            <p class="mt-4 text-base leading-relaxed text-slate-700">{{ \App\Data\CorporateProfile::VISION }}</p>
+            <h2 class="mt-14 type-h2">Our vision</h2>
+            <p class="mt-4 text-base text-ink">{{ \App\Data\CorporateProfile::VISION }}</p>
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">What we stand for</h2>
+            <h2 class="mt-14 type-h2">What we stand for</h2>
             <dl class="mt-5 divide-y divide-rule border-y border-rule">
                 @foreach([
                     ['Accuracy.', 'Books you can rely on.'],
@@ -42,14 +42,14 @@
                     ['Client-focused advice.', 'Advice built around your business, not a template.'],
                 ] as [$value, $meaning])
                     <div class="py-4 sm:flex sm:gap-4">
-                        <dt class="text-base font-semibold text-slate-900 sm:w-1/3">{{ $value }}</dt>
-                        <dd class="text-base text-slate-700">{{ $meaning }}</dd>
+                        <dt class="text-base font-semibold text-ink sm:w-1/3">{{ $value }}</dt>
+                        <dd class="text-base text-ink">{{ $meaning }}</dd>
                     </div>
                 @endforeach
             </dl>
 
-            <h2 class="mt-14 font-serif text-2xl font-medium">Our team</h2>
-            <p class="mt-4 text-base text-slate-700">{{ \App\Support\Copy::mark('[To confirm: team names, roles, qualifications and photos]') }}</p>
+            <h2 class="mt-14 type-h2">Our team</h2>
+            <p class="mt-4 text-base text-ink">{{ \App\Support\Copy::mark('[To confirm: team names, roles, qualifications and photos]') }}</p>
         </div>
     </section>
 
