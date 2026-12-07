@@ -103,7 +103,7 @@
             <div class="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
                 <a
                     href="{{ route('book-assessment') }}"
-                    class="hidden rounded-lg bg-brand-navy px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark sm:inline-flex"
+                    class="hidden h-12 items-center rounded-lg bg-brand-navy px-5 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark sm:inline-flex"
                 >
                     Book a free assessment
                 </a>

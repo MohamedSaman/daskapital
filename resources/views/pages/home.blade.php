@@ -66,7 +66,7 @@
                     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                             href="{{ route('book-assessment') }}"
-                            class="inline-flex items-center rounded-lg bg-brand-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark"
+                            class="inline-flex h-12 items-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark"
                         >
                             Book a free assessment
                         </a>
@@ -129,14 +129,17 @@
         </div>
     </section>
 
-    {{-- Trust row: plain text, one line --}}
+    {{-- Trust row: one line, a teal check per item --}}
     <div class="border-y border-rule bg-white">
-        <p class="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-1 px-4 py-4 text-sm text-ink sm:px-6 lg:px-8">
+        <ul class="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-2 px-4 py-4 text-sm text-ink sm:px-6 lg:px-8">
             @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
-                <span>{{ $item }}</span>
+                <li class="trust-item flex items-center gap-2">
+                    <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-teal" />
+                    {{ $item }}
+                </li>
             @endforeach
-            <span>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Kapital PNG is a Xero partner]') }}</span>
-        </p>
+            <li>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Kapital PNG is a Xero partner]') }}</li>
+        </ul>
     </div>
 
     {{-- Problem --}}
@@ -327,7 +330,7 @@
             <p class="mt-4 type-lead text-white/80">
                 Book a free assessment. We'll review your current bookkeeping and tell you what it would take to get it current.
             </p>
-            <a href="{{ route('book-assessment') }}" class="mt-8 inline-flex items-center rounded-lg bg-brand-teal px-6 py-3.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-white">
+            <a href="{{ route('book-assessment') }}" class="mt-8 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white">
                 Book a free assessment
             </a>
             <p class="mt-5 text-base text-white/80">

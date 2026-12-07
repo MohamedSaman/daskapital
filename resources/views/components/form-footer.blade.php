@@ -14,7 +14,7 @@
     <button
         type="submit"
         wire:loading.attr="disabled"
-        class="inline-flex items-center rounded-lg bg-brand-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark disabled:opacity-60 cursor-pointer"
+        class="inline-flex h-12 items-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark disabled:opacity-60 cursor-pointer"
     >
         {{ $button }}
     </button>

@@ -1,16 +1,19 @@
-{{-- Services as ruled rows: name, one line, link. --}}
+{{-- Services as ruled rows: icon and name, one line, link. Hover: page-white row, link shifts 4px. --}}
 @props(['services', 'level' => 'h3'])
 
 <ul class="divide-y divide-rule border-y border-rule">
     @foreach($services as $service)
-        <li class="grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:items-baseline md:gap-8">
-            <{{ $level }} class="type-h3 md:col-span-4">
+        <li class="service-row group -mx-4 grid grid-cols-1 gap-3 px-4 py-6 transition-colors hover:bg-page md:grid-cols-12 md:gap-8">
+            <{{ $level }} class="type-h3 flex items-start gap-3 md:col-span-5">
+                <x-icon :name="$service['icon'] ?? 'file-text'" class="mt-1 h-6 w-6 shrink-0 text-brand-teal" />
                 <a href="{{ route('services.show', $service['slug']) }}" class="hover:text-brand-teal-deep">{{ $service['title'] }}</a>
             </{{ $level }}>
-            <p class="text-base text-slate-600 md:col-span-5">{{ $service['summary'] ?? $service['tagline'] }}</p>
-            <a href="{{ route('services.show', $service['slug']) }}" class="text-sm font-semibold text-brand-teal-deep underline decoration-brand-teal/50 underline-offset-4 hover:decoration-current md:col-span-3 md:text-right">
-                {{ $service['linkLabel'] ?? $service['shortTitle'] }}
-            </a>
+            <div class="md:col-span-7">
+                <p class="text-base text-slate-600">{{ $service['summary'] ?? $service['tagline'] }}</p>
+                <a href="{{ route('services.show', $service['slug']) }}" class="mt-3 inline-block text-sm font-semibold text-brand-teal-deep underline decoration-brand-teal/50 underline-offset-4 group-hover:translate-x-1 hover:decoration-current motion-safe:transition-transform">
+                    {{ $service['linkLabel'] ?? $service['shortTitle'] }}
+                </a>
+            </div>
         </li>
     @endforeach
 </ul>

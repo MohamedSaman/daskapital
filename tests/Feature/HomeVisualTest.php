@@ -136,4 +136,25 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('Dec K 58,700', $section[0]);
         $this->assertStringContainsString('<p class="text-sm text-slate-600">Sample</p>', $section[0]);
     }
+
+    public function test_service_rows_trust_row_and_buttons_carry_the_detail_styles(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<section id="services".*?<\/section>/s', $html, $section);
+        $this->assertSame(4, substr_count($section[0], 'mt-1 h-6 w-6 shrink-0 text-brand-teal'));
+        $this->assertStringContainsString('hover:bg-page', $section[0]);
+        $this->assertStringContainsString('group-hover:translate-x-1', $section[0]);
+
+        $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
+        $this->assertMatchesRegularExpression('/trust-item[^>]*>\s*<svg class="h-4 w-4 shrink-0 text-brand-teal"/', $html);
+
+        preg_match_all('/<a[^>]+href="[^"]*book-assessment"[^>]*class="([^"]*rounded-lg[^"]*)"|<a\s+href="[^"]*book-assessment"\s+class="([^"]*rounded-lg[^"]*)"/', $html, $buttons);
+        $classes = array_filter(array_merge($buttons[1], $buttons[2]));
+        $this->assertNotEmpty($classes);
+        foreach ($classes as $class) {
+            $this->assertStringContainsString('h-12', $class);
+            $this->assertStringContainsString('text-base', $class);
+        }
+    }
 }

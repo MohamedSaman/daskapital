@@ -13,7 +13,7 @@
                 <a href="{{ route('contact') }}" class="text-brand-teal-deep underline underline-offset-4">Contact</a>
             </p>
 
-            <a href="{{ route('book-assessment') }}" class="mt-8 inline-flex items-center rounded-lg bg-brand-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark">
+            <a href="{{ route('book-assessment') }}" class="mt-8 inline-flex h-12 items-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark">
                 Book a free assessment
             </a>
         </div>
