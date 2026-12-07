@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="DAS KAPITAL LIMITED | Kapital PNG — Cloud Bookkeeping & AI-Aided Financial Analytics"
+    title="Cloud Bookkeeping & AI-Aided Financial Analytics | Kapital PNG"
     description="Port Moresby-based Xero cloud bookkeeping, AI-aided financial analytics, cloud accounting migration, and SME advisory services across Papua New Guinea."
     :canonical="route('home')"
 >
@@ -8,8 +8,8 @@
             $localBusinessSchema = [
                 '@context' => 'https://schema.org',
                 '@type' => ['AccountingService', 'LocalBusiness'],
-                'name' => \App\Data\CorporateProfile::ENTITY_NAME,
-                'alternateName' => \App\Data\CorporateProfile::BRAND_NAME,
+                'name' => \App\Data\CorporateProfile::BRAND_NAME,
+                'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
                 'description' => 'Port Moresby-based cloud bookkeeping (Xero) and AI-aided financial analytics consulting firm serving SMEs and organisations across Papua New Guinea.',
                 'url' => route('home'),
                 'logo' => asset('images/logo-das-kapital.png'),
@@ -61,7 +61,7 @@
                     </h1>
 
                     <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                        <strong class="text-slate-900">DAS KAPITAL LIMITED</strong> pairs qualified Port Moresby accounting
+                        <strong class="text-slate-900">Kapital PNG</strong> pairs qualified Port Moresby accounting
                         expertise with <strong class="text-slate-900">Xero</strong> cloud technology and
                         <strong class="text-slate-900">AI-aided financial analytics</strong>&mdash;giving PNG small and medium
                         enterprises real-time visibility over their numbers, wherever they are.
@@ -160,7 +160,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 class="font-serif text-3xl font-medium tracking-tight sm:text-4xl">Supporting Papua New Guinean SMEs &amp; Organisations</h2>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
-                DAS KAPITAL LIMITED works with organisations across Papua New Guinea that use, or want to move to, cloud accounting systems.
+                Kapital PNG works with organisations across Papua New Guinea that use, or want to move to, cloud accounting systems.
             </p>
             <div class="mt-10">
                 <x-industry-list :sectors="$sectors" />
@@ -191,7 +191,7 @@
                 Ready to move your bookkeeping to the cloud and put AI-aided insight behind your numbers?
             </h2>
             <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-200">
-                Talk to DAS KAPITAL LIMITED today. Our Port Moresby team supports SMEs and organisations across Papua New Guinea with Xero onboarding, ongoing cloud bookkeeping, and plain-language financial analytics.
+                Talk to Kapital PNG today. Our Port Moresby team supports SMEs and organisations across Papua New Guinea with Xero onboarding, ongoing cloud bookkeeping, and plain-language financial analytics.
             </p>
             <a href="{{ route('book-assessment') }}" class="mt-8 inline-flex items-center rounded-lg bg-brand-teal px-6 py-3.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-white">
                 Book a free assessment

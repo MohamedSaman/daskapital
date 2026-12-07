@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="PNG Cloud Accounting, Xero & AI Insights | DAS KAPITAL LIMITED"
+    title="PNG Cloud Accounting, Xero & AI Insights | Kapital PNG"
     description="Practical guides for Papua New Guinea SMEs on Xero cloud bookkeeping, PNG GST compliance, software migration, and AI-aided financial analytics."
     :canonical="route('insights.index')"
 >

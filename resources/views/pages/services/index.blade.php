@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="Cloud Accounting, Xero & AI Analytics Services PNG | DAS KAPITAL LIMITED"
-    description="Explore DAS KAPITAL LIMITED's four core services for Papua New Guinea SMEs: Cloud Bookkeeping, AI-Aided Financial Analytics, Xero Setup & Migration, and Advisory Support."
+    title="Cloud Accounting, Xero & AI Analytics Services PNG | Kapital PNG"
+    description="Explore Kapital PNG's four core services for Papua New Guinea SMEs: Cloud Bookkeeping, AI-Aided Financial Analytics, Xero Setup & Migration, and Advisory Support."
     :canonical="route('services.index')"
 >
     @push('structured-data')

@@ -1,5 +1,5 @@
 @props([
-    'title' => 'DAS KAPITAL LIMITED | Kapital PNG — Cloud Bookkeeping & AI-Aided Financial Analytics',
+    'title' => 'Kapital PNG',
     'description' => 'Port Moresby-based Xero cloud bookkeeping, AI-aided financial analytics, accounting setup & migration, and business advisory for Papua New Guinea SMEs.',
     'canonical' => null,
     'ogImage' => '/images/logo-das-kapital.png',
@@ -33,7 +33,7 @@
     {{-- Open Graph / Social --}}
     <meta property="og:locale" content="en_PG">
     <meta property="og:type" content="{{ $ogType }}">
-    <meta property="og:site_name" content="DAS KAPITAL LIMITED · Kapital PNG">
+    <meta property="og:site_name" content="{{ \App\Data\CorporateProfile::BRAND_NAME }}">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
@@ -165,10 +165,10 @@
                     <a href="{{ route('sitemap') }}" class="hover:text-brand-teal-deep">Sitemap</a>
                 </div>
                 <p class="font-semibold text-slate-700">
-                    DAS KAPITAL LIMITED &middot; {{ \App\Data\CorporateProfile::ADDRESS }}
+                    A service of {{ \App\Data\CorporateProfile::ENTITY_NAME }} &middot; {{ \App\Data\CorporateProfile::ADDRESS }}
                 </p>
                 <p>
-                    Tel: {{ \App\Data\CorporateProfile::PHONE }} &middot; Email: {{ \App\Data\CorporateProfile::EMAIL }} &middot; &copy; {{ date('Y') }} DAS KAPITAL LIMITED. All rights reserved.
+                    Tel: {{ \App\Data\CorporateProfile::PHONE }} &middot; Email: {{ \App\Data\CorporateProfile::EMAIL }} &middot; &copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::ENTITY_NAME }}
                 </p>
             </div>
         </div>

@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="Contact DAS KAPITAL LIMITED | Port Moresby Cloud Bookkeeping Desk"
-    description="Contact DAS KAPITAL LIMITED in Vision City, Waigani, Port Moresby. Call +675 75388212 or email daskapitalltd@gmail.com to book a Xero & AI analytics discovery call."
+    title="Contact | Kapital PNG"
+    description="Contact Kapital PNG in Vision City, Waigani, Port Moresby. Call +675 75388212 or email daskapitalltd@gmail.com to book a Xero & AI analytics discovery call."
     :canonical="route('contact')"
 >
     @push('structured-data')
@@ -22,7 +22,7 @@
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-5">
                     <x-page-header
-                        title="Talk to DAS KAPITAL LIMITED"
+                        title="Talk to Kapital PNG"
                         intro="Ready to move your bookkeeping to Xero and put AI-aided insight behind your numbers? Contact our team today."
                         :crumbs="[['label' => 'Contact']]"
                     />

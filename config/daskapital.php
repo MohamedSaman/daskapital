@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'entity_name' => env('DASKAPITAL_ENTITY_NAME', 'DAS KAPITAL LIMITED'),
+    'entity_name' => env('DASKAPITAL_ENTITY_NAME', 'Das Kapital Limited'),
     'brand_name' => env('DASKAPITAL_BRAND_NAME', 'Kapital PNG'),
     'email' => env('DASKAPITAL_CONTACT_EMAIL', 'daskapitalltd@gmail.com'),
     'phone' => env('DASKAPITAL_CONTACT_PHONE', '+675 75388212'),

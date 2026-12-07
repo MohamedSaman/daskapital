@@ -13,7 +13,8 @@
                 'description' => $service['seoDescription'],
                 'provider' => [
                     '@type' => 'AccountingService',
-                    'name' => \App\Data\CorporateProfile::ENTITY_NAME,
+                    'name' => \App\Data\CorporateProfile::BRAND_NAME,
+                    'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
                     'telephone' => \App\Data\CorporateProfile::PHONE,
                     'email' => \App\Data\CorporateProfile::EMAIL,
                 ],

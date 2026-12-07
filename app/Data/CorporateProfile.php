@@ -11,7 +11,7 @@ use Throwable;
 
 class CorporateProfile
 {
-    public const ENTITY_NAME = 'DAS KAPITAL LIMITED';
+    public const ENTITY_NAME = 'Das Kapital Limited';
 
     public const BRAND_NAME = 'Kapital PNG';
 
@@ -72,7 +72,7 @@ class CorporateProfile
     }
 
     /**
-     * Core 4 service pillars from DAS KAPITAL LIMITED Business Profile & index.tsx.
+     * Core 4 service pillars from Das Kapital Limited Business Profile & index.tsx.
      *
      * @return array<int, array<string, mixed>>
      */
@@ -92,8 +92,8 @@ class CorporateProfile
                 'imageAlt' => '',
                 'tagline' => 'Accurate, up-to-date books maintained directly in your cloud accounting system, so you always know where your business stands.',
                 'badge' => 'Xero & Cloud Platforms',
-                'seoTitle' => 'Cloud Bookkeeping Services & Xero Experts in Papua New Guinea | DAS KAPITAL LIMITED',
-                'seoDescription' => 'Daily, weekly, and monthly Xero cloud bookkeeping, bank reconciliations, payroll, and PNG GST reporting in Port Moresby by DAS KAPITAL LIMITED.',
+                'seoTitle' => 'Cloud Bookkeeping Services & Xero Experts in Papua New Guinea | Kapital PNG',
+                'seoDescription' => 'Daily, weekly, and monthly Xero cloud bookkeeping, bank reconciliations, payroll, and PNG GST reporting in Port Moresby by Das Kapital Limited.',
                 'highlights' => [
                     ['label' => 'Cadence Options', 'value' => 'Daily, Weekly or Monthly'],
                     ['label' => 'Core Platform', 'value' => 'Xero & Leading Cloud Tools'],
@@ -130,7 +130,7 @@ class CorporateProfile
                 'imageAlt' => 'AI-aided financial analytics charts and real-time performance dashboard',
                 'tagline' => 'We layer AI-driven analysis on top of your cloud accounting data to turn raw transactions into clear, actionable insight.',
                 'badge' => 'AI-Powered Insights',
-                'seoTitle' => 'AI-Aided Financial Analytics & Cash Flow Forecasting PNG | DAS KAPITAL LIMITED',
+                'seoTitle' => 'AI-Aided Financial Analytics & Cash Flow Forecasting PNG | Kapital PNG',
                 'seoDescription' => 'Turn raw Xero data into plain-language executive summaries, 90-day cash flow forecasts, anomaly detection, and industry KPIs for Papua New Guinea SMEs.',
                 'highlights' => [
                     ['label' => 'Reporting Style', 'value' => 'Plain-Language Summaries'],
@@ -168,7 +168,7 @@ class CorporateProfile
                 'imageAlt' => 'Cloud accounting system setup and team onboarding in Port Moresby',
                 'tagline' => 'End-to-end support moving your business onto Xero or another cloud platform, or getting more value from the system you already use.',
                 'badge' => 'Onboarding & Xero Transition',
-                'seoTitle' => 'Xero Setup & Accounting Migration Services in PNG | DAS KAPITAL LIMITED',
+                'seoTitle' => 'Xero Setup & Accounting Migration Services in PNG | Kapital PNG',
                 'seoDescription' => 'End-to-end migration from manual books, Excel, or legacy accounting software into Xero with app integrations and staff training in Papua New Guinea.',
                 'highlights' => [
                     ['label' => 'Transition From', 'value' => 'Manual Books & Legacy Apps'],
@@ -202,12 +202,12 @@ class CorporateProfile
                 'image' => '/images/services/advisory-support.webp',
                 'fallbackImage' => '/images/services/advisory-support.jpg',
                 'imageAlt' => 'Executive advisory consultation and financial planning in Papua New Guinea',
-                'tagline' => 'Ongoing, practical advice that helps SME owners act on their numbers, backed by the full advisory capability of DAS KAPITAL LIMITED.',
+                'tagline' => 'Ongoing, practical advice that helps SME owners act on their numbers, backed by the full advisory capability of Das Kapital Limited.',
                 'badge' => 'Full-Stack Business Advisory',
-                'seoTitle' => 'Business Advisory, Outsourced Finance & Digital Transformation PNG | DAS KAPITAL LIMITED',
+                'seoTitle' => 'Business Advisory, Outsourced Finance & Digital Transformation PNG | Kapital PNG',
                 'seoDescription' => 'Outsourced finance function, budgeting, forecasting, tax and import/export advisory, plus digital transformation, cybersecurity, and AI guidance in PNG.',
                 'highlights' => [
-                    ['label' => 'Parent Backing', 'value' => 'DAS KAPITAL LIMITED (POM)'],
+                    ['label' => 'Parent Backing', 'value' => 'Das Kapital Limited (POM)'],
                     ['label' => 'Wider Scope', 'value' => 'Tax, Import/Export & Advisory'],
                     ['label' => 'Tech Advisory', 'value' => 'Digital, Cyber & AI Guidance'],
                 ],
@@ -215,12 +215,12 @@ class CorporateProfile
                     'Financial planning, budgeting, and forecasting',
                     'Outsourced finance function for growing businesses',
                     'Business performance reviews',
-                    "Access to DAS KAPITAL LIMITED's wider consulting services (tax, import/export, business advisory) when needed",
+                    "Access to Das Kapital Limited's wider consulting services (tax, import/export, business advisory) when needed",
                     'Advisory support for web-based systems including Digital transformation and tech stack advice, Cybersecurity and assurance, and Data analytics and AI guidance',
                 ],
                 'faqs' => [
                     [
-                        'q' => 'What wider consulting capabilities can we access through DAS KAPITAL LIMITED?',
+                        'q' => 'What wider consulting capabilities can we access through Das Kapital Limited?',
                         'a' => 'Beyond day-to-day bookkeeping, clients have direct access to Port Moresby tax, import/export, and broader commercial advisory services as well as digital transformation, cybersecurity, and AI guidance.',
                     ],
                     [
@@ -277,7 +277,7 @@ class CorporateProfile
                 'kpiFocus' => 'Gross Margin & Stock Turn',
                 'image' => '/images/sectors/retail.webp',
                 'fallbackImage' => '/images/sectors/retail.jpg',
-                'seoTitle' => 'Cloud Bookkeeping for Retail, Trade & Services in PNG | DAS KAPITAL LIMITED',
+                'seoTitle' => 'Cloud Bookkeeping for Retail, Trade & Services in PNG | Kapital PNG',
                 'seoDescription' => 'POS-to-Xero integrations, inventory tracking, and margin analytics for Papua New Guinea retail stores, wholesalers, and trade service companies.',
                 'painPoints' => [
                     'Daily POS cash & EFTPOS settlements not matching bank deposits',
@@ -294,7 +294,7 @@ class CorporateProfile
                 'kpiFocus' => 'FX Exposure & Landed Cost',
                 'image' => '/images/sectors/import-export.webp',
                 'fallbackImage' => '/images/sectors/import-export.jpg',
-                'seoTitle' => 'Import & Export Cloud Accounting & FX Analytics PNG | DAS KAPITAL LIMITED',
+                'seoTitle' => 'Import & Export Cloud Accounting & FX Analytics PNG | Kapital PNG',
                 'seoDescription' => 'Multi-currency Xero accounting, landed cost reconciliation, and FX cash flow forecasting for PNG importers and exporters.',
                 'painPoints' => [
                     'PGK/USD/AUD foreign exchange timing variances distorting true margins',
@@ -311,7 +311,7 @@ class CorporateProfile
                 'kpiFocus' => 'Debtor Days & Utilization',
                 'image' => '/images/sectors/professional.webp',
                 'fallbackImage' => '/images/sectors/professional.jpg',
-                'seoTitle' => 'Xero Bookkeeping for Law, Engineering & Consulting Firms in PNG | DAS KAPITAL LIMITED',
+                'seoTitle' => 'Xero Bookkeeping for Law, Engineering & Consulting Firms in PNG | Kapital PNG',
                 'seoDescription' => 'Time-and-billing cloud sync, debtor ageing alerts, and partner profitability reporting for Papua New Guinea consultancies and practices.',
                 'painPoints' => [
                     'Delayed client invoicing and lengthening debtor collection cycles',
@@ -328,7 +328,7 @@ class CorporateProfile
                 'kpiFocus' => 'RevPAR & Weekly Cash Burn',
                 'image' => '/images/sectors/hospitality.webp',
                 'fallbackImage' => '/images/sectors/hospitality.jpg',
-                'seoTitle' => 'Cloud Accounting for Hospitality & Tourism in PNG | DAS KAPITAL LIMITED',
+                'seoTitle' => 'Cloud Accounting for Hospitality & Tourism in PNG | Kapital PNG',
                 'seoDescription' => 'Weekly flash P&L, payroll cost analytics, and seasonal cashflow forecasting for Papua New Guinea hotels, lodges, and tour operators.',
                 'painPoints' => [
                     'High seasonal cash swings between peak tourism and quiet months',
@@ -345,7 +345,7 @@ class CorporateProfile
                 'kpiFocus' => 'Grant Acquittal & Burn Rate',
                 'image' => '/images/sectors/ngos.webp',
                 'fallbackImage' => '/images/sectors/ngos.jpg',
-                'seoTitle' => 'Cloud Bookkeeping & Grant Acquittal for PNG NGOs | DAS KAPITAL LIMITED',
+                'seoTitle' => 'Cloud Bookkeeping & Grant Acquittal for PNG NGOs | Kapital PNG',
                 'seoDescription' => 'Xero tracking categories for donor grants, transparent audit trails, and budget-vs-actual variance reports for PNG NGOs and NFPs.',
                 'painPoints' => [
                     'Manual re-keying of expenses into donor-specific acquittal spreadsheets',
@@ -362,7 +362,7 @@ class CorporateProfile
                 'kpiFocus' => 'Yield Cost & Seasonal Liquidity',
                 'image' => '/images/sectors/agriculture.webp',
                 'fallbackImage' => '/images/sectors/agriculture.jpg',
-                'seoTitle' => 'Cloud Bookkeeping & Cash Forecasting for PNG Agriculture | DAS KAPITAL LIMITED',
+                'seoTitle' => 'Cloud Bookkeeping & Cash Forecasting for PNG Agriculture | Kapital PNG',
                 'seoDescription' => 'Harvest-cycle cashflow modeling, outgrower payment tracking, and export receivables for Papua New Guinea agribusinesses.',
                 'painPoints' => [
                     'Timing gap between upfront crop inputs and export harvest receipts',
@@ -379,7 +379,7 @@ class CorporateProfile
                 'kpiFocus' => 'Runway & Clean Book Readiness',
                 'image' => '/images/sectors/startups.webp',
                 'fallbackImage' => '/images/sectors/startups.jpg',
-                'seoTitle' => 'Start-Up Xero Setup & Cloud Bookkeeping in PNG | DAS KAPITAL LIMITED',
+                'seoTitle' => 'Start-Up Xero Setup & Cloud Bookkeeping in PNG | Kapital PNG',
                 'seoDescription' => 'Move your PNG start-up off paper receipts and spreadsheets into clean, investor-ready Xero books with real-time cash runway tracking.',
                 'painPoints' => [
                     'Receipts and invoices scattered across spreadsheets and emails',
@@ -400,7 +400,7 @@ class CorporateProfile
         return [
             [
                 'title' => 'Local expertise, trusted foundation.',
-                'description' => 'Backed by DAS KAPITAL LIMITED — an established Port Moresby accounting and consulting firm with deep Papua New Guinean commercial knowledge.',
+                'description' => 'Backed by Das Kapital Limited — an established Port Moresby accounting and consulting firm with deep Papua New Guinean commercial knowledge.',
                 'icon' => 'shield-check',
             ],
             [

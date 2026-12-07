@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Industries We Serve in Papua New Guinea | DAS KAPITAL LIMITED"
+    title="Industries We Serve in Papua New Guinea | Kapital PNG"
     description="Tailored Xero cloud bookkeeping and AI financial analytics for PNG retail, import/export, professional practices, hospitality, NGOs, agriculture, and start-ups."
     :canonical="route('sectors.index')"
 >

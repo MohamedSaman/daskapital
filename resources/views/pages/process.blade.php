@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="How We Work — 5-Step Cloud Onboarding & Delivery | DAS KAPITAL LIMITED"
-    description="See how DAS KAPITAL LIMITED transitions PNG businesses onto Xero cloud bookkeeping and AI-aided financial analytics in five structured steps."
+    title="How We Work | Kapital PNG"
+    description="See how Kapital PNG moves PNG businesses onto Xero cloud bookkeeping and AI-aided financial analytics in five structured steps."
     :canonical="route('process')"
 >
     @push('structured-data')
@@ -16,7 +16,7 @@
             $howToSchema = [
                 '@context' => 'https://schema.org',
                 '@type' => 'HowTo',
-                'name' => 'How DAS KAPITAL LIMITED Transitions PNG SMEs to Cloud Bookkeeping & AI Analytics',
+                'name' => 'How Kapital PNG works with you',
                 'step' => array_map(fn ($step, $idx) => [
                     '@type' => 'HowToStep',
                     'position' => $idx + 1,

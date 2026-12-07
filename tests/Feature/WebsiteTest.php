@@ -28,7 +28,8 @@ class WebsiteTest extends TestCase
         $response->assertOk()
             ->assertSee('<meta name="robots" content="index, follow', false)
             ->assertSee('@keydown.escape.window="if (mobileOpen) { mobileOpen = false; $refs.menuToggle.focus() }"', false)
-            ->assertSee('DAS KAPITAL LIMITED')
+            ->assertSee('Das Kapital Limited')
+            ->assertDontSee('DAS KAPITAL LIMITED')
             ->assertSee('Smarter Numbers. Stronger Business.')
             ->assertSee('application/ld+json', false)
             ->assertSee('AccountingService', false)
@@ -72,6 +73,25 @@ class WebsiteTest extends TestCase
         $this->assertFileDoesNotExist(public_path('images/services/cloud-bookkeeping.jpg'));
     }
 
+    public function test_kapital_png_leads_and_das_kapital_limited_is_the_legal_name(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $home = $this->get('/')->assertOk();
+        $home->assertSee('<meta property="og:site_name" content="Kapital PNG">', false)
+            ->assertSee('"name": "Kapital PNG"', false)
+            ->assertSee('"legalName": "Das Kapital Limited"', false)
+            ->assertSee('A service of Das Kapital Limited', false);
+
+        foreach (['/', '/services', '/services/xero-setup-migration', '/industries', '/industries/agriculture-businesses-png', '/how-we-work', '/about', '/insights', '/contact'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+            $this->assertMatchesRegularExpression('/<title>[^<]+\| Kapital PNG<\/title>/', $html, "{$url} title");
+            $this->assertStringNotContainsString('DAS KAPITAL LIMITED', $html, $url);
+        }
+
+        $this->get('/about')->assertSee('Das Kapital Limited');
+    }
+
     public function test_public_pages_are_light_only_with_rules_instead_of_shadows(): void
     {
         $this->seed(DatabaseSeeder::class);
@@ -81,6 +101,7 @@ class WebsiteTest extends TestCase
 
             $this->assertDoesNotMatchRegularExpression('/[\s"\']dark:/', $html, "{$url} has a dark: class");
             $this->assertDoesNotMatchRegularExpression('/\bshadow-(sm|md|lg|xl|2xl)\b/', $html, "{$url} has a soft shadow");
+            $this->assertDoesNotMatchRegularExpression('/class="[^"]*\buppercase\b/', $html, "{$url} has an all-caps label");
             $this->assertStringContainsString('<meta name="color-scheme" content="light">', $html);
         }
     }
