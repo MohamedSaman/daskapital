@@ -29,99 +29,49 @@
         <script type="application/ld+json">{!! json_encode($howToSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    @php
-        $stepDetails = [
-            '01' => ['timeline' => 'Week 1', 'deliverable' => 'Systems audit, chart of accounts review & Xero roadmap'],
-            '02' => ['timeline' => 'Weeks 1–2', 'deliverable' => 'Clean opening balances, bank feeds, POS/payroll integration & staff training'],
-            '03' => ['timeline' => 'Daily / Weekly / Monthly', 'deliverable' => 'Reconciled ledgers, AP/AR tracking & PNG GST readiness'],
-            '04' => ['timeline' => 'Continuous + Month-End', 'deliverable' => 'AI anomaly alerts, KPI dashboard & plain-language owner brief'],
-            '05' => ['timeline' => 'Scheduled Reviews', 'deliverable' => 'Executive cashflow walkthroughs, budgeting & wider advisory support'],
-        ];
-    @endphp
-
-    <section class="border-b border-slate-200 bg-white py-16 sm:py-20">
+    <section class="py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500">
-                <a href="{{ route('home') }}" class="hover:text-brand-teal-deep">Home</a>
-                <span class="mx-2">/</span>
-                <span class="font-semibold text-slate-900">How We Work</span>
-            </nav>
-
-            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div class="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <h1 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
-                        Five Structured Steps to Real-Time Financial Clarity
-                    </h1>
-                    <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-                        Whether you are moving off spreadsheets or already running Xero, our Port Moresby team follows a predictable, low-disruption onboarding and monthly delivery cycle built for Papua New Guinea SMEs.
-                    </p>
-                    <div class="mt-7 flex flex-wrap gap-3">
-                        <a
-                            href="{{ route('book-assessment') }}"
-                            class="inline-flex items-center rounded-lg bg-brand-navy px-5 py-3 text-sm font-semibold text-white hover:bg-brand-navy-dark"
-                        >
-                            Book a free assessment
-                        </a>
-                    </div>
+                    <x-page-header
+                        title="Five Structured Steps to Real-Time Financial Clarity"
+                        intro="Whether you are moving off spreadsheets or already running Xero, our Port Moresby team follows a predictable, low-disruption onboarding and monthly delivery cycle built for Papua New Guinea SMEs."
+                        :crumbs="[['label' => 'How we work']]"
+                    />
                 </div>
-
-                <div class="overflow-hidden rounded-2xl border border-rule lg:col-span-5">
+                <div class="lg:col-span-5">
                     <x-picture
                         webp="images/about-advisory.webp"
                         fallback="images/about-advisory.jpg"
-                        alt="Port Moresby accounting specialists onboarding a business onto cloud software"
+                        alt="Accountants working through a client's books on a laptop"
                         width="1200"
                         height="800"
                         :priority="true"
-                        class="h-64 w-full object-cover"
+                        class="h-64 w-full rounded-lg object-cover"
                     />
                 </div>
             </div>
-        </div>
-    </section>
 
-    <section class="py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="space-y-5">
-                @foreach($howWeWork as $step)
-                    @php $meta = $stepDetails[$step['step']] ?? ['timeline' => 'Scheduled', 'deliverable' => $step['description']]; @endphp
-                    <div class="grid grid-cols-1 gap-6 rounded-2xl border border-rule bg-white p-6 md:grid-cols-12 md:items-center sm:p-8">
-                        <div class="flex items-center gap-4 md:col-span-4">
-                            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-navy font-serif text-lg font-semibold text-white">
-                                {{ $step['step'] }}
-                            </span>
-                            <div>
-                                <h2 class="font-serif text-xl font-semibold">{{ $step['title'] }}</h2>
-                            </div>
-                        </div>
-
-                        <p class="text-sm leading-relaxed text-slate-600 md:col-span-4">
-                            {{ $step['description'] }}
-                        </p>
-
-                        <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 text-xs md:col-span-4">
-                            <span class="block font-semibold text-brand-navy">Key Output</span>
-                            <span class="mt-1 block text-slate-600">{{ $meta['deliverable'] }}</span>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-
-            {{-- Standards & Governance Strip --}}
-            <div class="mt-16">
-                <h2 class="font-serif text-2xl font-medium sm:text-3xl">Built on Confidentiality, Accuracy &amp; Local Trust</h2>
-                <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-                    @foreach(array_slice($whyChooseUs, 0, 3) as $pillar)
-                        <div class="rounded-2xl border border-rule bg-white p-6">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-navy/10 text-brand-navy">
-                                <x-icon :name="$pillar['icon']" class="h-5 w-5" />
-                            </div>
-                            <h3 class="mt-4 font-serif text-lg font-semibold">{{ $pillar['title'] }}</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ $pillar['description'] }}</p>
-                        </div>
-                    @endforeach
-                </div>
+            <div class="mt-14 overflow-x-auto">
+                <table class="w-full min-w-[36rem] border-y border-rule text-left">
+                    <thead>
+                        <tr class="border-b border-rule text-sm text-slate-500">
+                            <th scope="col" class="py-3 pr-6 font-medium">Step</th>
+                            <th scope="col" class="py-3 pr-6 font-medium">What we do</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-rule">
+                        @foreach($howWeWork as $index => $step)
+                            <tr class="align-baseline">
+                                <th scope="row" class="py-5 pr-6 text-base font-semibold sm:w-1/3">{{ $index + 1 }}. {{ $step['title'] }}</th>
+                                <td class="py-5 pr-6 text-base leading-relaxed text-slate-600">{{ $step['description'] }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
+
+    <x-closing-cta />
 </x-layouts.app>

@@ -32,13 +32,26 @@ class WebsiteTest extends TestCase
             ->assertSee('Smarter Numbers. Stronger Business.')
             ->assertSee('application/ld+json', false)
             ->assertSee('AccountingService', false)
-            ->assertSee('FAQPage', false)
+            ->assertDontSee('FAQPage', false)
             ->assertSee('href="'.url('/book-assessment').'"', false)
             ->assertSee('href="tel:+67575388212"', false)
             ->assertSee('href="https://wa.me/67575388212"', false)
             ->assertDontSee('Get Started')
             ->assertDontSee('profile-dialog', false)
             ->assertDontSee('consultation-dialog', false);
+    }
+
+    public function test_public_pages_are_light_only_with_rules_instead_of_shadows(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        foreach (['/', '/services', '/services/cloud-bookkeeping-png', '/industries', '/industries/ngos-not-for-profit-png', '/how-we-work', '/about', '/insights', '/contact', '/book-assessment'] as $url) {
+            $html = $this->get($url)->assertOk()->getContent();
+
+            $this->assertDoesNotMatchRegularExpression('/[\s"\']dark:/', $html, "{$url} has a dark: class");
+            $this->assertDoesNotMatchRegularExpression('/\bshadow-(sm|md|lg|xl|2xl)\b/', $html, "{$url} has a soft shadow");
+            $this->assertStringContainsString('<meta name="color-scheme" content="light">', $html);
+        }
     }
 
     public function test_all_public_seo_pages_insights_and_sitemap_return_ok(): void

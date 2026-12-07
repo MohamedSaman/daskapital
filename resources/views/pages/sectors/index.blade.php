@@ -17,51 +17,34 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="py-16 sm:py-20">
+    <section class="py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500">
-                <a href="{{ route('home') }}" class="hover:text-brand-teal-deep">Home</a>
-                <span class="mx-2">/</span>
-                <span class="font-semibold text-slate-900">Industries</span>
-            </nav>
+            <x-page-header
+                title="Papua New Guinea Industries"
+                intro="Industry-tailored Xero workflows and AI KPI monitoring built around PNG commercial realities."
+                :crumbs="[['label' => 'Industries']]"
+            />
 
-            <div class="max-w-3xl">
-                <h1 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">
-                    Papua New Guinea Industries
-                </h1>
-                <p class="mt-4 text-base text-slate-600">
-                    Industry-tailored Xero workflows and AI KPI monitoring built around PNG commercial realities.
-                </p>
-            </div>
-
-            <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                @foreach($sectors as $sector)
-                    <article class="flex flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white">
-                        <div>
-                            <div class="h-44 w-full overflow-hidden">
-                                <x-picture
-                                    :webp="ltrim($sector['image'], '/')"
-                                    :fallback="ltrim($sector['fallbackImage'], '/')"
-                                    :alt="$sector['name']"
-                                    width="900"
-                                    height="600"
-                                    class="h-full w-full object-cover"
-                                />
-                            </div>
-                            <div class="p-6">
-                                <h2 class="font-serif text-xl font-medium">{{ $sector['name'] }}</h2>
-                                <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ $sector['description'] }}</p>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-slate-200/80 px-6 py-4">
-                            <a href="{{ route('sectors.show', $sector['slug']) }}" class="text-xs font-semibold text-brand-teal-deep hover:text-brand-teal-deep hover:underline underline-offset-4">
-                                View Industry Workflow
-                            </a>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
+            <table class="mt-12 w-full border-y border-rule text-left">
+                <thead>
+                    <tr class="border-b border-rule text-sm text-slate-500">
+                        <th scope="col" class="py-3 pr-6 font-medium">Industry</th>
+                        <th scope="col" class="py-3 font-medium">What we focus on</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-rule">
+                    @foreach($sectors as $sector)
+                        <tr class="align-baseline">
+                            <th scope="row" class="py-5 pr-6 font-serif text-lg font-medium sm:w-2/5">
+                                <a href="{{ route('sectors.show', $sector['slug']) }}" class="hover:text-brand-teal-deep">{{ $sector['name'] }}</a>
+                            </th>
+                            <td class="py-5 text-base leading-relaxed text-slate-600">{{ $sector['focus'] ?? $sector['description'] }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </div>
     </section>
+
+    <x-closing-cta />
 </x-layouts.app>

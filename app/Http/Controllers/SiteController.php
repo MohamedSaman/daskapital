@@ -16,7 +16,6 @@ class SiteController extends Controller
             'sectors' => CorporateProfile::sectors(),
             'whyChooseUs' => CorporateProfile::whyChooseUs(),
             'howWeWork' => CorporateProfile::howWeWork(),
-            'faqs' => CorporateProfile::homeFaqs(),
         ]);
     }
 

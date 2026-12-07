@@ -19,78 +19,44 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500">
-                <a href="{{ route('home') }}" class="hover:text-brand-teal-deep">Home</a>
-                <span class="mx-2">/</span>
-                <a href="{{ route('sectors.index') }}" class="hover:text-brand-teal-deep">Industries</a>
-                <span class="mx-2">/</span>
-                <span class="font-semibold text-slate-900">{{ $sector['name'] }}</span>
-            </nav>
+    <section class="py-14 sm:py-20">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6">
+            <x-page-header
+                :title="$sector['name']"
+                :intro="$sector['description']"
+                :crumbs="[['label' => 'Industries', 'url' => route('sectors.index')], ['label' => $sector['name']]]"
+            />
 
-            <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-                <div class="lg:col-span-8">
-                    <div class="overflow-hidden rounded-2xl border border-rule bg-white">
-                        <div class="relative h-60 w-full overflow-hidden sm:h-72">
-                            <x-picture
-                                :webp="ltrim($sector['image'], '/')"
-                                :fallback="ltrim($sector['fallbackImage'], '/')"
-                                :alt="$sector['name'].' in Papua New Guinea'"
-                                width="900"
-                                height="600"
-                                :priority="true"
-                                class="h-full w-full object-cover"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/45 to-transparent"></div>
-                            <div class="absolute bottom-5 left-6 right-6 text-white">
-                                <h1 class="font-serif text-3xl font-medium sm:text-4xl">{{ $sector['name'] }}</h1>
-                            </div>
-                        </div>
+            <x-picture
+                :webp="ltrim($sector['image'], '/')"
+                :fallback="ltrim($sector['fallbackImage'], '/')"
+                :alt="$sector['name'].' in Papua New Guinea'"
+                width="900"
+                height="600"
+                :priority="true"
+                class="mt-10 h-64 w-full rounded-lg object-cover sm:h-80"
+            />
 
-                        <div class="p-6 sm:p-9">
-                            <p class="text-lg font-medium text-brand-navy">{{ $sector['description'] }}</p>
+            <h2 class="mt-14 font-serif text-2xl font-medium">Key Challenges We Solve</h2>
+            <ul class="mt-5 divide-y divide-rule border-y border-rule">
+                @foreach($sector['painPoints'] as $point)
+                    <li class="py-3.5 text-base text-slate-700">{{ $point }}</li>
+                @endforeach
+            </ul>
 
-                            <h2 class="mt-8 font-serif text-2xl font-medium">Key Challenges We Solve</h2>
-                            <ul class="mt-4 space-y-3">
-                                @foreach($sector['painPoints'] as $point)
-                                    <li class="flex items-start gap-2.5 text-sm">
-                                        <x-icon name="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
-                                        <span class="text-slate-600">{{ $point }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-
-                            <h2 class="mt-10 font-serif text-2xl font-medium">Recommended Services for This Industry</h2>
-                            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                @foreach($services as $service)
-                                    <a href="{{ route('services.show', $service['slug']) }}" class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 transition-colors hover:border-brand-teal">
-                                        <h3 class="mt-1 font-serif text-base font-semibold">{{ $service['shortTitle'] }}</h3>
-                                        <p class="mt-1 text-xs text-slate-600">{{ $service['badge'] }}</p>
-                                    </a>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <aside class="space-y-6 lg:col-span-4">
-                    <livewire:contact-form />
-
-                    <div class="rounded-2xl border border-rule bg-white p-6">
-                        <h2 class="font-serif text-lg font-semibold">Other PNG Industries</h2>
-                        <ul class="mt-4 space-y-2">
-                            @foreach($otherSectors as $other)
-                                <li>
-                                    <a href="{{ route('sectors.show', $other['slug']) }}" class="flex items-center justify-between rounded-lg border border-slate-200/80 p-3 text-xs font-medium hover:border-brand-teal">
-                                        <span>{{ $other['name'] }}</span>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </aside>
+            <h2 class="mt-14 font-serif text-2xl font-medium">Recommended Services for This Industry</h2>
+            <div class="mt-5">
+                <x-service-rows :services="$services" />
             </div>
+
+            <p class="mt-14 text-base text-slate-700">
+                <span class="font-semibold">Other PNG Industries:</span>
+                @foreach($otherSectors as $other)
+                    <a href="{{ route('sectors.show', $other['slug']) }}" class="text-brand-teal-deep underline underline-offset-4">{{ $other['shortName'] ?? $other['name'] }}</a>@if(! $loop->last) &middot; @endif
+                @endforeach
+            </p>
         </div>
     </section>
+
+    <x-closing-cta />
 </x-layouts.app>

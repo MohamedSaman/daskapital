@@ -466,33 +466,6 @@ class CorporateProfile
         ];
     }
 
-    /**
-     * Home page FAQs for SEO FAQPage structured data and user clarity.
-     *
-     * @return array<int, array<string, string>>
-     */
-    public static function homeFaqs(): array
-    {
-        return [
-            [
-                'q' => 'Who is DAS KAPITAL LIMITED (Kapital PNG)?',
-                'a' => 'DAS KAPITAL LIMITED is a Port Moresby-based consulting firm in Vision City, Waigani with a long-standing track record in accounting, bookkeeping, finance, and business advisory across Papua New Guinea, delivering Xero cloud bookkeeping and AI-aided financial analytics under Kapital PNG.',
-            ],
-            [
-                'q' => 'What cloud accounting software do you specialise in?',
-                'a' => 'We specialise in Xero and other leading cloud accounting platforms, including full system setup, migration from manual records or legacy software, bank feed configuration, and third-party app integrations.',
-            ],
-            [
-                'q' => 'Do you support PNG SMEs outside Port Moresby?',
-                'a' => 'Yes. Because our bookkeeping and AI-aided dashboards operate in the cloud, we support SMEs, NGOs, and commercial teams in Port Moresby, Lae, Mt Hagen, Kokopo, and across Papua New Guinea.',
-            ],
-            [
-                'q' => 'How do I get started with a Discovery Assessment?',
-                'a' => 'You can book a Discovery Assessment online via our consultation form, call our Port Moresby desk on +675 75388212, or email daskapitalltd@gmail.com.',
-            ],
-        ];
-    }
-
     public static function findServiceBySlug(string $slug): ?array
     {
         foreach (self::services() as $service) {

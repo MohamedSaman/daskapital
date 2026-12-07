@@ -39,63 +39,42 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <article class="py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500">
+    <article class="py-14 sm:py-20">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6">
+            <nav aria-label="Breadcrumb" class="text-sm text-slate-500">
                 <a href="{{ route('home') }}" class="hover:text-brand-teal-deep">Home</a>
-                <span class="mx-2">/</span>
+                <span class="mx-1.5" aria-hidden="true">/</span>
                 <a href="{{ route('insights.index') }}" class="hover:text-brand-teal-deep">Insights</a>
-                <span class="mx-2">/</span>
-                <span class="font-semibold text-slate-900">{{ $post->category }}</span>
             </nav>
 
-            <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-                <div class="lg:col-span-8">
-                    <div class="rounded-2xl border border-rule bg-white p-6 sm:p-10">
-                        <div class="flex flex-wrap items-center gap-3 text-xs">
-                            <span class="rounded-md bg-brand-teal/15 px-2.5 py-1 font-semibold text-brand-navy">{{ $post->category }}</span>
-                            <time datetime="{{ $post->published_at?->toDateString() }}" class="text-slate-500">
-                                {{ $post->published_at?->format('d M Y') }}
-                            </time>
-                            <span class="text-slate-500">&middot; {{ $post->read_minutes }} min read</span>
-                        </div>
+            <p class="mt-6 text-sm text-slate-500">
+                {{ $post->category }} &middot;
+                <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->format('j M Y') }}</time>
+                &middot; {{ $post->read_minutes }} min read
+            </p>
 
-                        <h1 class="mt-4 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-                            {{ $post->title }}
-                        </h1>
+            <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">{{ $post->title }}</h1>
 
-                        <p class="mt-4 text-base font-medium leading-relaxed text-brand-navy">
-                            {{ $post->excerpt }}
-                        </p>
+            <p class="mt-5 text-lg leading-relaxed text-slate-600">{{ $post->excerpt }}</p>
 
-                        <div class="mt-8 space-y-5 border-t border-slate-200/80 pt-8 text-base leading-relaxed text-slate-700">
-                            @foreach(preg_split("/\r\n|\n\n|\r/", trim($post->body)) as $paragraph)
-                                <p>{{ $paragraph }}</p>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-
-                <aside class="space-y-6 lg:col-span-4">
-                    <livewire:contact-form />
-
-                    @if($relatedPosts->isNotEmpty())
-                        <div class="rounded-2xl border border-rule bg-white p-6">
-                            <h2 class="font-serif text-lg font-semibold">More PNG Insights</h2>
-                            <ul class="mt-4 space-y-3">
-                                @foreach($relatedPosts as $related)
-                                    <li>
-                                        <a href="{{ route('insights.show', $related->slug) }}" class="block rounded-lg border border-slate-200/80 p-3 hover:border-brand-teal">
-                                            <span class="text-[11px] font-semibold text-brand-teal-deep">{{ $related->category }}</span>
-                                            <div class="mt-1 text-sm font-medium">{{ $related->title }}</div>
-                                        </a>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-                </aside>
+            <div class="mt-10 space-y-5 border-t border-rule pt-10 text-base leading-relaxed text-slate-700">
+                @foreach(preg_split("/\r\n|\n\n|\r/", trim($post->body)) as $paragraph)
+                    <p>{{ $paragraph }}</p>
+                @endforeach
             </div>
+
+            @if($relatedPosts->isNotEmpty())
+                <h2 class="mt-16 font-serif text-2xl font-medium">More PNG Insights</h2>
+                <ul class="mt-5 divide-y divide-rule border-y border-rule">
+                    @foreach($relatedPosts as $related)
+                        <li>
+                            <a href="{{ route('insights.show', $related->slug) }}" class="block py-4 text-base font-medium text-slate-800 hover:text-brand-teal-deep">{{ $related->title }}</a>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
         </div>
     </article>
+
+    <x-closing-cta />
 </x-layouts.app>
