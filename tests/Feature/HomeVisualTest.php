@@ -157,11 +157,11 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('h-12 w-full items-center justify-center', $hero);
         $this->assertMatchesRegularExpression('/class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4[^"]*">See how we work</', $hero);
 
-        // Trust row in slate-700 with deep-teal checks, directly under the buttons; the marker on its own line.
+        // Trust row in slate-700 with deep-teal checks, directly under the buttons; no partner badge line.
         $this->assertStringContainsString('hero-trust mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700', $hero);
         $this->assertSame(3, substr_count($hero, '<svg class="h-4 w-4 shrink-0 text-brand-teal-deep"'));
         $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
-        $this->assertMatchesRegularExpression('/<li class="basis-full"><mark class="to-confirm">\[To confirm: Xero partner badge/', $hero);
+        $this->assertStringNotContainsString('basis-full', $hero);
 
         // Photo: 280px below lg, 520px from lg, rounded 16px, cover; focal point 40% across keeps both faces in frame at 1024 and 1440.
         // Grid: 50/50 from 1024px, 45/55 from 1280px; the photo column starts at the top.

@@ -167,7 +167,6 @@
                 <p>Phone: <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="text-ink underline underline-offset-2">{{ \App\Data\CorporateProfile::PHONE }}</a></p>
                 <p>
                     Email: <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="text-ink underline underline-offset-2">{{ \App\Data\CorporateProfile::EMAIL }}</a>
-                    {{ \App\Support\Copy::mark('[To confirm: business email on daskapitalpng.com]') }}
                 </p>
                 <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
             </div>

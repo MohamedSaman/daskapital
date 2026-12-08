@@ -16,5 +16,5 @@
 <h1 class="mt-6 type-h1">{{ $title }}</h1>
 
 @if($intro)
-    <p class="mt-5 type-lead text-slate-600">{{ \App\Support\Copy::mark($intro) }}</p>
+    <p class="mt-5 type-lead text-slate-600">{{ $intro }}</p>
 @endif

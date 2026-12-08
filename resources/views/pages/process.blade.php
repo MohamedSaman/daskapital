@@ -72,7 +72,6 @@
                     </tbody>
                 </table>
             </div>
-            <p class="mt-6 text-base text-ink">{{ \App\Support\Copy::mark('[To confirm: typical time for steps 1 and 2]') }}</p>
         </div>
     </section>
 

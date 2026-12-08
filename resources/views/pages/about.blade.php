@@ -48,8 +48,6 @@
                 @endforeach
             </dl>
 
-            <h2 class="mt-14 type-h2">Our team</h2>
-            <p class="mt-4 text-base text-ink">{{ \App\Support\Copy::mark('[To confirm: team names, roles, qualifications and photos]') }}</p>
         </div>
     </section>
 

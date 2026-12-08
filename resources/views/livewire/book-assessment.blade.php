@@ -9,6 +9,6 @@
     <x-form-field id="book-help-needed" label="What do you need help with? (optional)" model="helpNeeded" as="textarea" :error="$errors->first('helpNeeded')" />
 
     <x-form-footer prefix="book" button="Book my free assessment">
-        <x-slot:note>We'll contact you within {{ \App\Support\Copy::mark('[To confirm: reply time]') }} to arrange a time.</x-slot:note>
+        <x-slot:note>We'll contact you as soon as possible to arrange a time.</x-slot:note>
     </x-form-footer>
 </form>

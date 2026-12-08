@@ -178,7 +178,7 @@ class WebsiteTest extends TestCase
             ->assertSee('/insights/xero-cloud-bookkeeping-png-gst-compliance', false);
     }
 
-    public function test_copy_v1_wording_and_to_confirm_highlights(): void
+    public function test_copy_v1_wording_with_unconfirmed_facts_left_out(): void
     {
         $this->seed(DatabaseSeeder::class);
 
@@ -188,18 +188,17 @@ class WebsiteTest extends TestCase
             ->assertSee('Does this sound like your business?')
             ->assertSee('Reports in plain language')
             ->assertSee('Latest insights')
-            ->assertSee('<mark class="to-confirm">[To confirm: Xero partner badge, if Das Kapital Limited is a Xero partner]</mark>', false)
-            ->assertSee('<mark class="to-confirm">[To confirm: business email on daskapitalpng.com]</mark>', false)
             ->assertSee('href="mailto:daskapitalltd@gmail.com"', false)
             ->assertSee('&copy; '.date('Y').' Das Kapital Limited</p>', false);
 
         $this->get('/contact')
             ->assertOk()
-            ->assertSee('<mark class="to-confirm">[To confirm: reply time]</mark>', false)
-            ->assertSee('<mark class="to-confirm">[To confirm: street address and opening hours]</mark>', false);
+            ->assertSee('use the form and we&#039;ll get back to you as soon as possible.', false)
+            ->assertSee('href="mailto:daskapitalltd@gmail.com"', false)
+            ->assertDontSee('>Office</dt>', false);
 
         $this->get('/about')->assertOk()
-            ->assertSee('<mark class="to-confirm">[To confirm: team names, roles, qualifications and photos]</mark>', false);
+            ->assertDontSee('Our team');
 
         $this->get('/industries/ngos-not-for-profit-png')->assertOk()
             ->assertSee('Bookkeeping for NGOs and not-for-profits')
@@ -207,13 +206,14 @@ class WebsiteTest extends TestCase
             ->assertSee('How we help');
     }
 
-    public function test_service_faq_schema_leaves_out_placeholders(): void
+    public function test_faq_items_without_a_confirmed_answer_are_hidden(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         $response = $this->get('/services/ai-financial-analytics')->assertOk()
             ->assertSee('"@type": "FAQPage"', false)
-            ->assertSee('<mark class="to-confirm">[To confirm: which AI tools are used and how client data is handled]</mark>', false);
+            ->assertDontSee('Is my data shared with AI companies?')
+            ->assertSee('A monthly report with your key figures and a one-page summary in plain English.');
 
         preg_match_all('/<script type="application\/ld\+json">(.*?)<\/script>/s', $response->getContent(), $blocks);
         $faq = collect($blocks[1])->map(fn ($json) => json_decode($json, true))->firstWhere('@type', 'FAQPage');

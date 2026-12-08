@@ -56,6 +56,7 @@ php artisan queue:restart   # only with QUEUE_CONNECTION=database, so the worker
 - [ ] `storage/` and `bootstrap/cache/` are writable by the web server user.
 - [ ] The web server's document root is `public/`.
 - [ ] HTTPS is on, and `www.daskapitalpng.com` redirects to `https://daskapitalpng.com`.
+- [ ] Google Analytics: add privacy wording when GA is installed.
 
 ### Admin account
 

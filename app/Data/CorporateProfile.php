@@ -114,8 +114,8 @@ class CorporateProfile
                     ['q' => 'How often will you update my books?', 'a' => 'Daily, weekly or monthly. We agree the cycle with you, based on how many transactions you have and how often you need reports.'],
                     ['q' => 'Can you help with GST?', 'a' => 'Yes. We keep your records ready for GST and statutory reporting, and support you with your returns.'],
                     ['q' => 'Do you process payroll?', 'a' => 'Yes. Payroll processing and compliance support are part of the service.'],
-                    ['q' => 'How do you keep my data confidential?', 'a' => 'We follow strict confidentiality procedures and work inside secure cloud systems. [To confirm: specific security measures]'],
-                    ['q' => 'What does it cost?', 'a' => 'It depends on your transaction volume and how often you need your books updated. We give you a quote after the assessment. [To confirm: pricing approach]'],
+                    ['q' => 'How do you keep my data confidential?', 'a' => 'We follow strict confidentiality procedures and work inside secure cloud systems.'],
+                    ['q' => 'What does it cost?', 'a' => 'It depends on your transaction volume and how often you need your books updated. We give you a quote after the assessment.'],
                 ],
                 'related' => [
                     ['label' => 'AI-aided financial analytics', 'path' => '/services/ai-financial-analytics'],
@@ -151,8 +151,7 @@ class CorporateProfile
                 'faqs' => [
                     ['q' => 'What does "AI-aided" mean?', 'a' => 'Software reviews your transactions to spot trends, duplicates and unusual entries faster than a person could. Our team checks the results before they reach you.'],
                     ['q' => 'Do I need to change my accounting software?', 'a' => 'It works with Xero and other cloud accounting platforms. If your books are not in the cloud yet, we start with setup and migration.'],
-                    ['q' => 'What will the reports look like?', 'a' => 'A monthly report with your key figures and a one-page summary in plain English. [To confirm: sample report to show here]'],
-                    ['q' => 'Is my data shared with AI companies?', 'a' => '[To confirm: which AI tools are used and how client data is handled]'],
+                    ['q' => 'What will the reports look like?', 'a' => 'A monthly report with your key figures and a one-page summary in plain English.'],
                 ],
                 'related' => [
                     ['label' => 'Cloud bookkeeping', 'path' => '/services/cloud-bookkeeping-png'],
@@ -185,9 +184,9 @@ class CorporateProfile
                 ],
                 'outcomes' => [],
                 'faqs' => [
-                    ['q' => 'How long does a move to Xero take?', 'a' => 'It depends on how many years of records you have and how clean they are. [To confirm: typical timeframe]'],
-                    ['q' => 'Which systems can you move us from?', 'a' => 'Manual records, spreadsheets and older accounting software. [To confirm: named systems, for example MYOB or QuickBooks]'],
-                    ['q' => 'Can my bank account connect to Xero?', 'a' => 'Kina Bank offers a Xero bank feed for its business customers. [To confirm: other PNG banks you can connect]'],
+                    ['q' => 'How long does a move to Xero take?', 'a' => 'It depends on how many years of records you have and how clean they are.'],
+                    ['q' => 'Which systems can you move us from?', 'a' => 'Manual records, spreadsheets and older accounting software.'],
+                    ['q' => 'Can my bank account connect to Xero?', 'a' => 'Kina Bank offers a Xero bank feed for its business customers.'],
                     ['q' => 'Will my staff need training?', 'a' => "Yes, and it's included. We train your team on the tasks they'll do day to day."],
                 ],
                 'related' => [

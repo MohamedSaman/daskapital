@@ -78,7 +78,7 @@
                         <a href="{{ route('process') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">See how we work</a>
                     </div>
 
-                    {{-- Trust row: a deep-teal check per item, directly under the buttons; the marker on its own line --}}
+                    {{-- Trust row: a deep-teal check per item, directly under the buttons --}}
                     <ul class="hero-trust mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700 lg:gap-x-8">
                         @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
                             <li class="trust-item flex items-center gap-2">
@@ -86,7 +86,6 @@
                                 {{ $item }}
                             </li>
                         @endforeach
-                        <li class="basis-full">{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Das Kapital Limited is a Xero partner]') }}</li>
                     </ul>
                 </div>
 

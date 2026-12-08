@@ -43,12 +43,17 @@ class NewPagesTest extends TestCase
             ->assertSee('to arrange your assessment');
     }
 
-    public function test_privacy_policy_returns_ok_and_highlights_what_is_still_to_confirm(): void
+    public function test_privacy_policy_is_dated_and_mentions_only_what_the_site_does(): void
     {
         $this->get('/privacy-policy')
             ->assertOk()
-            ->assertSee('<mark class="to-confirm">[To confirm: retention period]</mark>', false)
-            ->assertSee('[To confirm: Google Analytics will be added at launch]');
+            ->assertSee('Last updated: 8 December 2026')
+            ->assertSee('The site uses a session cookie so forms work.')
+            ->assertSee('href="mailto:daskapitalltd@gmail.com"', false)
+            ->assertDontSee('Google Analytics')
+            ->assertDontSee('analytics cookies')
+            ->assertDontSee('How long we keep it')
+            ->assertDontSee('draft for Das Kapital Limited');
     }
 
     public function test_an_unknown_url_returns_the_custom_404_in_the_site_layout(): void

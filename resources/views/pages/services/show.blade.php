@@ -35,11 +35,11 @@
             $faqSchema = [
                 '@context' => 'https://schema.org',
                 '@type' => 'FAQPage',
-                'mainEntity' => array_values(array_filter(array_map(fn ($faq) => ($answer = \App\Support\Copy::withoutPlaceholders($faq['a'])) === '' ? null : [
+                'mainEntity' => array_map(fn ($faq) => [
                     '@type' => 'Question',
                     'name' => $faq['q'],
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer],
-                ], $service['faqs']))),
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['a']],
+                ], $service['faqs']),
             ];
         @endphp
         <script type="application/ld+json">{!! json_encode($serviceSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
@@ -91,7 +91,7 @@
                     @foreach($service['faqs'] as $faq)
                         <div class="py-5">
                             <dt class="text-base font-semibold text-ink">{{ $faq['q'] }}</dt>
-                            <dd class="mt-2 text-base text-slate-600">{{ \App\Support\Copy::mark($faq['a']) }}</dd>
+                            <dd class="mt-2 text-base text-slate-600">{{ $faq['a'] }}</dd>
                         </div>
                     @endforeach
                 </dl>
