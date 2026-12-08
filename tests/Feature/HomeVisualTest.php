@@ -242,15 +242,17 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('images/home/team.webp', $hero[0]);
     }
 
-    public function test_header_is_solid_white_with_a_rule_and_hides_the_tagline_below_sm(): void
+    public function test_header_is_solid_white_with_a_rule_and_an_svg_logo_without_tagline(): void
     {
         $html = $this->home();
 
         preg_match('/<header.*?<\/header>/s', $html, $header);
         $this->assertStringContainsString('class="sticky top-0 z-40 border-b border-rule bg-white"', $header[0]);
         $this->assertStringNotContainsString('backdrop-blur', $header[0]);
-        // Logo image linking home: 28px mobile, 36px from sm; 14px slate-600 tagline to its right, hidden below sm.
-        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'"[^>]*>\s*<span class="flex items-center gap-4 whitespace-nowrap select-none">\s*<img src="'.preg_quote(asset('images/logo-das-kapital.png'), '/').'" alt="Das Kapital Limited" width="148" height="36" class="block h-7 w-auto sm:h-9">\s*<span class="hidden text-sm text-slate-600 sm:block">Cloud bookkeeping and AI-aided analytics<\/span>/', $header[0]);
+        // Inline SVG logo linking home, black, 32px tall on mobile and 40px from sm; no tagline at any size.
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'"[^>]*>\s*<svg class="block h-8 w-auto text-black sm:h-10" width="342" height="94" role="img" aria-label="Das Kapital Limited" xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 341.89 93.91" fill="currentColor">/', $header[0]);
+        $this->assertStringNotContainsString('Cloud bookkeeping and AI-aided analytics', $header[0]);
+        $this->assertStringNotContainsString('<img', $header[0]);
         $this->assertStringNotContainsString('font-heading', $header[0]);
     }
 
@@ -272,8 +274,8 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('footer-nav grid grid-cols-2 gap-12 md:order-3 md:col-span-2 lg:contents', $footer);
         $this->assertStringContainsString('footer-contact md:order-2 lg:order-4', $footer);
 
-        // Column 1: light logo image at 36px linking home, no tagline, description in white/70 underneath.
-        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-block">\s*<img src="'.preg_quote(asset('images/logo-das-kapital-light.png'), '/').'" alt="Das Kapital Limited" width="148" height="36" class="block h-9 w-auto">\s*<\/a>\s*<p class="mt-4 max-w-xs leading-relaxed text-white\/70">/', $footer);
+        // Column 1: the same SVG in white at 40px linking home, no tagline, description in white/70 underneath.
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-block">\s*<svg class="block h-10 w-auto text-white" width="342" height="94" role="img" aria-label="Das Kapital Limited" [^>]*>.*?<\/svg>\s*<\/a>\s*<p class="mt-4 max-w-xs leading-relaxed text-white\/70">/s', $footer);
         $this->assertStringNotContainsString('Cloud bookkeeping and AI-aided analytics</span>', $footer);
         $this->assertStringNotContainsString('text-slate-600', $footer);
         $this->assertStringContainsString('text-white/70">Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>', $footer);

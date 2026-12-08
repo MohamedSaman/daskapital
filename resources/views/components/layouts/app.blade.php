@@ -81,7 +81,7 @@
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3.5 lg:px-8">
             <a href="{{ route('home') }}" class="shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal-deep rounded-md">
-                <x-brand-logo header />
+                <x-brand-logo />
             </a>
 
             <nav aria-label="Primary Navigation" class="hidden items-center gap-5 xl:gap-7 text-[15px] font-medium whitespace-nowrap lg:flex">

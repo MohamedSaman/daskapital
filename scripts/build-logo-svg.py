@@ -1,0 +1,133 @@
+"""Build public/images/logo-das-kapital.svg, the Das Kapital Limited logo redrawn as outlined paths.
+
+Every measurement below was fitted to public/images/logo-das-kapital-source.png (batch 12): positions are in
+source pixels, and the SVG keeps those units with the frame's outer top-left at (0, 0), so the viewBox has
+no margin. All black parts use fill="currentColor", so one file serves the black header logo and the white
+footer logo (the DAS letters are holes in the box, so the background shows through).
+
+  - DAS: Poppins 700, font kerning, tracking fitted to the source (+0.076em), glyph origins below.
+  - KAPITAL: Poppins 900 for P, I, T and L, each placed at the source letter's position (the source spacing
+    is uneven, so there is no single tracking value). K and both A's are drawn here as polygons to match
+    the source: K with steep arm and leg and the Poppins 900 stem width; A with a flat apex about one stroke
+    wide and a low triangular counter.
+
+The fonts are not part of the project. Download Poppins with npm pack before running:
+
+    cd /tmp && npm pack @fontsource/poppins@5.3.1 && tar -xzf fontsource-poppins-5.3.1.tgz
+    python3 -m venv /tmp/logo-venv && /tmp/logo-venv/bin/pip install fonttools brotli
+    /tmp/logo-venv/bin/python scripts/build-logo-svg.py --fonts /tmp/package/files
+
+Then run scripts/generate-logos.py to rebuild the PNG favicons, schema mark and og:image from the SVG.
+"""
+
+import argparse
+from pathlib import Path
+
+from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.pens.transformPen import TransformPen
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'public/images/logo-das-kapital.svg'
+
+# Frame (outer edge) and stroke, in source px. The SVG origin is the frame's outer top-left.
+FRAME = dict(x0=40.0, y0=40.42, x1=381.89, y1=134.33, stroke=2.04)
+OX, OY = FRAME['x0'], FRAME['y0']
+
+# Black DAS box.
+BOX = dict(x0=49.29, y0=49.25, x1=185.97, y1=125.08)
+
+# DAS: Poppins 700 at 37.2476 px per em (1000 units), baseline and glyph origins in source px.
+DAS = dict(size=37.2476, baseline=99.641, glyphs=[('D', 76.365), ('A', 106.287), ('S', 136.582)])
+
+# KAPITAL: Poppins 900 at 36.2156 px per em; cap height 25.64 (top 73.647, baseline 99.287).
+KAP = dict(size=36.2156, baseline=99.287, top=73.647, stem=8.04,
+           glyphs=[('P', 254.844), ('I', 279.734), ('T', 293.413), ('L', 345.547)])
+
+# Hand-drawn K: stem x0; the arm's inner edge leaves the stem at j1 through a corner c1 (the source's
+# rounded junction) to the arm top, inner/outer x a1/a2; outer waist (wx, wy); leg bottom outer/inner x b2/b1;
+# the leg's inner edge returns through corner c2 to the stem at j2.
+K = dict(x0=201.375, j1=83.0, c1=(213.25, 82.25), a1=216.625, a2=224.5, wx=218.875, wy=87.25,
+         b2=225.375, b1=216.875, c2=(212.25, 89.875), j2=89.0)
+
+# Hand-drawn A (both): half base width hb, half apex width ha (flat apex 7.5 wide, about one stroke),
+# horizontal stroke sw, counter base / crossbar top ct, crossbar bottom cb, and each A's centre.
+A = dict(hb=13.5, ha=3.75, sw=7.258, ct=90.125, cb=95.625, centres=[240.125, 330.625])
+
+
+def n(v):
+    return f'{v:.2f}'.rstrip('0').rstrip('.')
+
+
+def poly(points):
+    return 'M' + ' '.join(f'{n(x - OX)} {n(y - OY)}' for x, y in points) + 'Z'
+
+
+def rect(x0, y0, x1, y1):
+    return poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])
+
+
+def glyphs(font_path, size, baseline, placed):
+    font = TTFont(font_path)
+    gs = font.getGlyphSet()
+    cmap = font.getBestCmap()
+    s = size / font['head'].unitsPerEm
+    out = []
+    for char, x in placed:
+        pen = SVGPathPen(gs, ntos=n)
+        gs[cmap[ord(char)]].draw(TransformPen(pen, (s, 0, 0, -s, x - OX, baseline - OY)))
+        out.append(pen.getCommands())
+    return ''.join(out)
+
+
+def k_path():
+    top, base, x1 = KAP['top'], KAP['baseline'], K['x0'] + KAP['stem']
+    return poly([(K['x0'], top), (x1, top), (x1, K['j1']), K['c1'], (K['a1'], top), (K['a2'], top), (K['wx'], K['wy']),
+                 (K['b2'], base), (K['b1'], base), K['c2'], (x1, K['j2']), (x1, base), (K['x0'], base)])
+
+
+def a_path(cx):
+    top, base = KAP['top'], KAP['baseline']
+    h, hb, ha, sw = base - top, A['hb'], A['ha'], A['sw']
+
+    def left(y, off):
+        return cx - ha + off - (hb - ha) * (y - top) / h
+
+    def right(y, off):
+        return cx + ha - off + (hb - ha) * (y - top) / h
+
+    outer = [(left(base, 0), base), (cx - ha, top), (cx + ha, top), (right(base, 0), base), (right(base, sw), base),
+             (right(A['cb'], sw), A['cb']), (left(A['cb'], sw), A['cb']), (left(base, sw), base)]
+    tip = top + h * (sw - ha) / (hb - ha)
+    counter = [(cx, tip), (right(A['ct'], sw), A['ct']), (left(A['ct'], sw), A['ct'])]
+    return poly(outer) + poly(counter)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    parser.add_argument('--fonts', required=True, help='folder with poppins-latin-700-normal.woff2 and -900-normal.woff2')
+    fonts = Path(parser.parse_args().fonts)
+
+    st = FRAME['stroke']
+    frame = rect(FRAME['x0'], FRAME['y0'], FRAME['x1'], FRAME['y1']) + \
+        rect(FRAME['x0'] + st, FRAME['y0'] + st, FRAME['x1'] - st, FRAME['y1'] - st)
+    box = rect(BOX['x0'], BOX['y0'], BOX['x1'], BOX['y1'])
+    das = glyphs(fonts / 'poppins-latin-700-normal.woff2', DAS['size'], DAS['baseline'], DAS['glyphs'])
+    drawn = k_path() + ''.join(a_path(cx) for cx in A['centres'])
+    kapital = glyphs(fonts / 'poppins-latin-900-normal.woff2', KAP['size'], KAP['baseline'], KAP['glyphs'])
+
+    w, h = FRAME['x1'] - FRAME['x0'], FRAME['y1'] - FRAME['y0']
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(w)} {n(h)}" fill="currentColor">'
+        '<title>Das Kapital Limited</title>'
+        # Frame ring, the DAS box with its letters cut out, and the hand-drawn K and A's (A counters cut out).
+        f'<path fill="currentColor" fill-rule="evenodd" d="{frame}{box}{das}{drawn}"/>'
+        f'<path fill="currentColor" d="{kapital}"/>'
+        '</svg>\n'
+    )
+    OUT.write_text(svg)
+    print(f'wrote {OUT.relative_to(ROOT)} ({len(svg)} bytes, viewBox {n(w)} x {n(h)})')
+
+
+if __name__ == '__main__':
+    main()

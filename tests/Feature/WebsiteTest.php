@@ -92,7 +92,6 @@ class WebsiteTest extends TestCase
             ->assertSee('"logo": "'.asset('images/logo-mark-das-kapital.png').'"', false)
             ->assertSee('href="'.asset('favicon.ico').'"', false)
             ->assertSee('href="'.asset('apple-touch-icon.png').'"', false)
-            ->assertSee('Cloud bookkeeping and AI-aided analytics</span>', false)
             ->assertDontSee('trading name', false);
 
         $this->assertStringNotContainsString('"name": "Kapital PNG"', $this->get('/insights/xero-cloud-bookkeeping-png-gst-compliance')->getContent());
@@ -100,7 +99,7 @@ class WebsiteTest extends TestCase
         $this->assertFileDoesNotExist(public_path('images/logo-kapital-png.png'));
         $this->assertFileExists(public_path('images/og-das-kapital.png'));
         $this->assertFileExists(public_path('images/logo-mark-das-kapital.png'));
-        $this->assertStringContainsString('<img src="'.asset('images/logo-das-kapital.png').'" alt="Das Kapital Limited"', $home->getContent());
+        $this->assertStringContainsString('aria-label="Das Kapital Limited"', $home->getContent());
 
         $copyright = '&copy; '.date('Y').' Das Kapital Limited</p>';
 
@@ -333,12 +332,18 @@ class WebsiteTest extends TestCase
 
     public function test_logo_favicon_and_social_images_are_generated_at_the_right_sizes(): void
     {
-        // Logos at 2x the 36px display height, transparent background.
-        foreach (['images/logo-das-kapital.png', 'images/logo-das-kapital-light.png'] as $file) {
-            [$w, $h, $type] = getimagesize(public_path($file));
-            $this->assertSame([296, 72, IMAGETYPE_PNG], [$w, $h, $type], $file);
-            $this->assertSame(6, ord(file_get_contents(public_path($file), false, null, 25, 1)), $file.' is RGBA');
-        }
+        // One SVG logo: outlined paths in currentColor, no font dependency, viewBox with no margin.
+        $svg = file_get_contents(public_path('images/logo-das-kapital.svg'));
+        $this->assertStringStartsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341.89 93.91" fill="currentColor">', $svg);
+        $this->assertSame(2, substr_count($svg, '<path fill="currentColor"'));
+        $this->assertStringContainsString('fill-rule="evenodd"', $svg);
+        $this->assertStringNotContainsString('<text', $svg);
+        $this->assertStringNotContainsString('font-family', $svg);
+        $this->assertStringNotContainsString('#000', $svg);
+
+        // The batch 11 PNG logos are gone; the PNG source stays as the reference.
+        $this->assertFileDoesNotExist(public_path('images/logo-das-kapital.png'));
+        $this->assertFileDoesNotExist(public_path('images/logo-das-kapital-light.png'));
         $this->assertFileExists(public_path('images/logo-das-kapital-source.png'));
 
         $this->assertSame([32, 32], array_slice(getimagesize(public_path('favicon-32.png')), 0, 2));
