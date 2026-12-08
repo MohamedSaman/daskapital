@@ -3,6 +3,8 @@
     Each tile looks for <slug>.webp in config('daskapital.industry_images_path')
     (public/images/industries) first. Without it,
     retail and professional use their current photo; the other five are a solid navy tile.
+    From lg an eighth tile fills the empty slot with a call to book; below lg it is hidden.
+    Below 640px the tiles sit two per row, 180px tall.
 --}}
 @props(['sectors'])
 
@@ -55,12 +57,12 @@
     }, $sectors);
 @endphp
 
-<ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<ul class="grid grid-cols-2 gap-4 lg:grid-cols-4">
     @foreach($tiles as $tile)
         <li>
             <a
                 href="{{ $tile['url'] }}"
-                class="industry-tile group relative flex aspect-[3/2] items-end overflow-hidden rounded-lg bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal-deep sm:aspect-[4/5]"
+                class="industry-tile group relative flex h-[180px] items-end overflow-hidden rounded-lg bg-brand-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal-deep sm:h-auto sm:aspect-[4/5]"
             >
                 @if($tile['photo'])
                     <img
@@ -79,4 +81,15 @@
             </a>
         </li>
     @endforeach
+    <li class="industry-cta hidden lg:block">
+        <div class="flex aspect-[4/5] flex-col justify-between rounded-lg bg-brand-navy p-3 xl:p-4">
+            <p class="font-serif text-xl leading-snug text-white">Not sure where you fit?</p>
+            <a
+                href="{{ route('book-assessment') }}"
+                class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-teal px-3 py-2 text-center text-base leading-tight font-semibold text-brand-navy transition-colors hover:bg-white"
+            >
+                Book a free assessment
+            </a>
+        </div>
+    </li>
 </ul>

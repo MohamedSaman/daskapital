@@ -76,6 +76,24 @@ class HomeVisualTest extends TestCase
         foreach ($expected as $url) {
             $this->get(parse_url($url, PHP_URL_PATH))->assertOk();
         }
+
+        // Exactly 7 industry links in the section: the 8th tile is the booking call, not an industry.
+        preg_match('/<section id="industries".*?<\/section>/s', $html, $section);
+        preg_match_all('/href="[^"]*\/industries\/[a-z0-9-]+"/', $section[0], $industryLinks);
+        $this->assertCount(7, $industryLinks[0]);
+        $this->assertSame(8, substr_count($section[0], '<li'));
+
+        // The 8th tile: navy, white question, teal button to /book-assessment, hidden below lg.
+        preg_match('/<li class="industry-cta hidden lg:block">.*?<\/li>/s', $section[0], $cta);
+        $this->assertNotEmpty($cta);
+        $this->assertStringContainsString('bg-brand-navy', $cta[0]);
+        $this->assertStringContainsString('<p class="font-serif text-xl leading-snug text-white">Not sure where you fit?</p>', $cta[0]);
+        $this->assertMatchesRegularExpression('/href="[^"]*\/book-assessment"\s+class="[^"]*bg-brand-teal[^"]*text-brand-navy[^"]*"\s*>\s*Book a free assessment\s*</', $cta[0]);
+
+        // Below 640px: two per row, 180px tiles.
+        $this->assertStringContainsString('<ul class="grid grid-cols-2 gap-4 lg:grid-cols-4">', $section[0]);
+        $this->assertSame(7, substr_count($section[0], 'industry-tile group relative flex h-[180px]'));
+        $this->assertSame(7, substr_count($section[0], 'sm:h-auto sm:aspect-[4/5]'));
     }
 
     public function test_industry_tiles_use_a_new_photo_then_the_current_photo_then_navy(): void
