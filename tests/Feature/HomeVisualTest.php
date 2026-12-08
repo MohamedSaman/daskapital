@@ -148,8 +148,8 @@ class HomeVisualTest extends TestCase
         $this->assertStringNotContainsString('text-brand-teal"', $hero);
         $this->assertStringContainsString('--color-hero: #F4F8F9;', file_get_contents(base_path('resources/css/app.css')));
 
-        // Text: navy H1 at 56px from lg (40px type-h1 below), slate-700 lead at 34rem.
-        $this->assertStringContainsString('<h1 class="type-h1 text-brand-navy lg:text-[3.5rem]">', $hero);
+        // Text: navy H1 40px below lg (type-h1), 44px from 1024px, 56px from 1280px; slate-700 lead at 34rem.
+        $this->assertStringContainsString('<h1 class="type-h1 text-brand-navy lg:text-[2.75rem] xl:text-[3.5rem]">', $hero);
         $this->assertStringContainsString('<p class="mt-6 max-w-[34rem] type-lead text-slate-700">', $hero);
 
         // Navy button with white text, deep-teal underlined link.
@@ -163,9 +163,10 @@ class HomeVisualTest extends TestCase
         $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
         $this->assertMatchesRegularExpression('/<li class="basis-full"><mark class="to-confirm">\[To confirm: Xero partner badge/', $hero);
 
-        // Photo: 280px below lg, 520px from lg, rounded 16px, cover at center 25%; the column starts at the top.
-        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[280px\] w-full rounded-2xl object-cover object-\[center_25%\] lg:h-\[520px\]"/', $hero);
-        $this->assertStringContainsString('lg:grid-cols-[45fr_55fr]', $hero);
+        // Photo: 280px below lg, 520px from lg, rounded 16px, cover; focal point 40% across keeps both faces in frame at 1024 and 1440.
+        // Grid: 50/50 from 1024px, 45/55 from 1280px; the photo column starts at the top.
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[280px\] w-full rounded-2xl object-cover object-\[40%_25%\] lg:h-\[520px\]"/', $hero);
+        $this->assertStringContainsString('lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[45fr_55fr]', $hero);
         $this->assertStringContainsString('<div class="lg:self-center">', $hero);
         $this->assertStringContainsString('hero-visual relative lg:self-start', $hero);
     }
@@ -199,15 +200,32 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('lg:gap-x-12', $hero);
         $this->assertDoesNotMatchRegularExpression('/\brotate-/', $hero);
 
-        // Header line, four lines, summary, caption underneath.
-        $this->assertStringContainsString('<span class="font-serif text-base font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample', $hero);
-        $this->assertSame(4, substr_count($hero, 'class="ledger-status"'));
+        // Compact: at most 340px wide from lg, 16px padding, 14px ledger, 12px column header row.
+        $this->assertStringContainsString('lg:[--card-w:min(340px,85%)]', $hero);
+        $this->assertStringContainsString('<table class="w-full text-left text-sm">', $hero);
+        $this->assertStringContainsString('<tr class="border-b border-card-rule text-[0.75rem] text-slate-600">', $hero);
+        $this->assertStringContainsString('<div class="border-b border-card-rule px-4 py-1.5">', $hero);
+
+        // Header line, three lines (no "Fuel and transport"), summary, caption underneath.
+        $this->assertStringContainsString('<span class="font-serif text-[15px] font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample', $hero);
+        $this->assertSame(3, substr_count($hero, 'class="ledger-status"'));
+        preg_match_all('/<tr class="ledger-row[^"]*">\s*<td[^>]*>([^<]+)<\/td>/', $hero, $lines);
+        $this->assertSame(['Customer payment', 'Supplier invoice', 'Supplier invoice (duplicate)'], $lines[1]);
+        $this->assertStringNotContainsString('Fuel and transport', $hero);
+
+        // Below 640px: two lines (the payment and the flagged duplicate) and no Amount column.
+        preg_match_all('/<tr class="(ledger-row[^"]*)">\s*<td[^>]*>([^<]+)<\/td>/', $hero, $rows, PREG_SET_ORDER);
+        $mobile = array_values(array_map(fn ($row) => $row[2], array_filter($rows, fn ($row) => $row[1] === 'ledger-row')));
+        $this->assertSame(['Customer payment', 'Supplier invoice (duplicate)'], $mobile);
+        $this->assertSame(1, substr_count($hero, '<tr class="ledger-row hidden sm:table-row">'));
+        $this->assertStringContainsString('<th scope="col" class="hidden px-2 py-1 text-right font-medium sm:table-cell">Amount</th>', $hero);
+        $this->assertSame(3, substr_count($hero, '<td class="hidden px-2 py-1.5 text-right whitespace-nowrap text-ink sm:table-cell">K&nbsp;'));
         $this->assertStringContainsString('ledger-summary', $hero);
         $this->assertMatchesRegularExpression('/<\/div>\s*<figcaption class="[^"]*">Sample figures for illustration only\.<\/figcaption>\s*<\/figure>/', $hero);
 
         // Status pills: Matched deep teal on teal at 8% (4.53:1; 10% gives 4.46:1), Flagged #A8361F on #FBE6E2.
-        $this->assertSame(3, substr_count($hero, 'status-pill inline-flex rounded-full px-2.5 py-0.5 text-sm font-semibold bg-brand-teal/8 text-brand-teal-deep">Matched</span>'));
-        $this->assertSame(1, substr_count($hero, 'status-pill inline-flex rounded-full px-2.5 py-0.5 text-sm font-semibold bg-flag-bg text-flag">Flagged</span>'));
+        $this->assertSame(2, substr_count($hero, 'status-pill inline-flex rounded-full px-2.5 text-sm leading-5 font-semibold bg-brand-teal/8 text-brand-teal-deep">Matched</span>'));
+        $this->assertSame(1, substr_count($hero, 'status-pill inline-flex rounded-full px-2.5 text-sm leading-5 font-semibold bg-flag-bg text-flag">Flagged</span>'));
         $this->assertStringContainsString('--color-flag: #A8361F;', $css);
         $this->assertStringContainsString('--color-flag-bg: #FBE6E2;', $css);
     }

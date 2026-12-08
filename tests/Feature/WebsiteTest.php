@@ -54,7 +54,8 @@ class WebsiteTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/\brotate-/', $html);
         $this->assertStringNotContainsString('logo-kapital-png', $html);
         $this->assertStringContainsString('Supplier invoice (duplicate)', $html);
-        $this->assertSame(3, substr_count($html, '>Matched</span>'));
+        $this->assertSame(2, substr_count($html, '>Matched</span>'));
+        $this->assertStringNotContainsString('Fuel and transport', $html);
         $this->assertMatchesRegularExpression('/status-pill [^"]*bg-flag-bg text-flag">Flagged<\/span>/', $html);
         $this->assertStringContainsString('Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.', $html);
         $this->assertStringContainsString('Sample figures for illustration only.', $html);

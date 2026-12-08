@@ -51,17 +51,16 @@
         $teamPhoto = 'images/home/team.webp';
         $teamPhotoSize = is_file(public_path($teamPhoto)) ? getimagesize(public_path($teamPhoto)) : false;
         $ledger = [
-            ['line' => 'Customer payment', 'amount' => '4,200', 'status' => 'Matched'],
-            ['line' => 'Supplier invoice', 'amount' => '2,150', 'status' => 'Matched'],
-            ['line' => 'Fuel and transport', 'amount' => '860', 'status' => 'Matched'],
-            ['line' => 'Supplier invoice (duplicate)', 'amount' => '2,150', 'status' => 'Flagged'],
+            ['line' => 'Customer payment', 'amount' => '4,200', 'status' => 'Matched', 'mobile' => true],
+            ['line' => 'Supplier invoice', 'amount' => '2,150', 'status' => 'Matched', 'mobile' => false],
+            ['line' => 'Supplier invoice (duplicate)', 'amount' => '2,150', 'status' => 'Flagged', 'mobile' => true],
         ];
     @endphp
     <section id="top" class="bg-hero pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
-            <div class="grid grid-cols-1 gap-12 lg:grid-cols-[45fr_55fr] lg:gap-x-12">
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[45fr_55fr]">
                 <div class="lg:self-center">
-                    <h1 class="type-h1 text-brand-navy lg:text-[3.5rem]">
+                    <h1 class="type-h1 text-brand-navy lg:text-[2.75rem] xl:text-[3.5rem]">
                         Smarter numbers. Stronger business. Built for Papua New Guinea.
                     </h1>
 
@@ -92,9 +91,9 @@
                 </div>
 
                 {{-- Hero visual. Bank lines resolve one by one on load (CSS only, once, under 2 s); reduced motion shows the finished state.
-                     From lg the card is --card-w wide and hangs left of the photo by the 48px column gap only, so it never covers the copy;
+                     From lg the card is --card-w wide (at most 340px) and hangs left of the photo by the 48px column gap only, so it never covers the copy;
                      its bottom sits 24px below the photo's. --}}
-                <figure class="hero-visual relative lg:self-start lg:[--card-w:min(26rem,85%)]">
+                <figure class="hero-visual relative lg:self-start lg:[--card-w:min(340px,85%)]">
                     @if($teamPhotoSize)
                         <img
                             src="{{ asset($teamPhoto) }}"
@@ -103,35 +102,36 @@
                             height="{{ $teamPhotoSize[1] }}"
                             fetchpriority="high"
                             decoding="async"
-                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-[center_25%] lg:h-[520px]"
+                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-[40%_25%] lg:h-[520px]"
                         >
                     @else
                         <div class="hero-photo h-[280px] w-full rounded-2xl bg-page lg:h-[520px]" aria-hidden="true"></div>
                     @endif
 
+                    {{-- Compact card: three lines from 640px; below 640px two (the payment and the flagged duplicate) and no Amount column. --}}
                     <div class="report-card relative mx-4 -mt-10 rounded-xl border border-card-rule bg-white text-ink shadow-card lg:absolute lg:top-[calc(520px+24px)] lg:-left-12 lg:mx-0 lg:mt-0 lg:w-[var(--card-w)] lg:-translate-y-full">
-                        <div class="border-b border-card-rule px-4 py-3 sm:px-5">
-                            <p class="text-sm text-slate-600"><span class="font-serif text-base font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
+                        <div class="border-b border-card-rule px-4 py-1.5">
+                            <p class="text-sm text-slate-600"><span class="font-serif text-[15px] font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
                         </div>
 
-                        <table class="w-full text-left text-[1rem]">
+                        <table class="w-full text-left text-sm">
                             <thead>
-                                <tr class="border-b border-card-rule text-slate-600">
-                                    <th scope="col" class="px-4 py-2.5 sm:px-5 font-medium">Bank line</th>
-                                    <th scope="col" class="px-2 py-2.5 text-right font-medium">Amount</th>
-                                    <th scope="col" class="px-4 py-2.5 sm:px-5 text-right font-medium">Status</th>
+                                <tr class="border-b border-card-rule text-[0.75rem] text-slate-600">
+                                    <th scope="col" class="px-4 py-1 font-medium">Bank line</th>
+                                    <th scope="col" class="hidden px-2 py-1 text-right font-medium sm:table-cell">Amount</th>
+                                    <th scope="col" class="px-4 py-1 text-right font-medium">Status</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-card-rule">
                                 @foreach($ledger as $i => $row)
-                                    <tr>
-                                        <td class="px-4 py-3 sm:px-5 text-ink">{{ $row['line'] }}</td>
-                                        <td class="px-2 py-3 text-right whitespace-nowrap text-ink">K&nbsp;{{ $row['amount'] }}</td>
-                                        <td class="px-4 py-3 sm:px-5 text-right">
+                                    <tr @class(['ledger-row', 'hidden sm:table-row' => ! $row['mobile']])>
+                                        <td class="py-1.5 pr-2 pl-4 leading-snug text-ink">{{ $row['line'] }}</td>
+                                        <td class="hidden px-2 py-1.5 text-right whitespace-nowrap text-ink sm:table-cell">K&nbsp;{{ $row['amount'] }}</td>
+                                        <td class="py-1.5 pr-4 pl-2 text-right">
                                             <span class="ledger-status" style="--ledger-delay: {{ 0.3 * ($i + 1) }}s">
                                                 <span class="ledger-pending justify-self-end text-slate-600" aria-hidden="true">&hellip;</span>
                                                 <span @class([
-                                                    'ledger-final status-pill inline-flex rounded-full px-2.5 py-0.5 text-sm font-semibold',
+                                                    'ledger-final status-pill inline-flex rounded-full px-2.5 text-sm leading-5 font-semibold',
                                                     'bg-brand-teal/8 text-brand-teal-deep' => $row['status'] === 'Matched',
                                                     'bg-flag-bg text-flag' => $row['status'] === 'Flagged',
                                                 ])>{{ $row['status'] }}</span>
@@ -142,7 +142,7 @@
                             </tbody>
                         </table>
 
-                        <p class="ledger-summary border-t border-card-rule px-4 py-4 text-[1rem] font-medium text-ink sm:px-5" style="--ledger-delay: 1.5s">
+                        <p class="ledger-summary border-t border-card-rule px-4 py-2 text-sm leading-snug font-medium text-ink" style="--ledger-delay: 1.2s">
                             Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.
                         </p>
                     </div>
