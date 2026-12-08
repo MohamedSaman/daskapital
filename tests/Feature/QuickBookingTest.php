@@ -9,6 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class QuickBookingTest extends TestCase
@@ -88,6 +89,76 @@ class QuickBookingTest extends TestCase
         Livewire::test(QuickBooking::class)
             ->call('submit')
             ->assertHasErrors(['fullName' => 'required', 'phone' => 'required'])
+            ->assertNoRedirect();
+
+        $this->assertSame(0, Inquiry::count());
+    }
+
+    public function test_phone_input_is_tel_with_tel_keyboard_and_16px_text_on_mobile(): void
+    {
+        $html = $this->get('/')->getContent();
+
+        preg_match('/<input\s+id="quick-phone"[^>]*>/', $html, $input);
+        $this->assertNotEmpty($input);
+        $this->assertStringContainsString('type="tel"', $input[0]);
+        $this->assertStringContainsString('inputmode="tel"', $input[0]);
+        $this->assertStringContainsString('autocomplete="tel"', $input[0]);
+        // text-base (16px) below 640px stops iOS zooming in on focus; sm:text-sm from 640px.
+        $this->assertMatchesRegularExpression('/class="[^"]*(?<![:\w-])text-base [^"]*sm:text-sm/', $input[0]);
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function validPhones(): array
+    {
+        return [
+            '7 digits' => ['7000123'],
+            '15 digits' => ['123456789012345'],
+            'plus and spaces' => ['+675 7000 1234'],
+            'dashes' => ['675-7000-1234'],
+            'plus, spaces and dashes' => ['+675 7000-1234'],
+        ];
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function invalidPhones(): array
+    {
+        return [
+            '6 digits' => ['700 012'],
+            '16 digits' => ['1234567890123456'],
+            'letters' => ['+675 7000 ABCD'],
+            'brackets' => ['(675) 7000 1234'],
+            'dots' => ['675.7000.1234'],
+            'plus not at the start' => ['675+70001234'],
+            'only symbols' => ['+ - - -'],
+        ];
+    }
+
+    #[DataProvider('validPhones')]
+    public function test_phone_accepts_7_to_15_digits_with_plus_spaces_and_dashes(string $phone): void
+    {
+        Mail::fake();
+
+        Livewire::test(QuickBooking::class)
+            ->set('fullName', 'Kila Vagi')
+            ->set('phone', $phone)
+            ->call('submit')
+            ->assertHasNoErrors()
+            ->assertRedirect(route('thank-you'));
+    }
+
+    #[DataProvider('invalidPhones')]
+    public function test_phone_rejects_anything_else(string $phone): void
+    {
+        Livewire::test(QuickBooking::class)
+            ->set('fullName', 'Kila Vagi')
+            ->set('phone', $phone)
+            ->call('submit')
+            ->assertHasErrors(['phone' => 'regex'])
+            ->assertSee('Enter a phone number with 7 to 15 digits.')
             ->assertNoRedirect();
 
         $this->assertSame(0, Inquiry::count());

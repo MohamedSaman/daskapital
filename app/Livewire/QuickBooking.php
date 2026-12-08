@@ -19,6 +19,9 @@ class QuickBooking extends Component
 
     public string $phone = '';
 
+    /** 7 to 15 digits; a leading +, spaces and dashes are allowed. */
+    public const PHONE_PATTERN = '/^(?=(?:\D*\d){7,15}\D*$)\+?[\d\s-]+$/';
+
     /**
      * @return array<string, mixed>
      */
@@ -26,7 +29,7 @@ class QuickBooking extends Component
     {
         return [
             'fullName' => ['required', 'string', 'min:2', 'max:120'],
-            'phone' => ['required', 'string', 'max:40'],
+            'phone' => ['required', 'string', 'max:40', 'regex:'.self::PHONE_PATTERN],
         ];
     }
 
@@ -37,6 +40,16 @@ class QuickBooking extends Component
     {
         return [
             'fullName' => 'name',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    protected function messages(): array
+    {
+        return [
+            'phone.regex' => 'Enter a phone number with 7 to 15 digits.',
         ];
     }
 

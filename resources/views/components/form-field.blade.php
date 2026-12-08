@@ -8,6 +8,7 @@
     'type' => 'text',
     'required' => false,
     'autocomplete' => null,
+    'inputmode' => null,
     'options' => [],
     'placeholder' => null,
 ])
@@ -51,6 +52,7 @@
             wire:model.blur="{{ $model }}"
             @if($required) required @endif
             @if($autocomplete) autocomplete="{{ $autocomplete }}" @endif
+            @if($inputmode) inputmode="{{ $inputmode }}" @endif
             @if($error) aria-invalid="true" aria-describedby="{{ $errorId }}" @endif
             class="{{ $control }}"
         >
