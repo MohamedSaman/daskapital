@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Data\CorporateProfile;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 /**
@@ -45,6 +47,24 @@ class InnerPagesTest extends TestCase
         $this->assertNotEmpty($match, "no <section class=\"{$class}\">");
 
         return $match[0];
+    }
+
+    /**
+     * Each <section> in order as "name:bg-colour", where name is its id or its first class.
+     *
+     * @return array<int, string>
+     */
+    private function sectionOrder(string $html): array
+    {
+        preg_match_all('/<section([^>]*)>/', $html, $m);
+
+        return array_map(function (string $attrs) {
+            preg_match('/id="([^"]+)"/', $attrs, $id);
+            preg_match('/class="([^"]*)"/', $attrs, $class);
+            preg_match('/\bbg-[a-z-]+/', $class[1] ?? '', $bg);
+
+            return ($id[1] ?? strtok($class[1] ?? '', ' ')).':'.($bg[0] ?? '');
+        }, $m[1]);
     }
 
     // 1. Shared page header
@@ -93,5 +113,87 @@ class InnerPagesTest extends TestCase
 
         // Without a photo the header is one text column.
         $this->assertStringNotContainsString('page-header-photo', $this->section($this->html('/services'), 'page-header'));
+    }
+
+    // 2. About
+
+    public function test_about_header_has_no_photo_until_the_office_photo_is_added(): void
+    {
+        config(['daskapital.about_photo_path' => sys_get_temp_dir().'/no-such-office-'.bin2hex(random_bytes(4)).'.webp']);
+        $this->assertStringNotContainsString('page-header-photo', $this->section($this->html('/about'), 'page-header'));
+
+        $file = sys_get_temp_dir().'/office-'.bin2hex(random_bytes(4)).'.webp';
+        File::copy(public_path('images/sectors/agriculture.webp'), $file);
+        config(['daskapital.about_photo_path' => $file]);
+
+        try {
+            $header = $this->section($this->html('/about'), 'page-header');
+        } finally {
+            File::delete($file);
+        }
+
+        [$width, $height] = getimagesize(public_path('images/sectors/agriculture.webp'));
+        $this->assertMatchesRegularExpression('/<img src="[^"]+images\/about\/office\.webp" alt="The Das Kapital Limited office" width="'.$width.'" height="'.$height.'"[^>]*class="page-header-photo /', $header);
+    }
+
+    public function test_about_sections_alternate_with_one_navy_band(): void
+    {
+        $html = $this->html('/about');
+
+        $this->assertSame([
+            'page-header:bg-hero',
+            'why-we-started:bg-white',
+            'mission:bg-brand-navy',
+            'values:bg-white',
+            'steps-strip:bg-page',
+            'closing-cta:bg-white',
+        ], $this->sectionOrder($html));
+        $this->assertSame(1, substr_count($html, 'bg-brand-navy py-14'), 'one navy band');
+    }
+
+    public function test_about_why_we_started_uses_the_editorial_grid(): void
+    {
+        preg_match('/<section id="why-we-started".*?<\/section>/s', $this->html('/about'), $match);
+        $section = $match[0];
+
+        $this->assertStringContainsString('lg:grid-cols-12', $section);
+        $this->assertMatchesRegularExpression('/<div class="lg:col-span-4">\s*<h2 class="type-h2 lg:sticky lg:top-28">Why we started<\/h2>/', $section);
+        $this->assertStringContainsString('<div class="lg:col-span-8">', $section);
+    }
+
+    public function test_about_mission_and_vision_are_two_statements_on_navy(): void
+    {
+        preg_match('/<section id="mission".*?<\/section>/s', $this->html('/about'), $band);
+
+        $this->assertSame(2, substr_count($band[0], '<h2 class="text-sm font-semibold text-brand-teal">'));
+        $this->assertStringContainsString('>Our mission</h2>', $band[0]);
+        $this->assertStringContainsString('>Our vision</h2>', $band[0]);
+        $this->assertSame(2, substr_count($band[0], '<p class="mt-4 font-heading text-2xl leading-snug font-semibold tracking-tight text-white">'));
+        $this->assertStringContainsString(e(CorporateProfile::MISSION), $band[0]);
+        $this->assertStringContainsString(e(CorporateProfile::VISION), $band[0]);
+    }
+
+    public function test_about_values_are_three_columns_with_icon_squares(): void
+    {
+        preg_match('/<section id="values".*?<\/section>/s', $this->html('/about'), $values);
+
+        $this->assertStringContainsString('grid grid-cols-1 gap-10 md:grid-cols-3', $values[0]);
+        $this->assertSame(3, substr_count($values[0], 'flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/12'));
+        foreach (['Accuracy.', 'Confidentiality.', 'Client-focused advice.'] as $value) {
+            $this->assertStringContainsString('<h3 class="mt-5 type-h3">'.$value.'</h3>', $values[0]);
+        }
+    }
+
+    public function test_about_shows_the_five_step_strip_linking_to_how_we_work(): void
+    {
+        $strip = $this->section($this->html('/about'), 'steps-strip');
+
+        $this->assertStringContainsString('>How we work with you</h2>', $strip);
+        $this->assertStringContainsString('href="'.route('process').'"', $strip);
+        $this->assertStringContainsString('>See how we work</a>', $strip);
+        $this->assertSame(5, substr_count($strip, 'font-heading text-4xl leading-none font-semibold text-brand-teal-deep'));
+        foreach (CorporateProfile::howWeWork() as $step) {
+            $this->assertStringContainsString($step['title'], $strip);
+        }
     }
 }

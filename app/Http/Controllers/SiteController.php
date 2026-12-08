@@ -22,7 +22,14 @@ class SiteController extends Controller
 
     public function about(): View
     {
-        return view('pages.about');
+        // The header photo appears once public/images/about/office.webp is added.
+        $officePhoto = config('daskapital.about_photo_path', public_path('images/about/office.webp'));
+        [$width, $height] = is_file($officePhoto) ? (getimagesize($officePhoto) ?: [1200, 800]) : [null, null];
+
+        return view('pages.about', [
+            'officePhoto' => $width ? ['src' => 'images/about/office.webp', 'width' => $width, 'height' => $height] : null,
+            'howWeWork' => CorporateProfile::howWeWork(),
+        ]);
     }
 
     public function servicesIndex(): View
