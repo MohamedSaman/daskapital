@@ -161,6 +161,20 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('images/home/team.webp', $hero[0]);
     }
 
+    public function test_header_is_solid_white_with_a_rule_and_hides_the_tagline_below_sm(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<header.*?<\/header>/s', $html, $header);
+        $this->assertStringContainsString('class="sticky top-0 z-40 border-b border-rule bg-white"', $header[0]);
+        $this->assertStringNotContainsString('backdrop-blur', $header[0]);
+        $this->assertStringContainsString('<span class="mt-1 text-xs text-slate-600 hidden sm:block">Cloud bookkeeping and AI-aided analytics</span>', $header[0]);
+
+        // The footer keeps its tagline at every width.
+        preg_match('/<footer.*?<\/footer>/s', $html, $footer);
+        $this->assertStringContainsString('<span class="mt-1 text-xs text-slate-600">Cloud bookkeeping and AI-aided analytics</span>', $footer[0]);
+    }
+
     public function test_reports_section_has_a_summary_card_and_a_six_bar_sample_chart(): void
     {
         $html = $this->home();

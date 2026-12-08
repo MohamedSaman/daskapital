@@ -76,11 +76,11 @@
     <header
         x-data="{ mobileOpen: false }"
         @keydown.escape.window="if (mobileOpen) { mobileOpen = false; $refs.menuToggle.focus() }"
-        class="sticky top-0 z-40 border-b border-slate-200/90 bg-white/90 backdrop-blur-md transition-colors"
+        class="sticky top-0 z-40 border-b border-rule bg-white"
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" class="shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal-deep rounded-md">
-                <x-brand-logo />
+                <x-brand-logo header />
             </a>
 
             <nav aria-label="Primary Navigation" class="hidden items-center gap-5 xl:gap-7 text-[15px] font-medium whitespace-nowrap lg:flex">
