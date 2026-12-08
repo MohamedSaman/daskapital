@@ -30,6 +30,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Trusted Proxies
+    |--------------------------------------------------------------------------
+    |
+    | Set TRUSTED_PROXIES only when the site sits behind a proxy or load
+    | balancer (for example Cloudflare). Use a comma-separated list of proxy
+    | IPs or CIDR ranges, or "*" when the server is reachable only through the
+    | proxy. Left empty, no proxy is trusted and request()->ip() is the
+    | connecting address.
+    |
+    */
+
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Debug Mode
     |--------------------------------------------------------------------------
     |

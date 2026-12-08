@@ -2,7 +2,7 @@
     :title="$service['seoTitle']"
     :description="$service['seoDescription']"
     :canonical="route('services.show', $service['slug'])"
-    :ogImage="$service['fallbackImage']"
+    :ogImage="$service['fallbackImage'] ?: '/images/og-das-kapital.png'"
 >
     @push('structured-data')
         @php
@@ -14,6 +14,7 @@
                 'provider' => [
                     '@type' => 'AccountingService',
                     'name' => \App\Data\CorporateProfile::ENTITY_NAME,
+                    'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
                     'telephone' => \App\Data\CorporateProfile::PHONE,
                     'email' => \App\Data\CorporateProfile::EMAIL,
                 ],
@@ -41,97 +42,115 @@
                 ], $service['faqs']),
             ];
         @endphp
-        <script type="application/ld+json">{!! json_encode($serviceSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
-        <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
-        <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
+        <script type="application/ld+json">{!! json_encode($serviceSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
+        <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
+        @if($faqSchema['mainEntity'])
+            <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
+        @endif
     @endpush
 
-    <section class="py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-[#14B8A6]">Home</a>
-                <span class="mx-2">/</span>
-                <a href="{{ route('services.index') }}" class="hover:text-[#14B8A6]">Services</a>
-                <span class="mx-2">/</span>
-                <span class="font-semibold text-slate-900 dark:text-white">{{ $service['shortTitle'] }}</span>
-            </nav>
+    <x-page-header
+        :title="$service['title']"
+        :intro="$service['tagline']"
+        :crumbs="[['label' => 'Services', 'url' => route('services.index')], ['label' => $service['title']]]"
+        :photo="$service['image'] ? ltrim($service['image'], '/') : null"
+        :photoFallback="$service['image'] ? ltrim($service['fallbackImage'], '/') : null"
+        :photoAlt="$service['imageAlt']"
+        photoWidth="1000"
+        photoHeight="667"
+    >
+        <x-slot:above>
+            <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/12" aria-hidden="true">
+                <x-icon :name="$service['icon'] ?? 'file-text'" class="h-6 w-6 text-brand-teal-deep" />
+            </span>
+        </x-slot:above>
+        <x-slot:actions>
+            <a href="{{ route('book-assessment') }}" data-quick-booking class="inline-flex h-12 items-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark">
+                Book a free assessment
+            </a>
+        </x-slot:actions>
+    </x-page-header>
 
-            <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-                <div class="lg:col-span-8">
-                    <div class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <div class="relative h-60 w-full overflow-hidden sm:h-72">
-                            <x-picture
-                                :webp="ltrim($service['image'], '/')"
-                                :fallback="ltrim($service['fallbackImage'], '/')"
-                                :alt="$service['imageAlt']"
-                                width="1000"
-                                height="667"
-                                :priority="true"
-                                class="h-full w-full object-cover"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B3B60]/95 via-[#0B3B60]/45 to-transparent"></div>
-                            <div class="absolute bottom-5 left-6 right-6 text-white">
-                                <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">{{ $service['badge'] }}</span>
-                                <h1 class="mt-1 font-serif text-3xl font-medium sm:text-4xl">{{ $service['title'] }}</h1>
-                            </div>
-                        </div>
+    @php
+        // Sections after the header alternate white and page-white, starting with white.
+        $tones = ['bg-white', 'bg-page'];
+        $next = 0;
+        $tone = function () use (&$next, $tones) { return $tones[$next++ % 2]; };
+    @endphp
 
-                        <div class="p-6 sm:p-9">
-                            <p class="text-lg font-medium text-[#0B3B60] dark:text-sky-300">{{ $service['tagline'] }}</p>
-
-                            <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                                @foreach($service['highlights'] as $item)
-                                    <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-950">
-                                        <span class="block text-xs text-slate-600 dark:text-zinc-400">{{ $item['label'] }}</span>
-                                        <span class="mt-1 block text-sm font-semibold">{{ $item['value'] }}</span>
-                                    </div>
-                                @endforeach
-                            </div>
-
-                            <h2 class="mt-8 font-serif text-2xl font-medium">Scope &amp; Deliverables</h2>
-                            <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                @foreach($service['deliverables'] as $deliverable)
-                                    <li class="flex items-start gap-2.5 text-sm">
-                                        <x-icon name="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]" />
-                                        <span class="text-slate-600 dark:text-zinc-400">{{ $deliverable }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-
-                            <h2 class="mt-10 font-serif text-2xl font-medium">Common Questions</h2>
-                            <div class="mt-4 space-y-3">
-                                @foreach($service['faqs'] as $faq)
-                                    <details class="group rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950" open>
-                                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-semibold">
-                                            <span>{{ $faq['q'] }}</span>
-                                            <span class="text-[#14B8A6]">+</span>
-                                        </summary>
-                                        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{{ $faq['a'] }}</p>
-                                    </details>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <aside class="space-y-6 lg:col-span-4">
-                    <livewire:contact-form :topic="$service['title']" />
-
-                    <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <h2 class="font-serif text-lg font-semibold">Other Services</h2>
-                        <ul class="mt-4 space-y-2.5">
-                            @foreach($otherServices as $other)
-                                <li>
-                                    <a href="{{ route('services.show', $other['slug']) }}" class="flex items-center justify-between rounded-lg border border-slate-200/80 p-3 text-sm font-medium hover:border-[#14B8A6] dark:border-zinc-800">
-                                        <span>{{ $other['shortTitle'] }}</span>
-                                        <x-icon name="chevron-right" class="h-4 w-4 text-[#14B8A6]" />
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </aside>
-            </div>
+    {{-- What's included: two-column checklist --}}
+    <section id="included" class="{{ $tone() }} py-14 sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:px-8">
+            <h2 class="type-h2 lg:col-span-4">What's included</h2>
+            <ul class="grid grid-cols-1 gap-x-10 border-t border-rule sm:grid-cols-2 lg:col-span-8">
+                @foreach($service['deliverables'] as $deliverable)
+                    <li class="flex items-start gap-3 border-b border-rule py-4 text-base text-ink">
+                        <x-icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-brand-teal-deep" />
+                        <span>{{ $deliverable }}</span>
+                    </li>
+                @endforeach
+            </ul>
         </div>
     </section>
+
+    @if($service['outcomes'] ?? [])
+        {{-- What you get (cloud bookkeeping only): ruled list --}}
+        <section id="outcomes" class="{{ $tone() }} py-14 sm:py-20">
+            <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:px-8">
+                <h2 class="type-h2 lg:col-span-4">What you get</h2>
+                <ul class="divide-y divide-rule border-y border-rule lg:col-span-8">
+                    @foreach($service['outcomes'] as $outcome)
+                        <li class="py-4 text-base text-ink">{{ $outcome }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        </section>
+    @endif
+
+    @if($service['faqs'])
+        {{-- Questions: native details/summary accordion, ruled, plus/minus --}}
+        <section id="questions" class="{{ $tone() }} py-14 sm:py-20">
+            <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:px-8">
+                <h2 class="type-h2 lg:col-span-4">Questions</h2>
+                <div class="faq border-t border-rule lg:col-span-8">
+                    @foreach($service['faqs'] as $faq)
+                        <details class="group border-b border-rule">
+                            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold text-ink hover:text-brand-teal-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-teal-deep [&::-webkit-details-marker]:hidden">
+                                <span>{{ $faq['q'] }}</span>
+                                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12 text-brand-teal-deep" aria-hidden="true">
+                                    <x-icon name="plus" class="h-4 w-4 group-open:hidden" />
+                                    <x-icon name="minus" class="hidden h-4 w-4 group-open:block" />
+                                </span>
+                            </summary>
+                            <p class="pb-6 pr-14 text-base text-slate-600">{{ $faq['a'] }}</p>
+                        </details>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    @if($related)
+        {{-- Related: two ruled rows with the linked page's icon --}}
+        <section id="related" class="{{ $tone() }} py-14 sm:py-20">
+            <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:px-8">
+                <h2 class="type-h2 lg:col-span-4">Related</h2>
+                <ul class="divide-y divide-rule border-y border-rule lg:col-span-8">
+                    @foreach($related as $link)
+                        <li>
+                            <a href="{{ url($link['path']) }}" class="group flex items-center gap-4 py-5 text-lg font-semibold text-ink hover:text-brand-teal-deep">
+                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12" aria-hidden="true">
+                                    <x-icon :name="$link['icon']" class="h-6 w-6 text-brand-teal-deep" />
+                                </span>
+                                <span class="flex-1">{{ $link['label'] }}</span>
+                                <x-icon name="chevron-right" class="h-5 w-5 shrink-0 text-brand-teal-deep group-hover:translate-x-1 motion-safe:transition-transform" />
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        </section>
+    @endif
+
+    <x-closing-cta :tone="str_replace('bg-', '', $tone())" />
 </x-layouts.app>

@@ -9,13 +9,16 @@ Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/about', [SiteController::class, 'about'])->name('about');
 Route::get('/services', [SiteController::class, 'servicesIndex'])->name('services.index');
 Route::get('/services/{slug}', [SiteController::class, 'serviceShow'])->name('services.show');
-Route::get('/ai-studio', [SiteController::class, 'aiStudio'])->name('ai-studio');
+Route::permanentRedirect('/ai-studio', '/services/ai-financial-analytics');
 Route::get('/industries', [SiteController::class, 'sectorsIndex'])->name('sectors.index');
 Route::get('/industries/{slug}', [SiteController::class, 'sectorShow'])->name('sectors.show');
 Route::get('/how-we-work', [SiteController::class, 'process'])->name('process');
 Route::get('/insights', [SiteController::class, 'insightsIndex'])->name('insights.index');
 Route::get('/insights/{slug}', [SiteController::class, 'insightShow'])->name('insights.show');
 Route::get('/contact', [SiteController::class, 'contact'])->name('contact');
+Route::view('/book-assessment', 'pages.book-assessment')->name('book-assessment');
+Route::get('/thank-you', [SiteController::class, 'thankYou'])->name('thank-you');
+Route::view('/privacy-policy', 'pages.privacy-policy')->name('privacy-policy');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 
 Route::prefix('admin')->name('admin.')->group(function () {

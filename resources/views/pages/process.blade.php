@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="How We Work — 5-Step Cloud Onboarding & Delivery | DAS KAPITAL LIMITED"
-    description="See how DAS KAPITAL LIMITED transitions PNG businesses onto Xero cloud bookkeeping and AI-aided financial analytics in five structured steps."
+    title="How we work | Das Kapital"
+    description="Five steps from your first conversation to books that stay current, with reports and regular check-ins."
     :canonical="route('process')"
 >
     @push('structured-data')
@@ -10,127 +10,63 @@
                 '@type' => 'BreadcrumbList',
                 'itemListElement' => [
                     ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
-                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'How We Work', 'item' => route('process')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'How we work', 'item' => route('process')],
                 ],
             ];
             $howToSchema = [
                 '@context' => 'https://schema.org',
                 '@type' => 'HowTo',
-                'name' => 'How DAS KAPITAL LIMITED Transitions PNG SMEs to Cloud Bookkeeping & AI Analytics',
+                'name' => 'How Das Kapital Limited works with you',
                 'step' => array_map(fn ($step, $idx) => [
                     '@type' => 'HowToStep',
                     'position' => $idx + 1,
                     'name' => $step['title'],
-                    'text' => $step['description'],
+                    'text' => $step['what'],
                 ], $howWeWork, array_keys($howWeWork)),
             ];
         @endphp
-        <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
-        <script type="application/ld+json">{!! json_encode($howToSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
+        <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
+        <script type="application/ld+json">{!! json_encode($howToSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    @php
-        $stepDetails = [
-            '01' => ['timeline' => 'Week 1', 'deliverable' => 'Systems audit, chart of accounts review & Xero roadmap'],
-            '02' => ['timeline' => 'Weeks 1–2', 'deliverable' => 'Clean opening balances, bank feeds, POS/payroll integration & staff training'],
-            '03' => ['timeline' => 'Daily / Weekly / Monthly', 'deliverable' => 'Reconciled ledgers, AP/AR tracking & PNG GST readiness'],
-            '04' => ['timeline' => 'Continuous + Month-End', 'deliverable' => 'AI anomaly alerts, KPI dashboard & plain-language owner brief'],
-            '05' => ['timeline' => 'Scheduled Reviews', 'deliverable' => 'Executive cashflow walkthroughs, budgeting & wider advisory support'],
-        ];
-    @endphp
+    <x-page-header
+        title="How we work"
+        intro="Five steps from your first conversation to books that stay current."
+        :crumbs="[['label' => 'How we work']]"
+    />
 
-    <section class="border-b border-slate-200 bg-white py-16 sm:py-20 dark:border-zinc-800 dark:bg-zinc-900/30">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-[#14B8A6]">Home</a>
-                <span class="mx-2">/</span>
-                <span class="font-semibold text-slate-900 dark:text-white">How We Work</span>
-            </nav>
-
-            <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-                <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
-                        Our Delivery Methodology
-                    </span>
-                    <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
-                        Five Structured Steps to Real-Time Financial Clarity
-                    </h1>
-                    <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-zinc-400">
-                        Whether you are moving off spreadsheets or already running Xero, our Port Moresby team follows a predictable, low-disruption onboarding and monthly delivery cycle built for Papua New Guinea SMEs.
-                    </p>
-                    <div class="mt-7 flex flex-wrap gap-3">
-                        <button
-                            type="button"
-                            onclick="window.openConsultationModal('Step 1: Discovery & Assessment')"
-                            class="inline-flex items-center gap-2 rounded-lg bg-[#0B3B60] px-5 py-3 text-sm font-semibold text-white hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950"
-                        >
-                            <span>Start Step 01: Discovery</span>
-                            <x-icon name="chevron-right" class="h-4 w-4" />
-                        </button>
-                        <a href="{{ route('ai-studio') }}" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
-                            <span>Open Solution Builder</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="overflow-hidden rounded-2xl border border-slate-200/80 shadow-sm lg:col-span-5 dark:border-zinc-800">
-                    <x-picture
-                        webp="images/about-advisory.webp"
-                        fallback="images/about-advisory.jpg"
-                        alt="Port Moresby accounting specialists onboarding a business onto cloud software"
-                        width="1200"
-                        height="800"
-                        :priority="true"
-                        class="h-64 w-full object-cover"
-                    />
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="space-y-5">
-                @foreach($howWeWork as $step)
-                    @php $meta = $stepDetails[$step['step']] ?? ['timeline' => 'Scheduled', 'deliverable' => $step['description']]; @endphp
-                    <div class="grid grid-cols-1 gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm md:grid-cols-12 md:items-center sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <div class="flex items-center gap-4 md:col-span-4">
-                            <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#0B3B60] font-serif text-lg font-bold text-white dark:bg-teal-400 dark:text-zinc-950">
-                                {{ $step['step'] }}
-                            </span>
-                            <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-[#14B8A6]">{{ $meta['timeline'] }}</span>
-                                <h2 class="font-serif text-xl font-semibold">{{ $step['title'] }}</h2>
-                            </div>
+    {{-- Vertical timeline: large deep-teal numbers on a thin rule; what we do and what we need side by side from md --}}
+    <section id="steps" class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <ol class="timeline max-w-5xl">
+                @foreach($howWeWork as $index => $step)
+                    <li @class([
+                        'timeline-step relative grid grid-cols-[3.5rem_1fr] gap-x-5 sm:grid-cols-[5rem_1fr] sm:gap-x-8',
+                        'pb-12 sm:pb-14' => ! $loop->last,
+                    ])>
+                        @unless($loop->last)
+                            {{-- The rule joining this number to the next. --}}
+                            <span class="absolute top-16 bottom-2 left-7 w-px bg-rule sm:top-20 sm:left-10" aria-hidden="true"></span>
+                        @endunless
+                        <span class="text-center font-heading text-5xl leading-none font-semibold text-brand-teal-deep sm:text-6xl">{{ $index + 1 }}</span>
+                        <div class="pt-1.5 sm:pt-2.5">
+                            <h2 class="type-h3">{{ $step['title'] }}</h2>
+                            <dl class="mt-5 grid grid-cols-1 gap-5 border-t border-rule pt-5 md:grid-cols-2 md:gap-10">
+                                <div>
+                                    <dt class="text-sm font-semibold text-slate-600">What we do</dt>
+                                    <dd class="mt-1.5 text-base text-ink">{{ $step['what'] }}</dd>
+                                </div>
+                                <div>
+                                    <dt class="text-sm font-semibold text-slate-600">What we need from you</dt>
+                                    <dd class="mt-1.5 text-base text-ink">{{ $step['needs'] }}</dd>
+                                </div>
+                            </dl>
                         </div>
-
-                        <p class="text-sm leading-relaxed text-slate-600 md:col-span-4 dark:text-zinc-400">
-                            {{ $step['description'] }}
-                        </p>
-
-                        <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 text-xs md:col-span-4 dark:border-zinc-800 dark:bg-zinc-950">
-                            <span class="block font-bold uppercase tracking-wider text-[#0B3B60] dark:text-teal-300">Key Output</span>
-                            <span class="mt-1 block text-slate-600 dark:text-zinc-400">{{ $meta['deliverable'] }}</span>
-                        </div>
-                    </div>
+                    </li>
                 @endforeach
-            </div>
-
-            {{-- Standards & Governance Strip --}}
-            <div class="mt-16">
-                <h2 class="font-serif text-2xl font-medium sm:text-3xl">Built on Confidentiality, Accuracy &amp; Local Trust</h2>
-                <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-                    @foreach(array_slice($whyChooseUs, 0, 3) as $pillar)
-                        <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B3B60]/10 text-[#0B3B60] dark:bg-teal-400/15 dark:text-teal-300">
-                                <x-icon :name="$pillar['icon']" class="h-5 w-5" />
-                            </div>
-                            <h3 class="mt-4 font-serif text-lg font-semibold">{{ $pillar['title'] }}</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{{ $pillar['description'] }}</p>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
+            </ol>
         </div>
     </section>
+
+    <x-closing-cta tone="page" />
 </x-layouts.app>

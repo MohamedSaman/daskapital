@@ -17,12 +17,16 @@ class Service extends Model
         'fallback_image',
         'image_alt',
         'tagline',
+        'summary',
+        'link_label',
         'badge',
         'seo_title',
         'seo_description',
         'highlights',
         'deliverables',
+        'outcomes',
         'faqs',
+        'related',
         'sort_order',
         'is_active',
     ];
@@ -32,7 +36,9 @@ class Service extends Model
         return [
             'highlights' => 'array',
             'deliverables' => 'array',
+            'outcomes' => 'array',
             'faqs' => 'array',
+            'related' => 'array',
             'is_active' => 'boolean',
         ];
     }
@@ -55,12 +61,16 @@ class Service extends Model
             'fallbackImage' => $this->fallback_image,
             'imageAlt' => $this->image_alt,
             'tagline' => $this->tagline,
+            'summary' => $this->summary ?? $this->tagline,
+            'linkLabel' => $this->link_label ?? $this->short_title,
             'badge' => $this->badge,
             'seoTitle' => $this->seo_title,
             'seoDescription' => $this->seo_description,
             'highlights' => $this->highlights ?? [],
             'deliverables' => $this->deliverables ?? [],
+            'outcomes' => $this->outcomes ?? [],
             'faqs' => $this->faqs ?? [],
+            'related' => $this->related ?? [],
         ];
     }
 }

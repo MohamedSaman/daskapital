@@ -1,17 +1,18 @@
 <x-layouts.app
-    title="Admin Sign In | DAS KAPITAL LIMITED"
-    description="Sign in to manage DAS KAPITAL LIMITED website leads, insights, services, and SEO settings."
+    title="Admin sign in | Das Kapital"
+    description="Sign in to manage Das Kapital Limited website leads, insights, services, and SEO settings."
+    robots="noindex, nofollow"
 >
     <section class="py-20">
         <div class="mx-auto max-w-md px-4">
-            <div class="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/90">
-                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#14B8A6]">
-                    DAS KAPITAL LIMITED &middot; Backend
+            <div class="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm sm:p-8">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-teal-deep">
+                    Das Kapital Limited &middot; Admin
                 </span>
-                <h1 class="mt-2 font-serif text-2xl font-medium text-[#0B3B60] dark:text-white">
+                <h1 class="mt-2 font-heading text-2xl leading-[1.1] font-semibold tracking-tight text-brand-navy">
                     Admin Sign In
                 </h1>
-                <p class="mt-1 text-xs text-slate-600 dark:text-zinc-400">
+                <p class="mt-1 text-xs text-slate-600">
                     Manage consultation leads, SEO articles, services, and corporate settings.
                 </p>
 
@@ -33,10 +34,10 @@
                             autocorrect="off"
                             autocapitalize="none"
                             spellcheck="false"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-[#14B8A6] focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/30 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
                         >
                         @error('email')
-                            <p role="alert" class="mt-1 text-xs font-medium text-rose-600 dark:text-rose-400">{{ $message }}</p>
+                            <p role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
                         @enderror
                     </div>
 
@@ -50,7 +51,7 @@
                             name="password"
                             required
                             autocomplete="current-password"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-[#14B8A6] focus:outline-none focus:ring-2 focus:ring-[#14B8A6]/30 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
                         >
                     </div>
 
@@ -60,14 +61,14 @@
                             type="checkbox"
                             name="remember"
                             value="1"
-                            class="h-4 w-4 rounded accent-[#14B8A6]"
+                            class="h-4 w-4 rounded accent-brand-teal"
                         >
-                        <label for="remember-me" class="text-xs text-slate-600 dark:text-zinc-400">Keep me signed in</label>
+                        <label for="remember-me" class="text-xs text-slate-600">Keep me signed in</label>
                     </div>
 
                     <button
                         type="submit"
-                        class="w-full rounded-lg bg-[#0B3B60] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
+                        class="w-full rounded-lg bg-brand-navy py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark cursor-pointer"
                     >
                         Sign In to Dashboard
                     </button>

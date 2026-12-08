@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="About DAS KAPITAL LIMITED | Port Moresby Cloud Accounting & Advisory"
-    description="Learn about DAS KAPITAL LIMITED (Kapital PNG), our mission, vision, Port Moresby accounting governance, and 5-step cloud transition process for PNG SMEs."
+    title="About Das Kapital Limited"
+    description="Das Kapital Limited is a Port Moresby firm providing cloud bookkeeping and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
     :canonical="route('about')"
 >
     @push('structured-data')
@@ -14,79 +14,66 @@
                 ],
             ];
         @endphp
-        <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
+        <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="border-b border-slate-200 bg-white py-16 sm:py-20 dark:border-zinc-800 dark:bg-zinc-900/30">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-[#14B8A6]">Home</a>
-                <span class="mx-2">/</span>
-                <span class="font-semibold text-slate-900 dark:text-white">About DAS KAPITAL LIMITED</span>
-            </nav>
+    <x-page-header
+        title="About us"
+        intro="Das Kapital Limited is a Port Moresby firm providing cloud bookkeeping and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
+        :crumbs="[['label' => 'About']]"
+        :photo="$officePhoto['src'] ?? null"
+        photoAlt="The Das Kapital Limited office"
+        :photoWidth="$officePhoto['width'] ?? 1200"
+        :photoHeight="$officePhoto['height'] ?? 800"
+    />
 
-            <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
-                <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
-                        About Our Firm
-                    </span>
-                    <h1 class="mt-3 font-serif text-4xl font-medium tracking-tight sm:text-5xl">
-                        Qualified Port Moresby Accounting. Built for the Cloud Era.
-                    </h1>
-                    <div class="mt-6 space-y-4 text-base leading-relaxed text-slate-600 dark:text-zinc-400">
-                        <p>
-                            <strong class="text-slate-900 dark:text-white">DAS KAPITAL LIMITED</strong> is a trusted Port Moresby-based consulting firm with a long-standing track record in accounting, bookkeeping, finance, and business advisory services across Papua New Guinea.
-                        </p>
-                        <p>
-                            We were established to meet a specific and growing need: Papua New Guinean small and medium enterprises (SMEs) increasingly run their businesses on cloud platforms such as <strong class="text-slate-900 dark:text-white">Xero</strong>, yet very few local providers offer bookkeeping and financial analysis built specifically around these tools.
-                        </p>
-                        <p>
-                            Under our <strong class="text-slate-900 dark:text-white">Kapital PNG</strong> cloud bookkeeping and AI-aided analytics practice, we combine qualified accounting expertise with modern cloud technology to give business owners real-time visibility over their numbers, wherever they are.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex flex-col gap-5 lg:col-span-5">
-                    <div class="rounded-2xl border border-[#0B3B60]/15 bg-[#0B3B60] p-6 text-white sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-300">Our Mission</span>
-                        <p class="mt-3 font-serif text-lg leading-relaxed">&ldquo;{{ \App\Data\CorporateProfile::MISSION }}&rdquo;</p>
-                    </div>
-                    <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">Our Vision</span>
-                        <p class="mt-3 font-serif text-lg leading-relaxed">&ldquo;{{ \App\Data\CorporateProfile::VISION }}&rdquo;</p>
-                    </div>
-                </div>
+    {{-- Why we started: editorial grid --}}
+    <section id="why-we-started" class="bg-white py-14 sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div class="lg:col-span-4">
+                <h2 class="type-h2 lg:sticky lg:top-28">Why we started</h2>
+            </div>
+            <div class="lg:col-span-8">
+                <p class="type-lead text-ink">More and more businesses in Papua New Guinea run on cloud platforms like Xero, but few local providers build their bookkeeping and analysis around these tools. We set up Das Kapital Limited to close that gap, combining qualified accounting expertise with cloud technology and AI-aided analysis.</p>
             </div>
         </div>
     </section>
 
-    <section class="py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="font-serif text-3xl font-medium tracking-tight">Why Choose DAS KAPITAL LIMITED</h2>
-            <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                @foreach($whyChooseUs as $reason)
-                    <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B3B60]/10 text-[#0B3B60] dark:bg-teal-400/15 dark:text-teal-300">
-                            <x-icon :name="$reason['icon']" class="h-5 w-5" />
-                        </div>
-                        <h3 class="mt-4 font-serif text-lg font-semibold">{{ $reason['title'] }}</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{{ $reason['description'] }}</p>
-                    </div>
+    {{-- Mission and vision: the page's one navy band --}}
+    <section id="mission" class="bg-brand-navy py-14 text-white sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+            @foreach([['Our mission', \App\Data\CorporateProfile::MISSION], ['Our vision', \App\Data\CorporateProfile::VISION]] as [$label, $statement])
+                <div>
+                    <h2 class="text-sm font-semibold text-brand-teal">{{ $label }}</h2>
+                    <p class="mt-4 font-heading text-2xl leading-snug font-semibold tracking-tight text-white">{{ $statement }}</p>
+                </div>
+            @endforeach
+        </div>
+    </section>
+
+    {{-- What we stand for: three columns with icon squares --}}
+    <section id="values" class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <h2 class="type-h2">What we stand for</h2>
+            <ul class="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+                @foreach([
+                    ['shield-check', 'Accuracy.', 'Books you can rely on.'],
+                    ['lock', 'Confidentiality.', 'Your financial information stays private.'],
+                    ['compass', 'Client-focused advice.', 'Advice built around your business, not a template.'],
+                ] as [$icon, $value, $meaning])
+                    <li class="border-t border-rule pt-6">
+                        <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/12" aria-hidden="true">
+                            <x-icon :name="$icon" class="h-6 w-6 text-brand-teal-deep" />
+                        </span>
+                        <h3 class="mt-5 type-h3">{{ $value }}</h3>
+                        <p class="mt-2 text-base text-slate-600">{{ $meaning }}</p>
+                    </li>
                 @endforeach
-            </div>
-
-            <div class="mt-16 rounded-2xl border border-slate-200/90 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                <h2 class="font-serif text-2xl font-medium">Five Structured Steps to Real-Time Clarity</h2>
-                <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                    @foreach($howWeWork as $step)
-                        <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
-                            <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#14B8A6]/15 text-xs font-bold text-[#14B8A6]">{{ $step['step'] }}</span>
-                            <h3 class="mt-3 font-serif text-base font-semibold">{{ $step['title'] }}</h3>
-                            <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">{{ $step['description'] }}</p>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
+            </ul>
         </div>
     </section>
+
+    <x-steps-strip :steps="$howWeWork" />
+
+    <x-closing-cta />
 </x-layouts.app>

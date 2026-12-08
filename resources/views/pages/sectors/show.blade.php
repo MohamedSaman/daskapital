@@ -16,84 +16,65 @@
                 ],
             ];
         @endphp
-        <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
+        <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="mb-6 text-xs text-slate-500 dark:text-zinc-400">
-                <a href="{{ route('home') }}" class="hover:text-[#14B8A6]">Home</a>
-                <span class="mx-2">/</span>
-                <a href="{{ route('sectors.index') }}" class="hover:text-[#14B8A6]">Industries</a>
-                <span class="mx-2">/</span>
-                <span class="font-semibold text-slate-900 dark:text-white">{{ $sector['name'] }}</span>
-            </nav>
+    <x-page-header
+        :title="'Bookkeeping for '.\App\Data\CorporateProfile::inSentence($sector['name'])"
+        :crumbs="[['label' => 'Industries', 'url' => route('sectors.index')], ['label' => $sector['name']]]"
+        :photo="$photo['src'] ?? null"
+        :photoFallback="$photo['fallback'] ?? null"
+        :photoAlt="$photo['alt'] ?? ''"
+        :photoWidth="$photo['width'] ?? 900"
+        :photoHeight="$photo['height'] ?? 600"
+    />
 
-            <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-                <div class="lg:col-span-8">
-                    <div class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <div class="relative h-60 w-full overflow-hidden sm:h-72">
-                            <x-picture
-                                :webp="ltrim($sector['image'], '/')"
-                                :fallback="ltrim($sector['fallbackImage'], '/')"
-                                :alt="$sector['name'].' in Papua New Guinea'"
-                                width="900"
-                                height="600"
-                                :priority="true"
-                                class="h-full w-full object-cover"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B3B60]/95 via-[#0B3B60]/45 to-transparent"></div>
-                            <div class="absolute bottom-5 left-6 right-6 text-white">
-                                <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">KPI Focus &middot; {{ $sector['kpiFocus'] }}</span>
-                                <h1 class="mt-1 font-serif text-3xl font-medium sm:text-4xl">{{ $sector['name'] }}</h1>
+    {{-- Problems and help side by side from lg --}}
+    <section id="problems-help" class="bg-white py-14 sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+            <div class="lg:col-span-5">
+                <h2 class="type-h2">Common problems we fix</h2>
+                <ul class="mt-8 divide-y divide-rule border-y border-rule">
+                    @foreach($sector['painPoints'] as $point)
+                        <li class="py-4 text-base text-ink">{{ $point }}</li>
+                    @endforeach
+                </ul>
+            </div>
+
+            <div class="lg:col-span-7">
+                <h2 class="type-h2">How we help</h2>
+                <p class="mt-4 type-lead text-slate-600">{{ $sector['description'] }}.</p>
+                <ul class="matched-services mt-8 divide-y divide-rule border-y border-rule">
+                    @foreach($services as $service)
+                        <li class="group flex items-start gap-4 py-6">
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12" aria-hidden="true">
+                                <x-icon :name="$service['icon'] ?? 'file-text'" class="h-6 w-6 text-brand-teal-deep" />
+                            </span>
+                            <div>
+                                <h3 class="type-h3">
+                                    <a href="{{ route('services.show', $service['slug']) }}" class="hover:text-brand-teal-deep">{{ $service['title'] }}</a>
+                                </h3>
+                                <p class="mt-2 text-base text-slate-600">{{ $service['summary'] ?? $service['tagline'] }}</p>
+                                <a href="{{ route('services.show', $service['slug']) }}" class="mt-3 inline-block text-sm font-semibold text-brand-teal-deep underline decoration-brand-teal/50 underline-offset-4 group-hover:translate-x-1 hover:decoration-current motion-safe:transition-transform">
+                                    {{ $service['linkLabel'] ?? $service['shortTitle'] }}
+                                </a>
                             </div>
-                        </div>
-
-                        <div class="p-6 sm:p-9">
-                            <p class="text-lg font-medium text-[#0B3B60] dark:text-sky-300">{{ $sector['description'] }}</p>
-
-                            <h2 class="mt-8 font-serif text-2xl font-medium">Key Challenges We Solve</h2>
-                            <ul class="mt-4 space-y-3">
-                                @foreach($sector['painPoints'] as $point)
-                                    <li class="flex items-start gap-2.5 text-sm">
-                                        <x-icon name="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]" />
-                                        <span class="text-slate-600 dark:text-zinc-400">{{ $point }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
-
-                            <h2 class="mt-10 font-serif text-2xl font-medium">Recommended Services for This Sector</h2>
-                            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                @foreach($services as $service)
-                                    <a href="{{ route('services.show', $service['slug']) }}" class="rounded-xl border border-slate-200/80 bg-slate-50 p-4 transition-colors hover:border-[#14B8A6] dark:border-zinc-800 dark:bg-zinc-950">
-                                        <span class="text-xs font-bold text-[#14B8A6]">{{ $service['code'] }}</span>
-                                        <h3 class="mt-1 font-serif text-base font-semibold">{{ $service['shortTitle'] }}</h3>
-                                        <p class="mt-1 text-xs text-slate-600 dark:text-zinc-400">{{ $service['badge'] }}</p>
-                                    </a>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <aside class="space-y-6 lg:col-span-4">
-                    <livewire:contact-form :topic="'Sector Inquiry: '.$sector['name']" />
-
-                    <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <h2 class="font-serif text-lg font-semibold">Other PNG Sectors</h2>
-                        <ul class="mt-4 space-y-2">
-                            @foreach($otherSectors as $other)
-                                <li>
-                                    <a href="{{ route('sectors.show', $other['slug']) }}" class="flex items-center justify-between rounded-lg border border-slate-200/80 p-3 text-xs font-medium hover:border-[#14B8A6] dark:border-zinc-800">
-                                        <span>{{ $other['name'] }}</span>
-                                        <x-icon name="chevron-right" class="h-4 w-4 text-[#14B8A6]" />
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </aside>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
         </div>
     </section>
+
+    {{-- The other industries as small photo tiles --}}
+    <section id="other-industries" class="bg-page py-14 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <h2 class="type-h2">Industries we work with</h2>
+            <div class="mt-8">
+                <x-industry-tiles :sectors="$otherSectors" :small="true" />
+            </div>
+        </div>
+    </section>
+
+    <x-closing-cta />
 </x-layouts.app>

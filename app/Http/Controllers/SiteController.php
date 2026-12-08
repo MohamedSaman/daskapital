@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Data\CorporateProfile;
 use App\Models\Post;
+use App\Support\IndustryPhoto;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
 
@@ -16,14 +17,18 @@ class SiteController extends Controller
             'sectors' => CorporateProfile::sectors(),
             'whyChooseUs' => CorporateProfile::whyChooseUs(),
             'howWeWork' => CorporateProfile::howWeWork(),
-            'faqs' => CorporateProfile::homeFaqs(),
+            'posts' => Post::published()->limit(3)->get(),
         ]);
     }
 
     public function about(): View
     {
+        // The header photo appears once public/images/about/office.webp is added.
+        $officePhoto = config('daskapital.about_photo_path', public_path('images/about/office.webp'));
+        [$width, $height] = is_file($officePhoto) ? (getimagesize($officePhoto) ?: [1200, 800]) : [null, null];
+
         return view('pages.about', [
-            'whyChooseUs' => CorporateProfile::whyChooseUs(),
+            'officePhoto' => $width ? ['src' => 'images/about/office.webp', 'width' => $width, 'height' => $height] : null,
             'howWeWork' => CorporateProfile::howWeWork(),
         ]);
     }
@@ -32,6 +37,7 @@ class SiteController extends Controller
     {
         return view('pages.services.index', [
             'services' => CorporateProfile::services(),
+            'howWeWork' => CorporateProfile::howWeWork(),
         ]);
     }
 
@@ -40,14 +46,13 @@ class SiteController extends Controller
         $service = CorporateProfile::findServiceBySlug($slug);
         abort_if($service === null, 404);
 
-        $otherServices = array_values(array_filter(
-            CorporateProfile::services(),
-            fn (array $item) => $item['slug'] !== $slug
-        ));
+        // Each related link gets the icon of the service or industry it points to.
+        $icons = collect(CorporateProfile::services())->mapWithKeys(fn ($s) => ['/services/'.$s['slug'] => $s['icon']])
+            ->merge(collect(CorporateProfile::sectors())->mapWithKeys(fn ($s) => ['/industries/'.$s['slug'] => $s['icon']]));
 
         return view('pages.services.show', [
             'service' => $service,
-            'otherServices' => $otherServices,
+            'related' => array_map(fn ($link) => $link + ['icon' => $icons[$link['path']] ?? 'chevron-right'], $service['related'] ?? []),
         ]);
     }
 
@@ -63,15 +68,15 @@ class SiteController extends Controller
         $sector = CorporateProfile::findSectorBySlug($slug);
         abort_if($sector === null, 404);
 
-        $otherSectors = array_values(array_filter(
-            CorporateProfile::sectors(),
-            fn (array $item) => $item['slug'] !== $slug
-        ));
+        // The services that fit this industry, in the order listed for it.
+        $byKey = array_column(CorporateProfile::services(), null, 'id');
+        $services = array_values(array_filter(array_map(fn (string $key) => $byKey[$key] ?? null, $sector['serviceKeys'] ?? [])));
 
         return view('pages.sectors.show', [
             'sector' => $sector,
-            'otherSectors' => $otherSectors,
-            'services' => CorporateProfile::services(),
+            'services' => $services,
+            'photo' => IndustryPhoto::header($sector),
+            'otherSectors' => array_values(array_filter(CorporateProfile::sectors(), fn ($s) => $s['slug'] !== $sector['slug'])),
         ]);
     }
 
@@ -82,10 +87,10 @@ class SiteController extends Controller
         ]);
     }
 
-    public function aiStudio(): View
+    public function thankYou(): View
     {
-        return view('pages.ai-studio', [
-            'services' => CorporateProfile::services(),
+        return view('pages.thank-you', [
+            'fromBooking' => in_array(session('enquiry_source'), ['book-assessment', 'quick-booking'], true),
         ]);
     }
 
@@ -93,7 +98,6 @@ class SiteController extends Controller
     {
         return view('pages.process', [
             'howWeWork' => CorporateProfile::howWeWork(),
-            'whyChooseUs' => CorporateProfile::whyChooseUs(),
         ]);
     }
 
@@ -126,11 +130,12 @@ class SiteController extends Controller
             ['loc' => route('home'), 'priority' => '1.0', 'changefreq' => 'weekly'],
             ['loc' => route('about'), 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => route('services.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-            ['loc' => route('ai-studio'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('sectors.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('process'), 'priority' => '0.8', 'changefreq' => 'monthly'],
             ['loc' => route('insights.index'), 'priority' => '0.9', 'changefreq' => 'weekly'],
             ['loc' => route('contact'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => route('book-assessment'), 'priority' => '0.9', 'changefreq' => 'monthly'],
+            ['loc' => route('privacy-policy'), 'priority' => '0.3', 'changefreq' => 'yearly'],
         ];
 
         foreach (CorporateProfile::services() as $service) {

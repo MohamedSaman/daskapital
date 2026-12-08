@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="DAS KAPITAL LIMITED | Kapital PNG — Cloud Bookkeeping & AI-Aided Financial Analytics"
-    description="Port Moresby-based Xero cloud bookkeeping, AI-aided financial analytics, cloud accounting migration, and SME advisory services across Papua New Guinea."
+    title="Cloud bookkeeping and Xero services in PNG | Das Kapital"
+    description="Books kept up to date in Xero, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby."
     :canonical="route('home')"
 >
     @push('structured-data')
@@ -9,11 +9,11 @@
                 '@context' => 'https://schema.org',
                 '@type' => ['AccountingService', 'LocalBusiness'],
                 'name' => \App\Data\CorporateProfile::ENTITY_NAME,
-                'alternateName' => \App\Data\CorporateProfile::BRAND_NAME,
-                'description' => 'Port Moresby-based cloud bookkeeping (Xero) and AI-aided financial analytics consulting firm serving SMEs and organisations across Papua New Guinea.',
+                'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
+                'description' => 'Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.',
                 'url' => route('home'),
-                'logo' => asset('images/logo-das-kapital.png'),
-                'image' => asset('images/hero-dashboard.jpg'),
+                'logo' => asset('images/logo-mark-das-kapital.png'),
+                'image' => asset('images/og-das-kapital.png'),
                 'telephone' => \App\Data\CorporateProfile::PHONE,
                 'email' => \App\Data\CorporateProfile::EMAIL,
                 'address' => [
@@ -29,735 +29,328 @@
                 ],
                 'hasOfferCatalog' => [
                     '@type' => 'OfferCatalog',
-                    'name' => 'Cloud Accounting & AI Analytics Services',
+                    'name' => 'Our services',
                     'itemListElement' => array_map(fn ($service) => [
                         '@type' => 'Offer',
                         'itemOffered' => [
                             '@type' => 'Service',
                             'name' => $service['title'],
-                            'description' => $service['tagline'],
+                            'description' => $service['summary'] ?? $service['tagline'],
                             'url' => route('services.show', $service['slug']),
                         ],
                     ], $services),
                 ],
             ];
 
-            $faqSchema = [
-                '@context' => 'https://schema.org',
-                '@type' => 'FAQPage',
-                'mainEntity' => array_map(fn ($faq) => [
-                    '@type' => 'Question',
-                    'name' => $faq['q'],
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => $faq['a'],
-                    ],
-                ], $faqs),
-            ];
         @endphp
-        <script type="application/ld+json">{!! json_encode($localBusinessSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
-        <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
+        <script type="application/ld+json">{!! json_encode($localBusinessSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    {{-- ------------------------------------------------------------------ --}}
-    {{-- HERO SECTION WITH ATMOSPHERIC ARCHITECTURAL BACKGROUND IMAGE       --}}
-    {{-- ------------------------------------------------------------------ --}}
-    <section id="top" class="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24">
-        <div class="pointer-events-none absolute inset-0">
-            <x-picture
-                webp="images/hero-architecture.webp"
-                fallback="images/hero-architecture.jpg"
-                alt="Modern corporate architecture and financial district"
-                width="1600"
-                height="1067"
-                :lazy="false"
-                class="h-full w-full object-cover object-center opacity-20 dark:opacity-15"
-            />
-            <div class="absolute inset-0 bg-gradient-to-b from-[#F8FAFC]/85 via-[#F8FAFC]/90 to-[#F8FAFC] dark:from-zinc-950/85 dark:via-zinc-950/90 dark:to-zinc-950"></div>
-        </div>
-
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-                {{-- Hero Left Copy --}}
-                <div class="lg:col-span-7">
-                    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#0B3B60]/15 bg-[#0B3B60]/5 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#0B3B60] dark:border-teal-400/25 dark:bg-teal-400/10 dark:text-teal-300">
-                        <x-icon name="sparkles" class="h-3.5 w-3.5 text-[#14B8A6]" />
-                        <span>{{ \App\Data\CorporateProfile::SUB_TAGLINE }}</span>
-                    </div>
-
-                    <h1 class="font-serif text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.35rem] lg:leading-[1.12]">
-                        Smarter Numbers. Stronger Business.
-                        <span class="text-[#14B8A6] dark:text-teal-400">Built for Papua New Guinea.</span>
+    {{-- Hero: pale tint, copy and trust row left (vertically centred), team photo right from the top, one upright report card over the photo's lower-left corner. --}}
+    @php
+        $teamPhoto = 'images/home/team.webp';
+        $teamPhotoSize = is_file(public_path($teamPhoto)) ? getimagesize(public_path($teamPhoto)) : false;
+        $ledger = [
+            ['line' => 'Customer payment', 'amount' => '4,200', 'status' => 'Matched', 'mobile' => true],
+            ['line' => 'Supplier invoice', 'amount' => '2,150', 'status' => 'Matched', 'mobile' => false],
+            ['line' => 'Supplier invoice (duplicate)', 'amount' => '2,150', 'status' => 'Flagged', 'mobile' => true],
+        ];
+    @endphp
+    <section id="top" class="bg-hero pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[45fr_55fr]">
+                <div class="lg:self-center">
+                    <h1 class="type-h1 text-brand-navy lg:text-[2.75rem] xl:text-[3.5rem]">
+                        Smarter numbers. Stronger business. Built for Papua New Guinea.
                     </h1>
 
-                    <p class="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-zinc-400">
-                        <strong class="text-slate-900 dark:text-white">DAS KAPITAL LIMITED</strong> pairs qualified Port Moresby accounting
-                        expertise with <strong class="text-slate-900 dark:text-white">Xero</strong> cloud technology and
-                        <strong class="text-slate-900 dark:text-white">AI-aided financial analytics</strong>&mdash;giving PNG small and medium
-                        enterprises real-time visibility over their numbers, wherever they are.
+                    <p class="mt-6 max-w-[34rem] type-lead text-slate-700">
+                        We keep your books up to date in Xero and explain your numbers in plain language, so you always know where your business stands.
                     </p>
 
-                    <div class="mt-8 flex flex-wrap items-center gap-3.5">
-                        <button
-                            type="button"
-                            onclick="window.openConsultationModal('Bookkeeping & Xero Discovery Assessment')"
-                            class="inline-flex items-center gap-2 rounded-lg bg-[#0B3B60] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
-                        >
-                            <span>Book a Discovery Assessment</span>
-                            <x-icon name="chevron-right" class="h-4 w-4" />
-                        </button>
-
+                    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
-                            href="#configurator"
-                            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600"
+                            href="{{ route('book-assessment') }}" data-quick-booking
+                            class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark lg:w-auto"
                         >
-                            <x-icon name="cpu" class="h-4 w-4 text-[#14B8A6]" />
-                            <span>Preview AI Analytics Output</span>
+                            Book a free assessment
                         </a>
+                        <a href="{{ route('process') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">See how we work</a>
                     </div>
 
-                    {{-- Core Trust Highlights --}}
-                    <div class="mt-10 grid grid-cols-3 gap-4 border-t border-slate-200 pt-7 sm:gap-6 dark:border-zinc-800">
-                        <div>
-                            <div class="text-lg font-bold text-[#0B3B60] sm:text-2xl dark:text-sky-300">
-                                Xero Cloud
-                            </div>
-                            <div class="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
-                                Specialist Setup &amp; Books
-                            </div>
-                        </div>
-                        <div>
-                            <div class="text-lg font-bold text-[#14B8A6] sm:text-2xl">
-                                AI-Aided
-                            </div>
-                            <div class="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
-                                Plain-Language Insights
-                            </div>
-                        </div>
-                        <div>
-                            <div class="text-lg font-bold sm:text-2xl">
-                                Port Moresby
-                            </div>
-                            <div class="mt-0.5 text-xs text-slate-600 sm:text-sm dark:text-zinc-400">
-                                Local Advisory &amp; GST Support
-                            </div>
-                        </div>
-                    </div>
+                    {{-- Trust row: a deep-teal check per item, directly under the buttons --}}
+                    <ul class="hero-trust mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700 lg:gap-x-8">
+                        @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
+                            <li class="trust-item flex items-center gap-2">
+                                <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-teal-deep" />
+                                {{ $item }}
+                            </li>
+                        @endforeach
+                    </ul>
                 </div>
 
-                {{-- Hero Right Live Xero + AI Snapshot Card (LCP Candidate Image) --}}
-                <div class="lg:col-span-5">
-                    <div class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <div class="relative h-36 w-full overflow-hidden">
-                            <x-picture
-                                webp="images/hero-dashboard.webp"
-                                fallback="images/hero-dashboard.jpg"
-                                alt="Real-time financial analytics and cloud bookkeeping dashboard"
-                                width="1000"
-                                height="667"
-                                :priority="true"
-                                class="h-full w-full object-cover"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0B3B60]/90 via-[#0B3B60]/45 to-transparent"></div>
-                            <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between text-white">
-                                <div>
-                                    <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-300">
-                                        Kapital PNG &middot; Live Cloud Feed
-                                    </span>
-                                    <h2 class="font-serif text-lg font-medium leading-tight">
-                                        Xero + AI Management Pulse
-                                    </h2>
-                                </div>
-                                <span class="inline-flex items-center gap-1.5 rounded-full bg-teal-400/20 px-2.5 py-1 text-[11px] font-semibold text-teal-200 backdrop-blur-sm">
-                                    <span class="h-1.5 w-1.5 rounded-full bg-teal-300"></span>
-                                    Synced
-                                </span>
-                            </div>
+                {{-- Hero visual. Bank lines resolve one by one on load (CSS only, once, under 2 s); reduced motion shows the finished state.
+                     From lg the card is --card-w wide (at most 340px) and hangs left of the photo by the 48px column gap only, so it never covers the copy;
+                     its bottom sits 24px below the photo's. --}}
+                <figure class="hero-visual relative lg:self-start lg:[--card-w:min(340px,85%)]">
+                    @if($teamPhotoSize)
+                        <img
+                            src="{{ asset($teamPhoto) }}"
+                            alt="Two professionals reviewing financial reports at a table in a bright office"
+                            width="{{ $teamPhotoSize[0] }}"
+                            height="{{ $teamPhotoSize[1] }}"
+                            fetchpriority="high"
+                            decoding="async"
+                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-[40%_25%] lg:h-[520px]"
+                        >
+                    @else
+                        <div class="hero-photo h-[280px] w-full rounded-2xl bg-page lg:h-[520px]" aria-hidden="true"></div>
+                    @endif
+
+                    {{-- Compact card: three lines from 640px; below 640px two (the payment and the flagged duplicate) and no Amount column. --}}
+                    <div class="report-card relative mx-4 -mt-10 rounded-xl border border-card-rule bg-white text-ink shadow-card lg:absolute lg:top-[calc(520px+24px)] lg:-left-12 lg:mx-0 lg:mt-0 lg:w-[var(--card-w)] lg:-translate-y-full">
+                        <div class="border-b border-card-rule px-4 py-1.5">
+                            <p class="text-sm text-slate-600"><span class="font-heading text-[15px] font-semibold tracking-tight text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
                         </div>
 
-                        <div class="p-6 sm:p-7">
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
-                                    <span class="text-xs text-slate-600 dark:text-zinc-400">Operating Cash (PGK)</span>
-                                    <div class="mt-1 text-lg font-bold">K 418,920</div>
-                                    <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                                        +12.4% vs prior 30d
-                                    </span>
-                                </div>
-                                <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
-                                    <span class="text-xs text-slate-600 dark:text-zinc-400">GST &amp; Statutory Status</span>
-                                    <div class="mt-1 text-lg font-bold text-[#14B8A6]">Reconciled</div>
-                                    <span class="text-[11px] text-slate-600 dark:text-zinc-400">Zero uncoded bank lines</span>
-                                </div>
-                            </div>
-
-                            <div class="mt-4 rounded-xl border border-[#14B8A6]/30 bg-[#14B8A6]/5 p-4 dark:border-teal-400/25 dark:bg-teal-950/20">
-                                <div class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B3B60] dark:text-teal-300">
-                                    <x-icon name="sparkles" class="h-3.5 w-3.5 text-[#14B8A6]" />
-                                    <span>AI Plain-Language Summary</span>
-                                </div>
-                                <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
-                                    &ldquo;Gross margin held steady at 34.8%. Two supplier invoices totaling
-                                    <strong class="text-slate-900 dark:text-white">K 14,200</strong> were flagged as duplicate entries and paused prior
-                                    to payment run. 90-day cash runway remains strong.&rdquo;
-                                </p>
-                            </div>
-
-                            <div class="mt-5 space-y-2 text-xs">
-                                @foreach([
-                                    'Automated bank feed reconciliations in Xero',
-                                    'Anomaly & variance detection before month-end',
-                                    'Backed by DAS KAPITAL LIMITED advisory team',
-                                ] as $point)
-                                    <div class="flex items-center gap-2">
-                                        <x-icon name="check-circle-2" class="h-4 w-4 shrink-0 text-[#14B8A6]" />
-                                        <span class="text-slate-600 dark:text-zinc-400">{{ $point }}</span>
-                                    </div>
+                        <table class="w-full text-left text-sm">
+                            <thead>
+                                <tr class="border-b border-card-rule text-[0.75rem] text-slate-600">
+                                    <th scope="col" class="px-4 py-1 font-medium">Bank line</th>
+                                    <th scope="col" class="hidden px-2 py-1 text-right font-medium sm:table-cell">Amount</th>
+                                    <th scope="col" class="px-4 py-1 text-right font-medium">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-card-rule">
+                                @foreach($ledger as $i => $row)
+                                    <tr @class(['ledger-row', 'hidden sm:table-row' => ! $row['mobile']])>
+                                        <td class="py-1.5 pr-2 pl-4 leading-snug text-ink">{{ $row['line'] }}</td>
+                                        <td class="hidden px-2 py-1.5 text-right whitespace-nowrap text-ink sm:table-cell">K&nbsp;{{ $row['amount'] }}</td>
+                                        <td class="py-1.5 pr-4 pl-2 text-right">
+                                            <span class="ledger-status" style="--ledger-delay: {{ 0.3 * ($i + 1) }}s">
+                                                <span class="ledger-pending justify-self-end text-slate-600" aria-hidden="true">&hellip;</span>
+                                                <span @class([
+                                                    'ledger-final status-pill inline-flex rounded-full px-2.5 text-sm leading-5 font-semibold',
+                                                    'bg-brand-teal/8 text-brand-teal-deep' => $row['status'] === 'Matched',
+                                                    'bg-flag-bg text-flag' => $row['status'] === 'Flagged',
+                                                ])>{{ $row['status'] }}</span>
+                                            </span>
+                                        </td>
+                                    </tr>
                                 @endforeach
-                            </div>
+                            </tbody>
+                        </table>
 
-                            <button
-                                type="button"
-                                onclick="window.openNativeModal('profile-dialog')"
-                                class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl border border-[#0B3B60]/20 bg-[#0B3B60]/5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0B3B60] transition-colors hover:bg-[#0B3B60]/10 cursor-pointer dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-100 dark:hover:bg-zinc-800"
-                            >
-                                <x-icon name="file-text" class="h-3.5 w-3.5 text-[#14B8A6]" />
-                                <span>Read Full Business Profile</span>
-                            </button>
-                        </div>
+                        <p class="ledger-summary border-t border-card-rule px-4 py-2 text-sm leading-snug font-medium text-ink" style="--ledger-delay: 1.2s">
+                            Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.
+                        </p>
                     </div>
-                </div>
+                    <figcaption class="mx-4 mt-3 text-xs text-slate-600 lg:mx-0 lg:mt-9 lg:-ml-12">Sample figures for illustration only.</figcaption>
+                </figure>
             </div>
         </div>
     </section>
 
-    {{-- ------------------------------------------------------------------ --}}
-    {{-- ABOUT DAS KAPITAL LIMITED, MISSION & VISION                        --}}
-    {{-- ------------------------------------------------------------------ --}}
-    <section id="about" class="border-y border-slate-200 bg-white py-20 dark:border-zinc-800 dark:bg-zinc-900/30">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
-                <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
-                        About DAS KAPITAL LIMITED
-                    </span>
-                    <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-                        Closing the cloud bookkeeping &amp; analytics gap for Papua New Guinean SMEs.
-                    </h2>
-
-                    <div class="mt-5 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-zinc-400">
-                        <p>
-                            <strong class="text-slate-900 dark:text-white">DAS KAPITAL LIMITED</strong>
-                            is a trusted Port Moresby-based consulting firm with a long-standing track record
-                            in accounting, bookkeeping, finance, and business advisory services across Papua New Guinea.
-                        </p>
-                        <p>
-                            We were established to meet a specific and growing need: Papua New Guinean small
-                            and medium enterprises (SMEs) increasingly run their businesses on cloud platforms
-                            such as <strong class="text-slate-900 dark:text-white">Xero</strong>,
-                            yet very few local providers offer bookkeeping and financial analysis built
-                            specifically around these tools. DAS KAPITAL LIMITED closes that gap &mdash; combining
-                            qualified accounting expertise with cloud technology and AI-aided analytics to
-                            give business owners real-time visibility over their numbers, wherever they are.
-                        </p>
-                        <p>
-                            Under the strength, governance, and professional standards of DAS KAPITAL LIMITED,
-                            we deliver a modern, tech-forward service while remaining grounded in the same
-                            principles of <strong class="text-slate-900 dark:text-white">accuracy, confidentiality, and client-focused advice</strong>
-                            that our firm has built its reputation on.
-                        </p>
-                    </div>
-
-                    <div class="mt-7 overflow-hidden rounded-2xl border border-slate-200/80 dark:border-zinc-800">
-                        <div class="relative h-52 w-full sm:h-60">
-                            <x-picture
-                                webp="images/about-advisory.webp"
-                                fallback="images/about-advisory.jpg"
-                                alt="DAS KAPITAL LIMITED Port Moresby cloud accounting and advisory collaboration"
-                                width="1200"
-                                height="800"
-                                class="h-full w-full object-cover"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-                            <div class="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-white">
-                                <div>
-                                    <span class="text-[11px] font-bold uppercase tracking-widest text-teal-300">
-                                        Vision City, Waigani &middot; Port Moresby
-                                    </span>
-                                    <p class="text-sm font-medium">
-                                        Qualified Accounting Governance + Modern Cloud &amp; AI Tooling
-                                    </p>
-                                </div>
-                                <a href="{{ route('about') }}" class="rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur-sm hover:bg-white/25 transition-colors">
-                                    About Our Firm &rarr;
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="flex flex-col justify-center gap-6 lg:col-span-5">
-                    <div class="rounded-2xl border border-[#0B3B60]/15 bg-[#0B3B60] p-6 text-white sm:p-7 dark:border-zinc-800 dark:bg-zinc-900">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-300">
-                            Our Mission
-                        </span>
-                        <p class="mt-3 font-serif text-lg leading-relaxed sm:text-xl">
-                            &ldquo;{{ \App\Data\CorporateProfile::MISSION }}&rdquo;
-                        </p>
-                    </div>
-
-                    <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-7 dark:border-zinc-800 dark:bg-zinc-900/90">
-                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
-                            Our Vision
-                        </span>
-                        <p class="mt-3 font-serif text-lg leading-relaxed sm:text-xl">
-                            &ldquo;{{ \App\Data\CorporateProfile::VISION }}&rdquo;
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ------------------------------------------------------------------ --}}
-    {{-- OUR SERVICES (4 EXACT SERVICE PILLARS — ALL IN SSR HTML FOR SEO)   --}}
-    {{-- ------------------------------------------------------------------ --}}
-    <section id="services" class="py-20" x-data="{ activeService: '{{ $services[0]['id'] }}' }">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
-                        Our Services
-                    </span>
-                    <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-                        Cloud Accounting &amp; AI Analytics Suite
-                    </h2>
-                </div>
-                <p class="max-w-md text-sm text-slate-600 dark:text-zinc-400">
-                    Designed around Xero and other leading cloud accounting platforms for Papua New Guinean enterprises.
-                </p>
+    {{-- Problem: heading left and lead right on one row, then each problem paired with its fix.
+         A real table: the problem is the row header, the fix its cell, so screen readers read them as pairs.
+         From md two equal columns with 16px either side of a 1px rule-colour line between them. Below md each pair stacks,
+         the header row is visually hidden and the line is dropped; the ARIA roles keep the table semantics. --}}
+    @php
+        $comparison = [
+            ['problem' => 'The books are months behind and the receipts keep piling up.', 'fix' => 'Books reconciled every week or month.'],
+            ['problem' => 'You don\'t know your real cash position until the bank statement arrives.', 'fix' => 'Your cash position in Xero, any time.'],
+            ['problem' => 'GST and payroll deadlines turn into a last-minute rush.', 'fix' => 'GST and payroll records ready before the deadline.'],
+            ['problem' => 'You get reports, but no one explains what they mean.', 'fix' => 'A plain-language summary with every report.'],
+        ];
+    @endphp
+    <section id="problem" class="bg-white py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+                <h2 class="type-h2">Does this sound like your business?</h2>
+                <p class="max-w-xl type-lead text-slate-600">We fix that with books kept current on a cycle that suits you, and reports you can read.</p>
             </div>
 
-            <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-                {{-- Left Service Selector --}}
-                <div class="flex flex-col gap-3 lg:col-span-4" role="tablist" aria-label="Core Services">
-                    @foreach($services as $service)
-                        <button
-                            type="button"
-                            role="tab"
-                            :aria-selected="(activeService === '{{ $service['id'] }}').toString()"
-                            @click="activeService = '{{ $service['id'] }}'"
-                            :class="activeService === '{{ $service['id'] }}'
-                                ? 'border-[#0B3B60] bg-[#0B3B60] text-white shadow-md dark:border-teal-400/60 dark:bg-zinc-900 dark:text-zinc-100'
-                                : 'border-slate-200 bg-white hover:border-slate-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700'"
-                            class="flex items-start justify-between gap-3 rounded-xl border p-4 text-left transition-all cursor-pointer"
-                        >
-                            <div class="flex items-start gap-3">
-                                <div
-                                    :class="activeService === '{{ $service['id'] }}'
-                                        ? 'bg-teal-400/20 text-teal-300'
-                                        : 'bg-slate-100 text-[#0B3B60] dark:bg-zinc-800 dark:text-teal-400'"
-                                    class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg"
-                                >
-                                    <x-icon :name="$service['icon']" class="h-4 w-4" />
-                                </div>
-                                <div>
-                                    <span
-                                        :class="activeService === '{{ $service['id'] }}' ? 'text-teal-300' : 'text-[#14B8A6]'"
-                                        class="text-[11px] font-bold tracking-widest"
-                                    >
-                                        {{ $service['code'] }}
-                                    </span>
-                                    <h3 class="mt-0.5 text-sm font-semibold leading-snug">
-                                        {{ $service['shortTitle'] }}
-                                    </h3>
-                                </div>
-                            </div>
-                            <x-icon
-                                name="chevron-right"
-                                class="mt-1 h-4 w-4 shrink-0 transition-transform"
-                                ::class="activeService === '{{ $service['id'] }}' ? 'translate-x-0.5 text-teal-300' : 'opacity-40'"
-                            />
-                        </button>
+            <table role="table" class="comparison mt-10 w-full table-fixed border-collapse text-left text-base max-md:block lg:mt-12">
+                <caption class="sr-only">Without us and with Das Kapital</caption>
+                <colgroup class="max-md:hidden">
+                    <col class="w-1/2">
+                    <col class="w-1/2">
+                </colgroup>
+                <thead role="rowgroup" class="max-md:sr-only">
+                    <tr role="row" class="border-b border-rule text-sm">
+                        <th scope="col" role="columnheader" class="pr-4 pb-3 font-semibold text-slate-600">Without us</th>
+                        <th scope="col" role="columnheader" class="border-l border-rule pb-3 pl-4 font-semibold text-brand-teal-deep">With Das Kapital</th>
+                    </tr>
+                </thead>
+                <tbody role="rowgroup" class="divide-y divide-rule max-md:block">
+                    @foreach($comparison as $row)
+                        <tr role="row" class="comparison-row max-md:block max-md:py-5">
+                            <th scope="row" role="rowheader" class="block font-normal text-slate-600 md:table-cell md:py-5 md:pr-4 md:align-top">{{ $row['problem'] }}</th>
+                            <td role="cell" class="mt-2 block md:mt-0 md:table-cell md:border-l md:border-rule md:py-5 md:pl-4 md:align-top">
+                                <span class="flex items-start gap-2 text-brand-navy">
+                                    <x-icon name="check" class="mt-1 h-5 w-5 shrink-0 text-brand-teal-deep" />
+                                    <span>{{ $row['fix'] }}</span>
+                                </span>
+                            </td>
+                        </tr>
                     @endforeach
-                </div>
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-                {{-- Right Active Service Panels (all 4 rendered in SSR HTML for SEO) --}}
-                <div class="lg:col-span-8">
-                    @foreach($services as $index => $service)
-                        <div
-                            role="tabpanel"
-                            x-show="activeService === '{{ $service['id'] }}'"
-                            @if($index > 0) x-cloak @endif
-                            class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90"
-                        >
-                            <div class="relative h-48 w-full overflow-hidden sm:h-56">
-                                <x-picture
-                                    :webp="ltrim($service['image'], '/')"
-                                    :fallback="ltrim($service['fallbackImage'], '/')"
-                                    :alt="$service['imageAlt']"
-                                    width="1000"
-                                    height="667"
-                                    class="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                                />
-                                <div class="absolute inset-0 bg-gradient-to-t from-[#0B3B60]/95 via-[#0B3B60]/45 to-transparent"></div>
-                                <div class="absolute bottom-4 left-6 right-6 text-white">
-                                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
-                                        {{ $service['badge'] }}
-                                    </span>
-                                    <h3 class="mt-1 font-serif text-2xl font-medium sm:text-3xl">
-                                        {{ $service['title'] }}
-                                    </h3>
-                                </div>
-                            </div>
-
-                            <div class="p-6 sm:p-9">
-                                <p class="text-base font-medium text-[#0B3B60] dark:text-sky-300">
-                                    {{ $service['tagline'] }}
-                                </p>
-
-                                <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                                    @foreach($service['highlights'] as $item)
-                                        <div class="rounded-xl border border-slate-200/80 bg-slate-50 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/60">
-                                            <span class="block text-xs text-slate-600 dark:text-zinc-400">{{ $item['label'] }}</span>
-                                            <span class="mt-1 block text-sm font-semibold">{{ $item['value'] }}</span>
-                                        </div>
-                                    @endforeach
-                                </div>
-
-                                <div class="mt-7">
-                                    <h4 class="text-xs font-bold uppercase tracking-wider opacity-75">
-                                        Included Scope &amp; Deliverables
-                                    </h4>
-                                    <ul class="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                        @foreach($service['deliverables'] as $deliverable)
-                                            <li class="flex items-start gap-2.5 text-sm">
-                                                <x-icon name="check-circle-2" class="mt-0.5 h-4 w-4 shrink-0 text-[#14B8A6]" />
-                                                <span class="text-slate-600 dark:text-zinc-400">{{ $deliverable }}</span>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-
-                                <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-6 dark:border-zinc-800">
-                                    <a
-                                        href="{{ route('services.show', $service['slug']) }}"
-                                        class="text-xs font-semibold text-[#0B3B60] underline decoration-[#14B8A6]/50 underline-offset-4 hover:text-[#14B8A6] dark:text-teal-300"
-                                    >
-                                        View Full {{ $service['shortTitle'] }} Page &rarr;
-                                    </a>
-                                    <button
-                                        type="button"
-                                        onclick='window.openConsultationModal(@json($service["title"]))'
-                                        class="inline-flex items-center gap-2 rounded-lg bg-[#0B3B60] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#082d4a] cursor-pointer dark:bg-teal-400 dark:text-zinc-950 dark:hover:bg-teal-300"
-                                    >
-                                        <span>Enquire About This Service</span>
-                                        <x-icon name="arrow-up-right" class="h-4 w-4" />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
+    {{-- Services: heading left and lead right on one row, then a 2 x 2 grid with rules between blocks --}}
+    <section id="services" class="bg-page py-16 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+                <h2 class="type-h2">What we do</h2>
+                <p class="max-w-xl type-lead text-slate-600">Four services, built around Xero and other cloud accounting platforms. Use one, or combine them.</p>
+            </div>
+            <div class="mt-10 lg:mt-12">
+                <x-service-rows :services="$services" variant="grid" />
             </div>
         </div>
     </section>
 
-    {{-- ------------------------------------------------------------------ --}}
-    {{-- INTERACTIVE XERO + AI ANALYTICS BLUEPRINT STUDIO (LIVEWIRE)        --}}
-    {{-- ------------------------------------------------------------------ --}}
-    <livewire:solution-builder />
-
-    {{-- ------------------------------------------------------------------ --}}
-    {{-- WHO WE SERVE (7 PNG SECTORS), WHY CHOOSE US & HOW WE WORK          --}}
-    {{-- ------------------------------------------------------------------ --}}
-    <section id="sectors" class="py-20" x-data="{ activeSector: '{{ $sectors[0]['id'] }}' }">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="max-w-3xl">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
-                    Who We Serve
-                </span>
-                <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-                    Supporting Papua New Guinean SMEs &amp; Organisations
-                </h2>
-                <p class="mt-3 text-sm text-slate-600 sm:text-base dark:text-zinc-400">
-                    DAS KAPITAL LIMITED works with organisations across Papua New Guinea that use, or
-                    want to move to, cloud accounting systems. Select a sector to inspect key focus areas:
-                </p>
-            </div>
-
-            <div class="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach($sectors as $sector)
-                    <button
-                        type="button"
-                        @click="activeSector = '{{ $sector['id'] }}'"
-                        :aria-pressed="(activeSector === '{{ $sector['id'] }}').toString()"
-                        :class="activeSector === '{{ $sector['id'] }}'
-                            ? 'border-[#0B3B60] bg-[#0B3B60] text-white shadow-md dark:border-teal-400 dark:bg-zinc-900 dark:text-zinc-100'
-                            : 'border-slate-200 bg-white hover:border-slate-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700'"
-                        class="flex flex-col justify-between rounded-xl border p-4 text-left transition-all cursor-pointer"
-                    >
-                        <div class="flex items-center justify-between gap-2">
-                            <x-icon
-                                :name="$sector['icon']"
-                                class="h-5 w-5"
-                                ::class="activeSector === '{{ $sector['id'] }}' ? 'text-teal-300' : 'text-[#14B8A6]'"
-                            />
-                            <span
-                                :class="activeSector === '{{ $sector['id'] }}' ? 'text-teal-200' : 'text-slate-600 dark:text-zinc-400'"
-                                class="text-[10px] font-bold uppercase tracking-wider"
-                            >
-                                {{ $sector['kpiFocus'] }}
-                            </span>
+    {{-- How we work: the only numbered list on the site --}}
+    <section id="process" class="bg-brand-navy py-16 text-white sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <h2 class="type-h2 text-white">How we work with you</h2>
+            {{-- Timeline from lg: numerals on one thin teal line. Below lg: a vertical list. --}}
+            <ol class="relative mt-12 grid grid-cols-1 gap-y-10 lg:grid-cols-5 lg:gap-x-8 lg:before:absolute lg:before:top-6 lg:before:right-[17%] lg:before:left-0 lg:before:h-px lg:before:bg-brand-teal">
+                @foreach($howWeWork as $index => $item)
+                    <li class="grid grid-cols-[3.5rem_1fr] gap-x-4 lg:block">
+                        <span class="relative inline-block bg-brand-navy font-heading text-5xl leading-none font-semibold text-brand-teal lg:pr-4">{{ $index + 1 }}</span>
+                        <div class="lg:mt-6">
+                            {{-- Titles wrap only between words: no auto hyphens, and a hyphenated word stays on one line. --}}
+                            <h3 class="type-h3 hyphens-none text-white">{!! preg_replace('/(\S+-\S+)/', '<span class="whitespace-nowrap">$1</span>', e($item['title'])) !!}</h3>
+                            <p class="mt-2 text-base text-white/80">{{ $item['description'] }}</p>
                         </div>
-                        <div class="mt-3 text-sm font-semibold leading-snug">{{ $sector['name'] }}</div>
-                    </button>
+                    </li>
                 @endforeach
-            </div>
-
-            {{-- Active Sector Highlight Banners (all 7 in SSR HTML for SEO) --}}
-            <div class="mt-5">
-                @foreach($sectors as $index => $sector)
-                    <div
-                        x-show="activeSector === '{{ $sector['id'] }}'"
-                        @if($index > 0) x-cloak @endif
-                        class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90"
-                    >
-                        <div class="grid grid-cols-1 md:grid-cols-12">
-                            <div class="relative h-48 md:h-auto md:col-span-4">
-                                <x-picture
-                                    :webp="ltrim($sector['image'], '/')"
-                                    :fallback="ltrim($sector['fallbackImage'], '/')"
-                                    :alt="$sector['name'].' in Papua New Guinea'"
-                                    width="900"
-                                    height="600"
-                                    class="h-full w-full object-cover"
-                                />
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent md:hidden"></div>
-                            </div>
-                            <div class="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-7 md:col-span-8">
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-[#14B8A6]">
-                                        Sector Focus &middot; {{ $sector['kpiFocus'] }}
-                                    </span>
-                                    <h3 class="mt-1 font-serif text-xl font-medium">
-                                        {{ $sector['name'] }}
-                                    </h3>
-                                    <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-                                        {{ $sector['description'] }}
-                                    </p>
-                                    <a
-                                        href="{{ route('sectors.show', $sector['slug']) }}"
-                                        class="mt-3 inline-block text-xs font-semibold text-[#0B3B60] underline decoration-[#14B8A6]/50 underline-offset-4 hover:text-[#14B8A6] dark:text-teal-300"
-                                    >
-                                        Explore {{ $sector['name'] }} Solutions &rarr;
-                                    </a>
-                                </div>
-                                <button
-                                    type="button"
-                                    onclick='window.openConsultationModal(@json("Sector Inquiry: ".$sector["name"]))'
-                                    class="shrink-0 rounded-lg border border-[#0B3B60] px-4 py-2.5 text-xs font-semibold text-[#0B3B60] transition-colors hover:bg-[#0B3B60]/5 cursor-pointer dark:border-teal-400/40 dark:text-teal-300 dark:hover:bg-teal-400/10"
-                                >
-                                    Consult For This Sector
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-
-            {{-- Why Choose DAS KAPITAL LIMITED --}}
-            <div class="mt-20">
-                <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
-                        Why Choose DAS KAPITAL LIMITED
-                    </span>
-                    <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-                        Local Port Moresby Trust Meets Modern Cloud Intelligence
-                    </h2>
-                </div>
-
-                <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    @foreach($whyChooseUs as $reason)
-                        <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                            <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B3B60]/10 text-[#0B3B60] dark:bg-teal-400/15 dark:text-teal-300">
-                                <x-icon :name="$reason['icon']" class="h-5 w-5" />
-                            </div>
-                            <h3 class="mt-4 font-serif text-lg font-semibold">
-                                {{ $reason['title'] }}
-                            </h3>
-                            <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-                                {{ $reason['description'] }}
-                            </p>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
-            {{-- How We Work — 5-Step Process --}}
-            <div id="process" class="mt-20">
-                <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
-                        How We Work
-                    </span>
-                    <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-                        Five Structured Steps to Real-Time Financial Clarity
-                    </h2>
-                </div>
-
-                <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-                    @foreach($howWeWork as $item)
-                        <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                            <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#14B8A6]/15 text-xs font-bold text-[#14B8A6]">
-                                {{ $item['step'] }}
-                            </span>
-                            <h3 class="mt-4 font-serif text-base font-semibold">
-                                {{ $item['title'] }}
-                            </h3>
-                            <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-zinc-400">
-                                {{ $item['description'] }}
-                            </p>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-
-            {{-- SEO FAQ Accordion (Native <details>) --}}
-            <div class="mt-20">
-                <div class="max-w-3xl">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#14B8A6]">
-                        Frequently Asked Questions
-                    </span>
-                    <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-                        Cloud Bookkeeping &amp; Xero in Papua New Guinea
-                    </h2>
-                </div>
-
-                <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-                    @foreach($faqs as $faq)
-                        <details class="group rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/90">
-                            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-base font-semibold">
-                                <span>{{ $faq['q'] }}</span>
-                                <span class="shrink-0 text-[#14B8A6] transition-transform group-open:rotate-45">+</span>
-                            </summary>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-zinc-400">
-                                {{ $faq['a'] }}
-                            </p>
-                        </details>
-                    @endforeach
-                </div>
-            </div>
+            </ol>
         </div>
     </section>
 
-    {{-- ------------------------------------------------------------------ --}}
-    {{-- GET IN TOUCH WITH HARBOUR & SKYLINE BACKGROUND IMAGE               --}}
-    {{-- ------------------------------------------------------------------ --}}
-    <section id="contact" class="relative overflow-hidden py-20 text-white">
-        <div class="pointer-events-none absolute inset-0">
-            <x-picture
-                webp="images/contact-bg.webp"
-                fallback="images/contact-bg.jpg"
-                alt="Corporate advisory leadership in Port Moresby"
-                width="1600"
-                height="1067"
-                class="h-full w-full object-cover object-center"
-            />
-            <div class="absolute inset-0 bg-[#0B3B60]/92 dark:bg-zinc-950/92"></div>
-        </div>
-
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-                <div class="lg:col-span-7">
-                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-300">
-                        Get In Touch
-                    </span>
-                    <h2 class="mt-3 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
-                        Ready to move your bookkeeping to the cloud and put AI-aided insight behind your numbers?
-                    </h2>
-                    <p class="mt-4 text-base leading-relaxed text-slate-200">
-                        Talk to <strong>DAS KAPITAL LIMITED</strong> today. Our Port Moresby team supports
-                        SMEs and organisations across Papua New Guinea with Xero onboarding, ongoing cloud
-                        bookkeeping, and plain-language financial analytics.
+    {{-- Who we work with: editorial grid --}}
+    <section id="industries" class="bg-white py-16 sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div class="lg:col-span-4">
+                <div class="lg:sticky lg:top-28">
+                    <h2 class="type-h2">Who we work with</h2>
+                    <p class="mt-4 type-lead text-slate-600">
+                        Small and medium businesses and organisations across Papua New Guinea that use cloud accounting, or want to.
                     </p>
-
-                    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                        <div class="rounded-xl border border-white/15 bg-white/5 p-4">
-                            <x-icon name="map-pin" class="h-5 w-5 text-teal-300" />
-                            <div class="mt-2.5 text-xs font-bold uppercase tracking-wider text-teal-200">
-                                Office Address
-                            </div>
-                            <p class="mt-1 text-xs leading-relaxed text-slate-200">
-                                {{ \App\Data\CorporateProfile::ADDRESS }}
-                            </p>
-                        </div>
-
-                        <a
-                            href="{{ \App\Data\CorporateProfile::PHONE_URI }}"
-                            class="rounded-xl border border-white/15 bg-white/5 p-4 transition-colors hover:bg-white/10"
-                        >
-                            <x-icon name="phone" class="h-5 w-5 text-teal-300" />
-                            <div class="mt-2.5 text-xs font-bold uppercase tracking-wider text-teal-200">
-                                Phone
-                            </div>
-                            <p class="mt-1 text-sm font-semibold text-white">{{ \App\Data\CorporateProfile::PHONE }}</p>
-                            <span class="mt-0.5 block text-[11px] text-slate-300">
-                                Port Moresby Advisory Desk
-                            </span>
-                        </a>
-
-                        <a
-                            href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}"
-                            class="rounded-xl border border-white/15 bg-white/5 p-4 transition-colors hover:bg-white/10"
-                        >
-                            <x-icon name="mail" class="h-5 w-5 text-teal-300" />
-                            <div class="mt-2.5 text-xs font-bold uppercase tracking-wider text-teal-200">
-                                Email
-                            </div>
-                            <p class="mt-1 break-all text-xs font-semibold text-white sm:text-sm">
-                                {{ \App\Data\CorporateProfile::EMAIL }}
-                            </p>
-                            <span class="mt-0.5 block text-[11px] text-slate-300">
-                                Direct Confidential Inbox
-                            </span>
-                        </a>
-                    </div>
-                </div>
-
-                {{-- Right Action Card (Always light surface matching index.tsx) --}}
-                <div class="lg:col-span-5">
-                    <div class="rounded-2xl border border-white/15 bg-white p-7 text-slate-900 shadow-xl sm:p-8">
-                        <x-dual-brand-logo :forceLight="true" />
-                        <h3 class="mt-6 font-serif text-2xl font-medium text-[#0B3B60]">
-                            Start Your Cloud Transition
-                        </h3>
-                        <p class="mt-2 text-sm text-slate-600">
-                            Schedule a discovery call with our Port Moresby specialists or review our full
-                            corporate business profile document.
-                        </p>
-
-                        <div class="mt-6 space-y-3">
-                            <button
-                                type="button"
-                                onclick="window.openConsultationModal('Discovery & Xero Assessment')"
-                                class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B3B60] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#082d4a] cursor-pointer"
-                            >
-                                <span>Book a Consultation</span>
-                                <x-icon name="arrow-up-right" class="h-4 w-4" />
-                            </button>
-
-                            <button
-                                type="button"
-                                onclick="window.openNativeModal('profile-dialog')"
-                                class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-5 py-3.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 cursor-pointer"
-                            >
-                                <x-icon name="file-text" class="h-4 w-4 text-[#14B8A6]" />
-                                <span>View Complete Business Profile</span>
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </div>
+            <div class="lg:col-span-8">
+                <x-industry-tiles :sectors="$sectors" />
+            </div>
+        </div>
+    </section>
+
+    {{-- Reports in plain language --}}
+    <section id="reports" class="bg-page py-16 sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div class="lg:col-span-4">
+                <h2 class="type-h2">Reports in plain language</h2>
+                <p class="mt-4 type-lead text-slate-600">
+                    Each month you get your key numbers and a short summary of what changed and why, written for owners, not accountants.
+                </p>
+            </div>
+            @php
+                // Six months of sample month-end cash (PGK). December minus November matches the K 12,400 in the summary.
+                $cash = ['Jul' => 38200, 'Aug' => 41000, 'Sep' => 39500, 'Oct' => 44100, 'Nov' => 46300, 'Dec' => 58700];
+                $chart = ['width' => 340, 'base' => 170, 'top' => 28, 'max' => 60000, 'bar' => 36];
+                $slot = $chart['width'] / count($cash);
+            @endphp
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-8">
+                {{-- Sample summary as a report card --}}
+                <figure class="border border-rule bg-white">
+                    <p class="border-b border-rule px-5 py-3 text-sm text-slate-600">Sample summary</p>
+                    <blockquote class="px-5 py-5 text-xl leading-relaxed text-ink">
+                        &ldquo;Sales were steady this month. Cash is up K&nbsp;12,400, mostly because customers paid faster. Freight costs rose on the last two shipments, so check landed costs before the next order.&rdquo;
+                    </blockquote>
+                    <figcaption class="px-5 pb-4 text-xs text-slate-600">Sample for illustration only.</figcaption>
+                </figure>
+
+                {{-- Plain SVG bar chart: teal bars, the latest month in navy. --}}
+                <figure class="cash-chart">
+                    <p class="text-sm text-slate-600">Sample</p>
+                    <svg viewBox="0 0 {{ $chart['width'] }} 200" width="{{ $chart['width'] }}" height="200" class="mt-3 h-auto w-full max-w-[340px]" role="img" aria-labelledby="cash-chart-title">
+                        <title id="cash-chart-title">Sample month-end cash, July to December: @foreach($cash as $month => $value){{ $month }} K {{ number_format($value) }}{{ $loop->last ? '' : ', ' }}@endforeach</title>
+                        <line x1="0" x2="{{ $chart['width'] }}" y1="{{ $chart['base'] }}" y2="{{ $chart['base'] }}" stroke="#E2E8F0" stroke-width="1" />
+                        @foreach($cash as $month => $value)
+                            @php
+                                $height = ($value / $chart['max']) * ($chart['base'] - $chart['top']);
+                                $x = $slot * $loop->index + ($slot - $chart['bar']) / 2;
+                                $y = $chart['base'] - $height;
+                                $w = $chart['bar'];
+                                $cx = $x + $w / 2;
+                            @endphp
+                            <g>
+                                <title>{{ $month }}: K {{ number_format($value) }}</title>
+                                <path
+                                    d="M{{ $x }},{{ $chart['base'] }} V{{ $y + 4 }} Q{{ $x }},{{ $y }} {{ $x + 4 }},{{ $y }} H{{ $x + $w - 4 }} Q{{ $x + $w }},{{ $y }} {{ $x + $w }},{{ $y + 4 }} V{{ $chart['base'] }} Z"
+                                    fill="{{ $loop->last ? '#123B5C' : '#22B7A7' }}"
+                                />
+                                <text x="{{ $cx }}" y="{{ $y - 7 }}" text-anchor="middle" font-size="13" fill="{{ $loop->last ? '#0F2233' : '#475569' }}" @if($loop->last) font-weight="600" @endif>K{{ number_format($value / 1000, 1) }}k</text>
+                                <text x="{{ $cx }}" y="{{ $chart['base'] + 20 }}" text-anchor="middle" font-size="13" fill="#475569">{{ $month }}</text>
+                            </g>
+                        @endforeach
+                    </svg>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    {{-- Why: editorial grid, text grid right, no boxes --}}
+    <section id="why" class="bg-white py-16 sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div class="lg:col-span-4">
+                <h2 class="type-h2 lg:sticky lg:top-28">Why businesses choose Das Kapital Limited</h2>
+            </div>
+            <div class="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:col-span-8">
+                @foreach($whyChooseUs as $reason)
+                    <div>
+                        <h3 class="type-h3">{{ $reason['title'] }}</h3>
+                        <p class="mt-2 text-base text-slate-600">{{ $reason['description'] }}</p>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    @if($posts->isNotEmpty())
+        {{-- Latest insights: cards allowed here --}}
+        <section id="insights" class="bg-page py-16 sm:py-20">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+                <div class="flex flex-wrap items-baseline justify-between gap-4">
+                    <h2 class="type-h2">Latest insights</h2>
+                    <a href="{{ route('insights.index') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">All insights</a>
+                </div>
+                <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+                    @foreach($posts as $post)
+                        <x-insight-card :post="$post" level="h3" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- Closing --}}
+    <section id="contact" class="bg-brand-navy py-16 text-white sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <h2 class="max-w-3xl type-h2 text-white">Find out where your books stand</h2>
+            <p class="mt-4 type-lead text-white/80">
+                Book a free assessment. We'll review your current bookkeeping and tell you what it would take to get it current.
+            </p>
+            <a href="{{ route('book-assessment') }}" data-quick-booking class="mt-8 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white">
+                Book a free assessment
+            </a>
+            <p class="mt-5 text-base text-white/80">
+                Or call <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-white underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a>
+            </p>
         </div>
     </section>
 </x-layouts.app>

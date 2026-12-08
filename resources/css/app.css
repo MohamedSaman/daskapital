@@ -1,54 +1,141 @@
 @import 'tailwindcss';
 
-@import '@fontsource/outfit/300.css';
-@import '@fontsource/outfit/400.css';
-@import '@fontsource/outfit/500.css';
-@import '@fontsource/outfit/600.css';
-@import '@fontsource/outfit/700.css';
-@import '@fontsource/outfit/800.css';
+/* Body face: Instrument Sans 400 and 600 only. Fontsource declares font-display: swap. */
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/600.css';
 
-@import '@fontsource/newsreader/400.css';
-@import '@fontsource/newsreader/400-italic.css';
-@import '@fontsource/newsreader/500.css';
-@import '@fontsource/newsreader/600.css';
+/* Heading face: Schibsted Grotesk 600 only, for headings and the text logo. */
+@import '@fontsource/schibsted-grotesk/600.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
 @source '../../app/Livewire/**/*.php';
 
-@custom-variant dark {
-    &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
-        @slot;
-    }
-    @media (prefers-color-scheme: dark) {
-        &:where(:root:has(> head > meta[name="color-scheme"][content="light dark"]) *) {
-            @slot;
-        }
-    }
-}
+/* Reference material and project notes: not site markup. */
+@source not '../../reference';
+@source not '../../AUDIT.md';
+@source not '../../COPY.md';
+@source not '../../copy.md';
 
 @theme {
-    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-    --color-brand-navy: #0B3B60;
-    --color-brand-teal: #14B8A6;
+    --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* Proportional figures in headings: with tabular figures Schibsted Grotesk sets . , : at figure width, leaving a gap before them. */
+    --font-heading--font-feature-settings: 'tnum' 0;
+    /* Brand colours measured from the client's logo. */
+    --color-brand-navy: #123B5C;
+    --color-brand-navy-dark: #0D2D47; /* hover state for navy fills */
+    --color-brand-teal: #22B7A7; /* fills, borders, icons, text on navy/dark */
+    --color-brand-teal-deep: #0F7F74; /* teal text and links on light backgrounds */
+    --color-rule: #E2E8F0; /* 1px rules and card borders */
+    --color-variance: #B42318; /* flagged variances; 6.6:1 on white */
+    --color-ink: #0F2233; /* body text */
+    --color-page: #F6F9FA; /* page white: alternate section background */
+    --color-hero: #F4F8F9; /* home hero background */
+    --color-card-rule: #DDE5EA; /* border of the hero report card */
+    --color-flag: #A8361F; /* "Flagged" pill text; 5.4:1 on flag-bg */
+    --color-flag-bg: #FBE6E2; /* "Flagged" pill fill */
+
+    /* The only shadow on the site: the hero report card. */
+    --shadow-card: 0 12px 32px rgba(18, 59, 92, 0.12);
+
+    /* Type scale. Nothing below 13px; body 16px on mobile, 17px from lg. */
+    --text-xs: 0.8125rem;
+    --text-xs--line-height: 1.5;
+    --text-base: var(--body-size);
+    --text-base--line-height: 1.65;
 }
 
 :root {
-    color-scheme: light dark;
+    --body-size: 1rem;
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) {
-    color-scheme: dark;
+@media (width >= 64rem) {
+    :root {
+        --body-size: 1.0625rem;
+    }
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]) {
+@layer base {
+    body {
+        font-size: var(--text-base);
+        line-height: 1.65;
+        color: var(--color-ink);
+    }
+
+    /* Line length: paragraphs in page content stop at 68 characters. */
+    main p {
+        max-width: 68ch;
+    }
+}
+
+/* Headings: Schibsted Grotesk 600, -0.025em, line-height 1.1, proportional figures (body is tabular). Sizes switch at lg. */
+@utility type-h1 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: normal;
+    font-size: 2.5rem;
+    line-height: 1.1;
+
+    @media (width >= 64rem) {
+        font-size: 4rem;
+    }
+}
+
+/* Inner page H1: 40px, 52px from lg (the home H1 keeps type-h1). */
+@utility type-page-h1 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: normal;
+    font-size: 2.5rem;
+    line-height: 1.1;
+
+    @media (width >= 64rem) {
+        font-size: 3.25rem;
+    }
+}
+
+@utility type-h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: normal;
+    font-size: 1.875rem;
+    line-height: 1.1;
+
+    @media (width >= 64rem) {
+        font-size: 2.75rem;
+    }
+}
+
+@utility type-h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: normal;
+    font-size: 1.5rem;
+    line-height: 1.1;
+}
+
+/* Lead paragraphs: 20px. */
+@utility type-lead {
+    font-size: 1.25rem;
+    line-height: 1.55;
+}
+
+:root {
     color-scheme: light;
 }
 
 html {
     scroll-behavior: smooth;
+}
+
+/* Figures line up in columns: tabular numerals everywhere. */
+body {
+    font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -57,45 +144,115 @@ html {
     }
 }
 
-/* Native top-layer modal dialogs */
-dialog:modal {
-    overscroll-behavior: contain;
+/* Hero sample ledger. The finished state is the default; the animation
+   only plays when motion is allowed, once, and ends by 1.8 s. */
+.ledger-status {
+    display: inline-grid;
 }
 
-dialog::backdrop {
-    background-color: rgb(0 0 0 / 0.65);
-    backdrop-filter: blur(4px);
-    overflow: hidden;
-    overscroll-behavior: contain;
+.ledger-status > * {
+    grid-area: 1 / 1;
 }
 
-/* Theme toggle icon visibility driven by color-scheme state without JS class toggling */
-.theme-icon-sun {
-    display: none;
+.ledger-pending {
+    opacity: 0;
 }
 
-.theme-icon-moon {
-    display: block;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun {
-    display: block;
-}
-
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon {
-    display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-icon-sun {
-        display: block;
+@media (prefers-reduced-motion: no-preference) {
+    .ledger-pending {
+        animation: ledger-out 0.01s linear var(--ledger-delay) both;
     }
-    :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-icon-moon {
-        display: none;
+
+    .ledger-final,
+    .ledger-summary {
+        animation: ledger-in 0.3s ease-out var(--ledger-delay) both;
+    }
+}
+
+@keyframes ledger-in {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+}
+
+@keyframes ledger-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
     }
 }
 
 /* Livewire cloak helper */
 [x-cloak] {
     display: none !important;
+}
+
+/* Quick booking popup: dim the page and stop it scrolling behind the dialog. */
+.quick-booking::backdrop {
+    background: rgb(13 45 71 / 0.6);
+}
+
+html:has(.quick-booking[open]) {
+    overflow: hidden;
+}
+
+/* Article body (Markdown): reading column styles for paragraphs, headings, lists and links. */
+.article-body > * + * {
+    margin-top: 1.25rem;
+}
+
+.article-body :where(h2) {
+    margin-top: 2.5rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-size: 1.75rem;
+    line-height: 1.15;
+}
+
+.article-body :where(h3) {
+    margin-top: 2rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-size: 1.375rem;
+    line-height: 1.2;
+}
+
+.article-body :where(ul, ol) {
+    padding-left: 1.5rem;
+}
+
+.article-body :where(ul) {
+    list-style: disc;
+}
+
+.article-body :where(ol) {
+    list-style: decimal;
+}
+
+.article-body :where(li) + :where(li) {
+    margin-top: 0.5rem;
+}
+
+.article-body :where(li)::marker {
+    color: var(--color-brand-teal-deep);
+}
+
+.article-body :where(a) {
+    color: var(--color-brand-teal-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.article-body :where(a):hover {
+    color: var(--color-brand-navy);
+}
+
+.article-body :where(strong) {
+    font-weight: 600;
 }
