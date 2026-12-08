@@ -225,7 +225,7 @@ class WebsiteTest extends TestCase
 
         $this->get('/services/cloud-bookkeeping-png')->assertOk()
             ->assertSee('What you get')
-            ->assertSee('Related:');
+            ->assertSee('>Related</h2>', false);
     }
 
     public function test_ai_studio_redirects_permanently_to_the_analytics_service(): void

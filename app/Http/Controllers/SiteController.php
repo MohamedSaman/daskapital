@@ -45,8 +45,13 @@ class SiteController extends Controller
         $service = CorporateProfile::findServiceBySlug($slug);
         abort_if($service === null, 404);
 
+        // Each related link gets the icon of the service or industry it points to.
+        $icons = collect(CorporateProfile::services())->mapWithKeys(fn ($s) => ['/services/'.$s['slug'] => $s['icon']])
+            ->merge(collect(CorporateProfile::sectors())->mapWithKeys(fn ($s) => ['/industries/'.$s['slug'] => $s['icon']]));
+
         return view('pages.services.show', [
             'service' => $service,
+            'related' => array_map(fn ($link) => $link + ['icon' => $icons[$link['path']] ?? 'chevron-right'], $service['related'] ?? []),
         ]);
     }
 

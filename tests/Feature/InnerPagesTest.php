@@ -217,4 +217,104 @@ class InnerPagesTest extends TestCase
         $this->assertStringContainsString('href="'.route('process').'"', $strip);
         $this->assertSame(5, substr_count($strip, '<li class="flex items-baseline gap-4'));
     }
+
+    // 4. Service page template
+
+    public function test_every_service_header_has_icon_square_intro_and_booking_button(): void
+    {
+        foreach (CorporateProfile::services() as $service) {
+            $url = '/services/'.$service['slug'];
+            $header = $this->section($this->html($url), 'page-header');
+
+            $this->assertMatchesRegularExpression('/<div class="mt-8">\s*<span class="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal\/12" aria-hidden="true">\s*<svg[^>]*class="h-6 w-6 text-brand-teal-deep"/s', $header, $url);
+            $this->assertMatchesRegularExpression('/<\/span>\s*<\/div>\s*<h1 class="type-page-h1 mt-5">/', $header, "{$url} icon above the H1");
+            $this->assertStringContainsString(e($service['tagline']), $header, $url);
+            $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('book-assessment'), '/').'" data-quick-booking class="inline-flex h-12 items-center rounded-lg bg-brand-navy[^"]*">\s*Book a free assessment\s*<\/a>/', $header, $url);
+
+            if ($service['image']) {
+                $this->assertStringContainsString('page-header-photo', $header, "{$url} photo");
+                $this->assertStringContainsString(ltrim($service['image'], '/'), $header, $url);
+            } else {
+                $this->assertStringNotContainsString('page-header-photo', $header, "{$url} has no photo");
+            }
+        }
+    }
+
+    public function test_service_whats_included_is_a_two_column_checklist_with_deep_teal_checks(): void
+    {
+        $service = CorporateProfile::services()[0];
+        preg_match('/<section id="included".*?<\/section>/s', $this->html('/services/'.$service['slug']), $included);
+
+        $this->assertStringContainsString(">What's included</h2>", $included[0]);
+        $this->assertStringContainsString('grid grid-cols-1 gap-x-10 border-t border-rule sm:grid-cols-2', $included[0]);
+        $this->assertSame(count($service['deliverables']), substr_count($included[0], 'class="mt-0.5 h-5 w-5 shrink-0 text-brand-teal-deep"'));
+    }
+
+    public function test_what_you_get_appears_on_cloud_bookkeeping_only(): void
+    {
+        foreach (CorporateProfile::services() as $service) {
+            $html = $this->html('/services/'.$service['slug']);
+            if ($service['outcomes'] ?? []) {
+                preg_match('/<section id="outcomes".*?<\/section>/s', $html, $outcomes);
+                $this->assertStringContainsString('>What you get</h2>', $outcomes[0]);
+                $this->assertStringContainsString('divide-y divide-rule border-y border-rule', $outcomes[0]);
+            } else {
+                $this->assertStringNotContainsString('id="outcomes"', $html, $service['slug']);
+            }
+        }
+        $this->assertStringContainsString('id="outcomes"', $this->html('/services/cloud-bookkeeping-png'));
+    }
+
+    public function test_service_questions_are_a_native_details_accordion_with_plus_and_minus(): void
+    {
+        $service = CorporateProfile::findServiceBySlug('ai-financial-analytics');
+        $html = $this->html('/services/ai-financial-analytics');
+        preg_match('/<section id="questions".*?<\/section>/s', $html, $faq);
+
+        $count = count($service['faqs']);
+        $this->assertGreaterThan(0, $count);
+        $this->assertSame($count, substr_count($faq[0], '<details class="group border-b border-rule">'));
+        $this->assertSame($count, substr_count($faq[0], '<summary class="flex cursor-pointer list-none'));
+        $this->assertSame($count, substr_count($faq[0], 'focus-visible:outline-2'), 'visible keyboard focus');
+        $this->assertSame($count, substr_count($faq[0], '[&amp;::-webkit-details-marker]:hidden') + substr_count($faq[0], '[&::-webkit-details-marker]:hidden'));
+        $this->assertSame($count, substr_count($faq[0], 'h-4 w-4 group-open:hidden'), 'plus when closed');
+        $this->assertSame($count, substr_count($faq[0], 'hidden h-4 w-4 group-open:block'), 'minus when open');
+        $this->assertStringNotContainsString('<details open', $faq[0]);
+        foreach ($service['faqs'] as $item) {
+            $this->assertStringContainsString(e($item['q']), $faq[0]);
+            $this->assertStringContainsString(e($item['a']), $faq[0]);
+        }
+        // The FAQ schema is unchanged.
+        $this->assertStringContainsString('"@type": "FAQPage"', $html);
+    }
+
+    public function test_service_related_links_are_two_ruled_rows_with_the_linked_pages_icon(): void
+    {
+        foreach (CorporateProfile::services() as $service) {
+            preg_match('/<section id="related".*?<\/section>/s', $this->html('/services/'.$service['slug']), $related);
+            $this->assertNotEmpty($related, $service['slug']);
+            $this->assertStringContainsString('divide-y divide-rule border-y border-rule', $related[0]);
+            $this->assertSame(2, substr_count($related[0], 'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12'));
+            foreach ($service['related'] as $link) {
+                $this->assertStringContainsString('href="'.url($link['path']).'"', $related[0]);
+            }
+        }
+
+        // Cloud bookkeeping links to the analytics service (bar chart) and retail (store).
+        preg_match('/<section id="related".*?<\/section>/s', $this->html('/services/cloud-bookkeeping-png'), $related);
+        $this->assertStringContainsString('<path d="M3 3v18h18"/>', $related[0]);
+        $this->assertStringContainsString('<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34', $related[0]);
+    }
+
+    public function test_service_sections_alternate_white_and_page_white(): void
+    {
+        $this->assertSame(
+            ['page-header:bg-hero', 'included:bg-white', 'outcomes:bg-page', 'questions:bg-white', 'related:bg-page', 'closing-cta:bg-white'],
+            $this->sectionOrder($this->html('/services/cloud-bookkeeping-png'))
+        );
+        $this->assertSame(
+            ['page-header:bg-hero', 'included:bg-white', 'questions:bg-page', 'related:bg-white', 'closing-cta:bg-page'],
+            $this->sectionOrder($this->html('/services/ai-financial-analytics'))
+        );
+    }
 }
