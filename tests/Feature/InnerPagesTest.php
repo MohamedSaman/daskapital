@@ -385,4 +385,36 @@ class InnerPagesTest extends TestCase
             $this->assertStringNotContainsString('industry-cta', $others[0]);
         }
     }
+
+    // 7. How we work
+
+    public function test_how_we_work_is_a_vertical_timeline_with_no_table(): void
+    {
+        $html = $this->html('/how-we-work');
+
+        $this->assertSame(['page-header:bg-hero', 'steps:bg-white', 'closing-cta:bg-page'], $this->sectionOrder($html));
+        $this->assertStringNotContainsString('page-header-photo', $html);
+        $this->assertStringNotContainsString('<table', $html);
+        $this->assertStringNotContainsString('overflow-x-auto', $html);
+        $this->assertStringNotContainsString('min-w-[', $html);
+
+        preg_match('/<section id="steps".*?<\/section>/s', $html, $steps);
+        $howWeWork = CorporateProfile::howWeWork();
+        $this->assertSame(count($howWeWork), substr_count($steps[0], 'font-heading text-5xl leading-none font-semibold text-brand-teal-deep sm:text-6xl'));
+        $this->assertSame(count($howWeWork) - 1, substr_count($steps[0], 'w-px bg-rule'), 'a rule joins each number to the next');
+
+        // What we do and what we need from you: stacked on mobile, side by side from md.
+        $this->assertSame(count($howWeWork), substr_count($steps[0], '<dl class="mt-5 grid grid-cols-1 gap-5 border-t border-rule pt-5 md:grid-cols-2 md:gap-10">'));
+        foreach ($howWeWork as $index => $step) {
+            $this->assertMatchesRegularExpression(
+                '/>'.($index + 1).'<\/span>\s*<div[^>]*>\s*<h2 class="type-h3">'.preg_quote(e($step['title']), '/').'<\/h2>.*?What we do<\/dt>\s*<dd[^>]*>'.preg_quote(e($step['what']), '/').'<\/dd>.*?What we need from you<\/dt>\s*<dd[^>]*>'.preg_quote(e($step['needs']), '/').'<\/dd>/s',
+                $steps[0],
+                $step['title']
+            );
+        }
+
+        // The HowTo schema is unchanged.
+        $this->assertStringContainsString('"@type": "HowTo"', $html);
+        $this->assertSame(count($howWeWork), substr_count($html, '"@type": "HowToStep"'));
+    }
 }

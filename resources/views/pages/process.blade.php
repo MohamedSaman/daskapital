@@ -33,35 +33,40 @@
         title="How we work"
         intro="Five steps from your first conversation to books that stay current."
         :crumbs="[['label' => 'How we work']]"
-        photo="images/about-advisory.webp"
-        photoFallback="images/about-advisory.jpg"
-        photoAlt="Accountants working through a client's books on a laptop"
     />
 
-    <section class="bg-white py-14 sm:py-20">
+    {{-- Vertical timeline: large deep-teal numbers on a thin rule; what we do and what we need side by side from md --}}
+    <section id="steps" class="bg-white py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
-            <div class="overflow-x-auto">
-                <table class="w-full min-w-[36rem] border-y border-rule text-left">
-                    <thead>
-                        <tr class="border-b border-rule text-sm text-slate-600">
-                            <th scope="col" class="py-3 pr-6 font-medium">Step</th>
-                            <th scope="col" class="py-3 pr-6 font-medium">What we do</th>
-                            <th scope="col" class="py-3 font-medium">What we need from you</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-rule">
-                        @foreach($howWeWork as $index => $step)
-                            <tr class="align-baseline">
-                                <th scope="row" class="py-5 pr-6 text-base font-semibold sm:w-1/4">{{ $index + 1 }}. {{ $step['title'] }}</th>
-                                <td class="py-5 pr-6 text-base text-slate-600">{{ $step['what'] }}</td>
-                                <td class="py-5 text-base text-slate-600">{{ $step['needs'] }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
+            <ol class="timeline max-w-5xl">
+                @foreach($howWeWork as $index => $step)
+                    <li @class([
+                        'timeline-step relative grid grid-cols-[3.5rem_1fr] gap-x-5 sm:grid-cols-[5rem_1fr] sm:gap-x-8',
+                        'pb-12 sm:pb-14' => ! $loop->last,
+                    ])>
+                        @unless($loop->last)
+                            {{-- The rule joining this number to the next. --}}
+                            <span class="absolute top-16 bottom-2 left-7 w-px bg-rule sm:top-20 sm:left-10" aria-hidden="true"></span>
+                        @endunless
+                        <span class="text-center font-heading text-5xl leading-none font-semibold text-brand-teal-deep sm:text-6xl">{{ $index + 1 }}</span>
+                        <div class="pt-1.5 sm:pt-2.5">
+                            <h2 class="type-h3">{{ $step['title'] }}</h2>
+                            <dl class="mt-5 grid grid-cols-1 gap-5 border-t border-rule pt-5 md:grid-cols-2 md:gap-10">
+                                <div>
+                                    <dt class="text-sm font-semibold text-slate-600">What we do</dt>
+                                    <dd class="mt-1.5 text-base text-ink">{{ $step['what'] }}</dd>
+                                </div>
+                                <div>
+                                    <dt class="text-sm font-semibold text-slate-600">What we need from you</dt>
+                                    <dd class="mt-1.5 text-base text-ink">{{ $step['needs'] }}</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
         </div>
     </section>
 
-    <x-closing-cta />
+    <x-closing-cta tone="page" />
 </x-layouts.app>
