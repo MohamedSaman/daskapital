@@ -6,7 +6,7 @@
                 <span class="text-xs font-semibold uppercase tracking-[0.2em] text-brand-teal-deep">
                     MySQL Backend &middot; kapital
                 </span>
-                <h1 class="mt-1 font-serif text-3xl font-medium">
+                <h1 class="mt-1 font-heading text-3xl leading-[1.1] font-semibold tracking-tight">
                     Das Kapital Limited control panel
                 </h1>
             </div>
@@ -124,7 +124,7 @@
 
                 <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm lg:col-span-5">
                     @if($this->selectedInquiry)
-                        <h2 class="font-serif text-xl font-medium">Lead Details #{{ $this->selectedInquiry->id }}</h2>
+                        <h2 class="font-heading text-xl leading-[1.1] font-semibold tracking-tight">Lead Details #{{ $this->selectedInquiry->id }}</h2>
                         <dl class="mt-4 space-y-2 text-xs">
                             <div><dt class="font-semibold text-slate-500">Name:</dt><dd>{{ $this->selectedInquiry->full_name }}</dd></div>
                             <div><dt class="font-semibold text-slate-500">Organisation:</dt><dd>{{ $this->selectedInquiry->business_name }}</dd></div>
@@ -187,7 +187,7 @@
             <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm lg:col-span-5">
                     <div class="flex items-center justify-between">
-                        <h2 class="font-serif text-lg font-medium">Published &amp; Draft Insights</h2>
+                        <h2 class="font-heading text-lg leading-[1.1] font-semibold tracking-tight">Published &amp; Draft Insights</h2>
                         <button type="button" wire:click="newPost" class="rounded-lg bg-brand-teal px-3 py-1.5 text-xs font-semibold text-brand-navy hover:brightness-110 cursor-pointer">
                             + New Post
                         </button>
@@ -208,7 +208,7 @@
                 </div>
 
                 <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm lg:col-span-7">
-                    <h2 class="font-serif text-xl font-medium">{{ $editingPostId ? 'Edit Article' : 'Create SEO Insight Article' }}</h2>
+                    <h2 class="font-heading text-xl leading-[1.1] font-semibold tracking-tight">{{ $editingPostId ? 'Edit Article' : 'Create SEO Insight Article' }}</h2>
                     <form wire:submit="savePost" class="mt-4 space-y-3.5 text-xs">
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                             <div>
@@ -283,7 +283,7 @@
             <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <div class="space-y-6 lg:col-span-6">
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
-                        <h2 class="font-serif text-lg font-medium">Services</h2>
+                        <h2 class="font-heading text-lg leading-[1.1] font-semibold tracking-tight">Services</h2>
                         <div class="mt-3 divide-y divide-slate-200">
                             @foreach($this->servicesList as $svc)
                                 <div class="flex items-center justify-between gap-3 py-3 text-xs">
@@ -305,7 +305,7 @@
                     </div>
 
                     <div class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm">
-                        <h2 class="font-serif text-lg font-medium">PNG Industries</h2>
+                        <h2 class="font-heading text-lg leading-[1.1] font-semibold tracking-tight">PNG Industries</h2>
                         <div class="mt-3 divide-y divide-slate-200">
                             @foreach($this->sectorsList as $sec)
                                 <div class="flex items-center justify-between gap-3 py-2.5 text-xs">
@@ -324,7 +324,7 @@
 
                 <div class="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm lg:col-span-6">
                     @if($editingServiceId)
-                        <h2 class="font-serif text-xl font-medium">Edit Service SEO &amp; Copy</h2>
+                        <h2 class="font-heading text-xl leading-[1.1] font-semibold tracking-tight">Edit Service SEO &amp; Copy</h2>
                         <form wire:submit="saveService" class="mt-4 space-y-3.5 text-xs">
                             <div>
                                 <label for="svc-title" class="mb-1 block font-medium">Title</label>
@@ -362,7 +362,7 @@
         {{-- TAB 4: CORPORATE SETTINGS --}}
         @if($activeTab === 'settings')
             <div class="mt-6 max-w-3xl rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm">
-                <h2 class="font-serif text-xl font-medium">Corporate Contact &amp; Profile Settings</h2>
+                <h2 class="font-heading text-xl leading-[1.1] font-semibold tracking-tight">Corporate Contact &amp; Profile Settings</h2>
                 <form wire:submit="saveSettings" class="mt-5 space-y-4 text-xs">
                     <div>
                         <label for="set-address" class="mb-1 block font-medium">Office Address</label>

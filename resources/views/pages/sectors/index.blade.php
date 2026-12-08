@@ -35,7 +35,7 @@
                 <tbody class="divide-y divide-rule">
                     @foreach($sectors as $sector)
                         <tr class="align-baseline">
-                            <th scope="row" class="py-5 pr-6 font-serif text-lg font-medium sm:w-2/5">
+                            <th scope="row" class="py-5 pr-6 font-heading text-lg leading-[1.1] font-semibold tracking-tight sm:w-2/5">
                                 <a href="{{ route('sectors.show', $sector['slug']) }}" class="hover:text-brand-teal-deep">{{ $sector['name'] }}</a>
                             </th>
                             <td class="py-5 text-base text-slate-600">{{ $sector['description'] }}</td>

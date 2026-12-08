@@ -60,7 +60,7 @@ class HomeVisualTest extends TestCase
         preg_match('/<section id="process".*?<\/section>/s', $html, $section);
         $this->assertStringContainsString('lg:grid-cols-5', $section[0]);
         $this->assertStringContainsString('lg:before:h-px lg:before:bg-brand-teal', $section[0]);
-        $this->assertSame(5, preg_match_all('/font-serif text-5xl leading-none font-medium text-brand-teal[^"]*">\d<\/span>/', $section[0]));
+        $this->assertSame(5, preg_match_all('/font-heading text-5xl leading-none font-semibold text-brand-teal[^"]*">\d<\/span>/', $section[0]));
     }
 
     public function test_home_renders_seven_industry_tiles_linking_to_the_industry_pages(): void
@@ -87,7 +87,7 @@ class HomeVisualTest extends TestCase
         preg_match('/<li class="industry-cta hidden lg:block">.*?<\/li>/s', $section[0], $cta);
         $this->assertNotEmpty($cta);
         $this->assertStringContainsString('bg-brand-navy', $cta[0]);
-        $this->assertStringContainsString('<p class="font-serif text-xl leading-snug text-white">Not sure where you fit?</p>', $cta[0]);
+        $this->assertStringContainsString('<p class="font-heading text-xl leading-[1.1] font-semibold tracking-tight text-white">Not sure where you fit?</p>', $cta[0]);
         $this->assertMatchesRegularExpression('/href="[^"]*\/book-assessment"\s+class="[^"]*bg-brand-teal[^"]*text-brand-navy[^"]*"\s*>\s*Book a free assessment\s*</', $cta[0]);
 
         // Below 640px: two per row, 180px tiles.
@@ -207,7 +207,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('<div class="border-b border-card-rule px-4 py-1.5">', $hero);
 
         // Header line, three lines (no "Fuel and transport"), summary, caption underneath.
-        $this->assertStringContainsString('<span class="font-serif text-[15px] font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample', $hero);
+        $this->assertStringContainsString('<span class="font-heading text-[15px] font-semibold tracking-tight text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample', $hero);
         $this->assertSame(3, substr_count($hero, 'class="ledger-status"'));
         preg_match_all('/<tr class="ledger-row[^"]*">\s*<td[^>]*>([^<]+)<\/td>/', $hero, $lines);
         $this->assertSame(['Customer payment', 'Supplier invoice', 'Supplier invoice (duplicate)'], $lines[1]);
@@ -349,6 +349,44 @@ class HomeVisualTest extends TestCase
         $this->assertGreaterThan(0, substr_count($industry, 'class="service-row group grid grid-cols-1 gap-3 px-4 py-6'));
         $this->assertStringContainsString('md:col-span-5 xl:col-span-6 xl:text-[22px]', $industry);
         $this->assertStringContainsString('mt-1 h-6 w-6 shrink-0 text-brand-teal', $industry);
+    }
+
+    public function test_headings_and_logo_use_schibsted_grotesk_600_and_body_stays_instrument_sans(): void
+    {
+        $html = $this->home();
+        $css = file_get_contents(base_path('resources/css/app.css'));
+        $package = json_decode(file_get_contents(base_path('package.json')), true);
+
+        // Newsreader is gone; Schibsted Grotesk 600 is self-hosted; Instrument Sans stays for body text.
+        $this->assertArrayNotHasKey('@fontsource/newsreader', $package['dependencies'] + ($package['devDependencies'] ?? []));
+        $this->assertArrayHasKey('@fontsource/schibsted-grotesk', $package['dependencies']);
+        $this->assertStringNotContainsStringIgnoringCase('newsreader', $css);
+        $this->assertStringContainsString("@import '@fontsource/schibsted-grotesk/600.css';", $css);
+        $this->assertSame(1, substr_count($css, "@import '@fontsource/schibsted-grotesk/"));
+        $this->assertStringContainsString("--font-heading: 'Schibsted Grotesk',", $css);
+        $this->assertStringContainsString("--font-heading--font-feature-settings: 'tnum' 0;", $css);
+        $this->assertStringContainsString("--font-sans: 'Instrument Sans',", $css);
+        $this->assertStringNotContainsString('font-serif', $css);
+
+        // h1 to h3: 600, -0.025em, line-height 1.1 at every size.
+        foreach (['type-h1', 'type-h2', 'type-h3'] as $utility) {
+            preg_match('/@utility '.$utility.' \{.*?\n\}/s', $css, $block);
+            $this->assertStringContainsString('font-family: var(--font-heading);', $block[0], $utility);
+            $this->assertStringContainsString('font-weight: 600;', $block[0], $utility);
+            $this->assertStringContainsString('letter-spacing: -0.025em;', $block[0], $utility);
+            $this->assertSame(1, substr_count($block[0], 'line-height:'), $utility);
+            $this->assertStringContainsString('line-height: 1.1;', $block[0], $utility);
+            // Tabular figures would set . , : at figure width in this face.
+            $this->assertStringContainsString('font-variant-numeric: normal;', $block[0], $utility);
+        }
+
+        // Preload the heading face; no Newsreader file anywhere in the page.
+        $this->assertMatchesRegularExpression('/<link rel="preload" href="[^"]*schibsted-grotesk-latin-600-normal[^"]*\.woff2" as="font" type="font\/woff2" crossorigin>/', $html);
+        $this->assertStringNotContainsStringIgnoringCase('newsreader', $html);
+        $this->assertStringNotContainsString('font-serif', $html);
+
+        // Text logo in Schibsted Grotesk 600.
+        $this->assertStringContainsString('<span class="font-heading text-[22px] font-semibold tracking-tight text-brand-navy sm:text-2xl">Das Kapital</span>', $html);
     }
 
     public function test_reports_section_has_a_summary_card_and_a_six_bar_sample_chart(): void

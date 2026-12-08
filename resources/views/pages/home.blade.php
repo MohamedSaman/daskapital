@@ -111,7 +111,7 @@
                     {{-- Compact card: three lines from 640px; below 640px two (the payment and the flagged duplicate) and no Amount column. --}}
                     <div class="report-card relative mx-4 -mt-10 rounded-xl border border-card-rule bg-white text-ink shadow-card lg:absolute lg:top-[calc(520px+24px)] lg:-left-12 lg:mx-0 lg:mt-0 lg:w-[var(--card-w)] lg:-translate-y-full">
                         <div class="border-b border-card-rule px-4 py-1.5">
-                            <p class="text-sm text-slate-600"><span class="font-serif text-[15px] font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
+                            <p class="text-sm text-slate-600"><span class="font-heading text-[15px] font-semibold tracking-tight text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
                         </div>
 
                         <table class="w-full text-left text-sm">
@@ -200,7 +200,7 @@
             <ol class="relative mt-12 grid grid-cols-1 gap-y-10 lg:grid-cols-5 lg:gap-x-8 lg:before:absolute lg:before:top-6 lg:before:right-[17%] lg:before:left-0 lg:before:h-px lg:before:bg-brand-teal">
                 @foreach($howWeWork as $index => $item)
                     <li class="grid grid-cols-[3.5rem_1fr] gap-x-4 lg:block">
-                        <span class="relative inline-block bg-brand-navy font-serif text-5xl leading-none font-medium text-brand-teal lg:pr-4">{{ $index + 1 }}</span>
+                        <span class="relative inline-block bg-brand-navy font-heading text-5xl leading-none font-semibold text-brand-teal lg:pr-4">{{ $index + 1 }}</span>
                         <div class="lg:mt-6">
                             {{-- Titles wrap only between words: no auto hyphens, and a hyphenated word stays on one line. --}}
                             <h3 class="type-h3 hyphens-none text-white">{!! preg_replace('/(\S+-\S+)/', '<span class="whitespace-nowrap">$1</span>', e($item['title'])) !!}</h3>
@@ -248,7 +248,7 @@
                 {{-- Sample summary as a report card --}}
                 <figure class="border border-rule bg-white">
                     <p class="border-b border-rule px-5 py-3 text-sm text-slate-600">Sample summary</p>
-                    <blockquote class="px-5 py-5 font-serif text-xl leading-relaxed text-ink">
+                    <blockquote class="px-5 py-5 text-xl leading-relaxed text-ink">
                         &ldquo;Sales were steady this month. Cash is up K&nbsp;12,400, mostly because customers paid faster. Freight costs rose on the last two shipments, so check landed costs before the next order.&rdquo;
                     </blockquote>
                     <figcaption class="px-5 pb-4 text-xs text-slate-600">Sample for illustration only.</figcaption>

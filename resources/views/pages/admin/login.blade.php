@@ -9,7 +9,7 @@
                 <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-teal-deep">
                     Das Kapital Limited &middot; Admin
                 </span>
-                <h1 class="mt-2 font-serif text-2xl font-medium text-brand-navy">
+                <h1 class="mt-2 font-heading text-2xl leading-[1.1] font-semibold tracking-tight text-brand-navy">
                     Admin Sign In
                 </h1>
                 <p class="mt-1 text-xs text-slate-600">
