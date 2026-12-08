@@ -415,7 +415,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringNotContainsString('rounded-lg border', $section);
     }
 
-    public function test_services_page_uses_the_grid_and_industry_pages_keep_the_rows(): void
+    public function test_services_page_uses_the_grid_and_industry_pages_list_services_with_icon_squares(): void
     {
         $this->seed(DatabaseSeeder::class);
 
@@ -427,9 +427,8 @@ class HomeVisualTest extends TestCase
         $sector = CorporateProfile::defaultSectors()[0]['slug'];
         $industry = $this->get('/industries/'.$sector)->assertOk()->getContent();
         $this->assertStringNotContainsString('service-grid', $industry);
-        $this->assertGreaterThan(0, substr_count($industry, 'class="service-row group grid grid-cols-1 gap-3 px-4 py-6'));
-        $this->assertStringContainsString('md:col-span-5 xl:col-span-6 xl:text-[22px]', $industry);
-        $this->assertStringContainsString('mt-1 h-6 w-6 shrink-0 text-brand-teal', $industry);
+        $this->assertStringNotContainsString('class="service-row ', $industry);
+        $this->assertStringContainsString('matched-services', $industry);
     }
 
     public function test_headings_and_logo_use_schibsted_grotesk_600_and_body_stays_instrument_sans(): void

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Data\CorporateProfile;
 use App\Models\Post;
+use App\Support\IndustryPhoto;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
 
@@ -74,6 +75,8 @@ class SiteController extends Controller
         return view('pages.sectors.show', [
             'sector' => $sector,
             'services' => $services,
+            'photo' => IndustryPhoto::header($sector),
+            'otherSectors' => array_values(array_filter(CorporateProfile::sectors(), fn ($s) => $s['slug'] !== $sector['slug'])),
         ]);
     }
 

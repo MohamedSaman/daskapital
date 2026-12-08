@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Data\CorporateProfile;
+use App\Support\IndustryPhoto;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
@@ -340,5 +341,48 @@ class InnerPagesTest extends TestCase
         }
         // The home page tiles carry no focus line.
         $this->assertStringNotContainsString('industry-focus', $this->html('/'));
+    }
+
+    // 6. Industry page template
+
+    public function test_every_industry_page_has_its_photo_two_columns_and_other_industries(): void
+    {
+        $sectors = CorporateProfile::sectors();
+        $byKey = array_column(CorporateProfile::services(), null, 'id');
+
+        foreach ($sectors as $sector) {
+            $url = '/industries/'.$sector['slug'];
+            $html = $this->html($url);
+
+            $this->assertSame(['page-header:bg-hero', 'problems-help:bg-white', 'other-industries:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html), $url);
+
+            // Header photo: the same photo the tile uses, else the industry photo.
+            $photo = IndustryPhoto::header($sector);
+            $this->assertNotNull($photo, $url);
+            $header = $this->section($html, 'page-header');
+            $this->assertStringContainsString('page-header-photo', $header, $url);
+            $this->assertStringContainsString($photo['src'], $header, $url);
+            if ($tile = IndustryPhoto::tile($sector)) {
+                $this->assertSame($tile['src'], $photo['src'], "{$url} header and tile agree");
+            }
+
+            preg_match('/<section id="problems-help".*?<\/section>/s', $html, $cols);
+            $this->assertMatchesRegularExpression('/<div class="lg:col-span-5">\s*<h2 class="type-h2">Common problems we fix<\/h2>\s*<ul class="mt-8 divide-y divide-rule border-y border-rule">/', $cols[0], $url);
+            $this->assertSame(count($sector['painPoints']), substr_count($cols[0], '<li class="py-4 text-base text-ink">'), $url);
+            $this->assertMatchesRegularExpression('/<div class="lg:col-span-7">\s*<h2 class="type-h2">How we help<\/h2>/', $cols[0], $url);
+
+            $matched = array_filter(array_map(fn ($key) => $byKey[$key] ?? null, $sector['serviceKeys'] ?? []));
+            $this->assertSame(count($matched), substr_count($cols[0], 'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12'), "{$url} icon squares");
+            foreach ($matched as $service) {
+                $this->assertStringContainsString('href="'.route('services.show', $service['slug']).'"', $cols[0], $url);
+            }
+
+            preg_match('/<section id="other-industries".*?<\/section>/s', $html, $others);
+            $this->assertStringContainsString('<h2 class="type-h2">Industries we work with</h2>', $others[0]);
+            $this->assertStringContainsString('industry-tiles-small sm:grid-cols-3 lg:grid-cols-6', $others[0]);
+            $this->assertSame(count($sectors) - 1, substr_count($others[0], 'industry-tile group relative flex aspect-[4/3]'), $url);
+            $this->assertStringNotContainsString('href="'.route('sectors.show', $sector['slug']).'"', $others[0], "{$url} does not list itself");
+            $this->assertStringNotContainsString('industry-cta', $others[0]);
+        }
     }
 }
