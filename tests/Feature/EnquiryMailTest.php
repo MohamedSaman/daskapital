@@ -116,8 +116,8 @@ class EnquiryMailTest extends TestCase
 
         $html = (new NewConsultationInquiry($inquiry))->render();
 
-        $this->assertMatchesRegularExpression('/<p style="font-size: 14px; font-weight: 600; color: [^;]+; margin: 0 0 8px;">\s*Kapital PNG\s*<\/p>/', $html);
-        $this->assertDoesNotMatchRegularExpression('/letter-spacing[^>]*>\s*Kapital PNG/', $html);
+        $this->assertMatchesRegularExpression('/<p style="font-size: 14px; font-weight: 600; color: [^;]+; margin: 0 0 8px;">\s*Das Kapital Limited\s*<\/p>/', $html);
+        $this->assertDoesNotMatchRegularExpression('/letter-spacing[^>]*>\s*Das Kapital/', $html);
     }
 
     private function submitContactForm(): Testable

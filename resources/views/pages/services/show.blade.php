@@ -2,7 +2,7 @@
     :title="$service['seoTitle']"
     :description="$service['seoDescription']"
     :canonical="route('services.show', $service['slug'])"
-    :ogImage="$service['fallbackImage'] ?: '/images/logo-kapital-png.png'"
+    :ogImage="$service['fallbackImage'] ?: '/images/og-das-kapital.png'"
 >
     @push('structured-data')
         @php
@@ -13,7 +13,7 @@
                 'description' => $service['seoDescription'],
                 'provider' => [
                     '@type' => 'AccountingService',
-                    'name' => \App\Data\CorporateProfile::BRAND_NAME,
+                    'name' => \App\Data\CorporateProfile::ENTITY_NAME,
                     'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
                     'telephone' => \App\Data\CorporateProfile::PHONE,
                     'email' => \App\Data\CorporateProfile::EMAIL,

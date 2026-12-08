@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Bookkeeping and accounting services in PNG | Kapital PNG"
+    title="Bookkeeping and accounting services in PNG | Das Kapital"
     description="Cloud bookkeeping, financial analytics, Xero setup and outsourced finance support for businesses in Papua New Guinea."
     :canonical="route('services.index')"
 >

@@ -43,7 +43,7 @@ class HomeVisualTest extends TestCase
     {
         $html = $this->home();
 
-        foreach (['services' => 'What we do', 'industries' => 'Who we work with', 'why' => 'Why businesses choose Kapital PNG'] as $id => $heading) {
+        foreach (['services' => 'What we do', 'industries' => 'Who we work with', 'why' => 'Why businesses choose Das Kapital Limited'] as $id => $heading) {
             preg_match('/<section id="'.$id.'".*?<\/section>/s', $html, $section);
             $this->assertNotEmpty($section, $id);
             $this->assertStringContainsString('lg:grid-cols-12', $section[0], $id);

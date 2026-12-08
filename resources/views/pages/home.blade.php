@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Cloud bookkeeping and Xero services in PNG | Kapital PNG"
+    title="Cloud bookkeeping and Xero services in PNG | Das Kapital"
     description="Books kept up to date in Xero, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby."
     :canonical="route('home')"
 >
@@ -8,12 +8,12 @@
             $localBusinessSchema = [
                 '@context' => 'https://schema.org',
                 '@type' => ['AccountingService', 'LocalBusiness'],
-                'name' => \App\Data\CorporateProfile::BRAND_NAME,
+                'name' => \App\Data\CorporateProfile::ENTITY_NAME,
                 'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
                 'description' => 'Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.',
                 'url' => route('home'),
-                'logo' => asset('images/logo-kapital-png.png'),
-                'image' => asset('images/logo-kapital-png.png'),
+                'logo' => asset('images/logo-mark-das-kapital.png'),
+                'image' => asset('images/og-das-kapital.png'),
                 'telephone' => \App\Data\CorporateProfile::PHONE,
                 'email' => \App\Data\CorporateProfile::EMAIL,
                 'address' => [
@@ -90,8 +90,7 @@
 
                         <div class="relative border border-rule bg-white">
                             <div class="flex items-center gap-3 border-b border-rule px-3 py-3 sm:px-5">
-                                <img src="{{ asset('images/logo-kapital-png.png') }}" alt="" width="378" height="175" class="-my-3 -ml-3 h-16 w-auto shrink-0" fetchpriority="high">
-                                <p class="text-sm text-slate-600">Kapital PNG &middot; Monthly report &middot; Sample</p>
+                                <p class="text-sm text-slate-600"><span class="font-serif text-base font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
                             </div>
 
                             <table class="w-full text-left text-[1rem]">
@@ -138,7 +137,7 @@
                     {{ $item }}
                 </li>
             @endforeach
-            <li>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Kapital PNG is a Xero partner]') }}</li>
+            <li>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Das Kapital Limited is a Xero partner]') }}</li>
         </ul>
     </div>
 
@@ -292,7 +291,7 @@
     <section id="why" class="bg-white py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
-                <h2 class="type-h2 lg:sticky lg:top-28">Why businesses choose Kapital PNG</h2>
+                <h2 class="type-h2 lg:sticky lg:top-28">Why businesses choose Das Kapital Limited</h2>
             </div>
             <div class="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:col-span-8">
                 @foreach($whyChooseUs as $reason)

@@ -1,5 +1,5 @@
-{{-- Brand logo: Kapital PNG only. --}}
-<span class="flex items-baseline gap-1.5 whitespace-nowrap text-lg font-semibold leading-none tracking-tight select-none sm:text-[21px]">
-    <span class="text-brand-navy">Kapital</span>
-    <span class="text-brand-teal-deep">PNG</span>
+{{-- Temporary text logo until the client supplies a Das Kapital Limited logo. --}}
+<span class="flex flex-col whitespace-nowrap leading-none select-none">
+    <span class="font-serif text-[22px] font-semibold tracking-tight text-brand-navy sm:text-2xl">Das Kapital</span>
+    <span class="mt-1 text-xs text-slate-600">Cloud bookkeeping and AI-aided analytics</span>
 </span>

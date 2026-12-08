@@ -1,8 +1,8 @@
 @props([
-    'title' => 'Kapital PNG',
+    'title' => 'Das Kapital Limited',
     'description' => 'Books kept up to date in Xero, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby.',
     'canonical' => null,
-    'ogImage' => '/images/logo-kapital-png.png',
+    'ogImage' => '/images/og-das-kapital.png',
     'ogType' => 'website',
     'robots' => 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
 ])
@@ -33,7 +33,7 @@
     {{-- Open Graph / Social --}}
     <meta property="og:locale" content="en_PG">
     <meta property="og:type" content="{{ $ogType }}">
-    <meta property="og:site_name" content="{{ \App\Data\CorporateProfile::BRAND_NAME }}">
+    <meta property="og:site_name" content="{{ \App\Data\CorporateProfile::ENTITY_NAME }}">
     <meta property="og:title" content="{{ $title }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ $canonicalUrl }}">
@@ -44,7 +44,7 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $ogImageUrl }}">
 
-    {{-- Temporary favicon (navy square, white K) until the client supplies a square mark. --}}
+    {{-- Temporary favicon (navy square, white D) until the client supplies a square mark. --}}
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
@@ -161,14 +161,14 @@
                 <a href="{{ route('home') }}" class="inline-block">
                     <x-brand-logo />
                 </a>
-                <p>Kapital PNG. Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>
+                <p>Das Kapital Limited, Port Moresby, Papua New Guinea.</p>
                 <p>{{ \App\Data\CorporateProfile::ADDRESS }}.</p>
                 <p>Phone: <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="text-ink underline underline-offset-2">{{ \App\Data\CorporateProfile::PHONE }}</a></p>
                 <p>
                     Email: <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="text-ink underline underline-offset-2">{{ \App\Data\CorporateProfile::EMAIL }}</a>
                     {{ \App\Support\Copy::mark('[To confirm: business email on daskapitalpng.com]') }}
                 </p>
-                <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::BRAND_NAME }}, a trading name of {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
+                <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
             </div>
 
             <nav aria-label="Footer" class="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:col-span-6">

@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="We can't find that page | Kapital PNG"
+    title="We can't find that page | Das Kapital"
     robots="noindex, nofollow"
 >
     <section class="py-20 sm:py-28">

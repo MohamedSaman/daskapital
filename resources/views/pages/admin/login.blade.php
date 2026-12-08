@@ -1,13 +1,13 @@
 <x-layouts.app
-    title="Admin sign in | Kapital PNG"
-    description="Sign in to manage Kapital PNG website leads, insights, services, and SEO settings."
+    title="Admin sign in | Das Kapital"
+    description="Sign in to manage Das Kapital Limited website leads, insights, services, and SEO settings."
     robots="noindex, nofollow"
 >
     <section class="py-20">
         <div class="mx-auto max-w-md px-4">
             <div class="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm sm:p-8">
                 <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-teal-deep">
-                    Kapital PNG &middot; Admin
+                    Das Kapital Limited &middot; Admin
                 </span>
                 <h1 class="mt-2 font-serif text-2xl font-medium text-brand-navy">
                     Admin Sign In

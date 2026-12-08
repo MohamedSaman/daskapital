@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Insights on Xero, GST and bookkeeping | Kapital PNG"
+    title="Insights on Xero, GST and bookkeeping | Das Kapital"
     description="Practical articles on Xero, GST, payroll and cash flow for businesses in Papua New Guinea."
     :canonical="route('insights.index')"
 >

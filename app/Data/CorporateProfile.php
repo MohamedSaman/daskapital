@@ -13,7 +13,10 @@ class CorporateProfile
 {
     public const ENTITY_NAME = 'Das Kapital Limited';
 
-    public const BRAND_NAME = 'Kapital PNG';
+    public const BRAND_NAME = self::ENTITY_NAME;
+
+    /** Short form, only where space is tight: page titles, the text logo, the hero report header. */
+    public const SHORT_NAME = 'Das Kapital';
 
     public const ADDRESS = 'P.O. Box 414, Vision City, Waigani, Port Moresby, Papua New Guinea';
 
@@ -90,7 +93,7 @@ class CorporateProfile
                 'linkLabel' => 'Read about cloud bookkeeping',
                 'tagline' => 'Accurate, up-to-date books kept directly in Xero or your cloud accounting system, so you always know where your business stands. For owners who are behind on their books, or tired of doing them themselves.',
                 'badge' => '',
-                'seoTitle' => 'Cloud bookkeeping in Port Moresby and PNG | Kapital PNG',
+                'seoTitle' => 'Cloud bookkeeping in Port Moresby and PNG | Das Kapital',
                 'seoDescription' => 'Books kept current in Xero on a daily, weekly or monthly cycle, with payroll, GST and reconciliations handled.',
                 'highlights' => [],
                 'deliverables' => [
@@ -133,7 +136,7 @@ class CorporateProfile
                 'linkLabel' => 'Read about financial analytics',
                 'tagline' => 'We use AI tools on your accounting data to produce clear reports, and our team checks and explains them. You get the numbers that matter, and what they mean for your business.',
                 'badge' => '',
-                'seoTitle' => 'Management reports and cash flow forecasts | Kapital PNG',
+                'seoTitle' => 'Management reports and cash flow forecasts | Das Kapital',
                 'seoDescription' => 'Reports, dashboards and cash flow forecasts built on your Xero data, with a plain-language summary every month.',
                 'highlights' => [],
                 'deliverables' => [
@@ -170,7 +173,7 @@ class CorporateProfile
                 'linkLabel' => 'Read about Xero setup',
                 'tagline' => 'End-to-end help moving your business onto Xero or another cloud platform, or getting more out of the system you already use.',
                 'badge' => '',
-                'seoTitle' => 'Xero setup and migration in PNG | Kapital PNG',
+                'seoTitle' => 'Xero setup and migration in PNG | Das Kapital',
                 'seoDescription' => 'Move from spreadsheets or older software onto Xero, with bank feeds, apps and staff training set up for you.',
                 'highlights' => [],
                 'deliverables' => [
@@ -206,7 +209,7 @@ class CorporateProfile
                 'linkLabel' => 'Read about advisory support',
                 'tagline' => 'Practical advice that helps you act on your numbers, and a finance function you can hand over instead of hiring.',
                 'badge' => '',
-                'seoTitle' => 'Outsourced accounting and advisory in PNG | Kapital PNG',
+                'seoTitle' => 'Outsourced accounting and advisory in PNG | Das Kapital',
                 'seoDescription' => 'Budgets, forecasts, performance reviews and an outsourced finance function for growing businesses in PNG.',
                 'highlights' => [],
                 'deliverables' => [
@@ -309,7 +312,7 @@ class CorporateProfile
                 'kpiFocus' => '',
                 'image' => '/images/sectors/retail.webp',
                 'fallbackImage' => '/images/sectors/retail.jpg',
-                'seoTitle' => 'Bookkeeping for retail and trade in PNG | Kapital PNG',
+                'seoTitle' => 'Bookkeeping for retail and trade in PNG | Das Kapital',
                 'painPoints' => [
                     "Cash and EFTPOS takings that don't match what reaches the bank",
                     'Slow-moving stock tying up cash',
@@ -327,7 +330,7 @@ class CorporateProfile
                 'kpiFocus' => '',
                 'image' => '/images/sectors/import-export.webp',
                 'fallbackImage' => '/images/sectors/import-export.jpg',
-                'seoTitle' => 'Bookkeeping for import and export in PNG | Kapital PNG',
+                'seoTitle' => 'Bookkeeping for import and export in PNG | Das Kapital',
                 'painPoints' => [
                     'Exchange-rate swings that hide your real margin',
                     'Freight, customs duty and wharf charges not allocated to the goods',
@@ -345,7 +348,7 @@ class CorporateProfile
                 'kpiFocus' => '',
                 'image' => '/images/sectors/professional.webp',
                 'fallbackImage' => '/images/sectors/professional.jpg',
-                'seoTitle' => 'Bookkeeping for professional firms in PNG | Kapital PNG',
+                'seoTitle' => 'Bookkeeping for professional firms in PNG | Das Kapital',
                 'painPoints' => [
                     'Invoices going out late and clients paying later',
                     "Time records that don't connect to your accounts",
@@ -363,7 +366,7 @@ class CorporateProfile
                 'kpiFocus' => '',
                 'image' => '/images/sectors/hospitality.webp',
                 'fallbackImage' => '/images/sectors/hospitality.jpg',
-                'seoTitle' => 'Bookkeeping for hospitality and tourism in PNG | Kapital PNG',
+                'seoTitle' => 'Bookkeeping for hospitality and tourism in PNG | Das Kapital',
                 'painPoints' => [
                     'Big cash swings between busy and quiet seasons',
                     'Food, drink and casual staff costs creeping up',
@@ -381,7 +384,7 @@ class CorporateProfile
                 'kpiFocus' => '',
                 'image' => '/images/sectors/ngos.webp',
                 'fallbackImage' => '/images/sectors/ngos.jpg',
-                'seoTitle' => 'Bookkeeping for NGOs in PNG | Kapital PNG',
+                'seoTitle' => 'Bookkeeping for NGOs in PNG | Das Kapital',
                 'painPoints' => [
                     'Expenses typed again into a separate spreadsheet for each donor',
                     'The risk of over- or under-spending a restricted budget',
@@ -399,7 +402,7 @@ class CorporateProfile
                 'kpiFocus' => '',
                 'image' => '/images/sectors/agriculture.webp',
                 'fallbackImage' => '/images/sectors/agriculture.jpg',
-                'seoTitle' => 'Bookkeeping for agriculture in PNG | Kapital PNG',
+                'seoTitle' => 'Bookkeeping for agriculture in PNG | Das Kapital',
                 'painPoints' => [
                     'Paying for inputs long before harvest money comes in',
                     'Many small payments to growers and suppliers',
@@ -417,7 +420,7 @@ class CorporateProfile
                 'kpiFocus' => '',
                 'image' => '/images/sectors/startups.webp',
                 'fallbackImage' => '/images/sectors/startups.jpg',
-                'seoTitle' => 'Bookkeeping for start-ups in PNG | Kapital PNG',
+                'seoTitle' => 'Bookkeeping for start-ups in PNG | Das Kapital',
                 'painPoints' => [
                     'Receipts and invoices scattered across spreadsheets and email',
                     'Not knowing monthly spend, profit or tax owed',
@@ -472,7 +475,7 @@ class CorporateProfile
     }
 
     /**
-     * "Why businesses choose Kapital PNG".
+     * "Why businesses choose Das Kapital Limited".
      *
      * @return array<int, array<string, string>>
      */

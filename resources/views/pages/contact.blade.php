@@ -1,6 +1,6 @@
 <x-layouts.app
-    title="Contact us | Kapital PNG"
-    description="Call, WhatsApp or email Kapital PNG in Port Moresby about bookkeeping, Xero and financial reporting."
+    title="Contact us | Das Kapital"
+    description="Call, WhatsApp or email Das Kapital Limited in Port Moresby about bookkeeping, Xero and financial reporting."
     :canonical="route('contact')"
 >
     @push('structured-data')

@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="How we work | Kapital PNG"
+    title="How we work | Das Kapital"
     description="Five steps from your first conversation to books that stay current, with reports and regular check-ins."
     :canonical="route('process')"
 >
@@ -16,7 +16,7 @@
             $howToSchema = [
                 '@context' => 'https://schema.org',
                 '@type' => 'HowTo',
-                'name' => 'How Kapital PNG works with you',
+                'name' => 'How Das Kapital Limited works with you',
                 'step' => array_map(fn ($step, $idx) => [
                     '@type' => 'HowToStep',
                     'position' => $idx + 1,

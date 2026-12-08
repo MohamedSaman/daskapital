@@ -1,6 +1,6 @@
-# Kapital PNG website
+# Das Kapital Limited website
 
-Website and admin panel for Das Kapital Limited (brand Kapital PNG, daskapitalpng.com).
+Website and admin panel for Das Kapital Limited (daskapitalpng.com).
 Laravel 13, Livewire 4, Tailwind 4 and Vite.
 
 ## Local setup
@@ -29,7 +29,7 @@ Work through this on every new server, and check it again before each launch.
 
 Start from the commented production block at the end of `.env.example`.
 
-- [ ] `APP_NAME="Kapital PNG"`
+- [ ] `APP_NAME="Das Kapital Limited"`
 - [ ] `APP_ENV=production`
 - [ ] `APP_DEBUG=false`. Leaving it `true` shows stack traces and environment values to visitors.
 - [ ] `APP_URL=https://daskapitalpng.com`. Canonical tags and the sitemap use this host.

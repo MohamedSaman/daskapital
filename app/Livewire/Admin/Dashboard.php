@@ -14,8 +14,8 @@ use Livewire\Attributes\Layout;
 use Livewire\Component;
 
 #[Layout('components.layouts.app', [
-    'title' => 'Admin | Kapital PNG',
-    'description' => 'Backend management portal for Kapital PNG.',
+    'title' => 'Admin | Das Kapital',
+    'description' => 'Backend management portal for Das Kapital Limited.',
     'robots' => 'noindex, nofollow',
 ])]
 class Dashboard extends Component
@@ -215,7 +215,7 @@ class Dashboard extends Component
                 'category' => $validated['postCategory'],
                 'excerpt' => $validated['postExcerpt'],
                 'body' => $validated['postBody'],
-                'seo_title' => $validated['postSeoTitle'] ?: $validated['postTitle'].' | Kapital PNG',
+                'seo_title' => $validated['postSeoTitle'] ?: $validated['postTitle'].' | '.CorporateProfile::SHORT_NAME,
                 'seo_description' => $validated['postSeoDescription'] ?: Str::limit($validated['postExcerpt'], 155),
                 'read_minutes' => $validated['postReadMinutes'],
                 'is_published' => $validated['postPublished'],

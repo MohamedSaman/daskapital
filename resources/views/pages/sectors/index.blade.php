@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Accounting for PNG industries | Kapital PNG"
+    title="Accounting for PNG industries | Das Kapital"
     description="Bookkeeping and reporting for retail, import and export, hospitality, NGOs, agriculture, professional firms and start-ups in PNG."
     :canonical="route('sectors.index')"
 >

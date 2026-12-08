@@ -1,5 +1,5 @@
 <x-layouts.app
-    title="Book a free assessment | Kapital PNG"
+    title="Book a free assessment | Das Kapital"
     description="Tell us about your business and we'll review where your books stand and what it would take to get them current."
     :canonical="route('book-assessment')"
 >

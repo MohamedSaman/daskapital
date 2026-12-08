@@ -46,10 +46,10 @@ class WebsiteTest extends TestCase
     {
         $html = $this->get('/')->assertOk()->getContent();
 
-        $this->assertStringContainsString('Kapital PNG &middot; Monthly report &middot; Sample', $html);
+        $this->assertStringContainsString('Das Kapital</span> &middot; Monthly report &middot; Sample', $html);
         $this->assertStringContainsString('report-sheet relative mr-3 mb-3 lg:-rotate-1', $html);
         $this->assertStringContainsString('absolute inset-0 translate-x-3 translate-y-3 border border-rule bg-white', $html);
-        $this->assertStringContainsString('images/logo-kapital-png.png', $html);
+        $this->assertStringNotContainsString('logo-kapital-png', $html);
         $this->assertStringContainsString('Supplier invoice (duplicate)', $html);
         $this->assertSame(3, substr_count($html, '>Matched</span>'));
         $this->assertMatchesRegularExpression('/text-variance">Flagged<\/span>/', $html);
@@ -76,50 +76,41 @@ class WebsiteTest extends TestCase
         $this->assertFileDoesNotExist(public_path('images/services/cloud-bookkeeping.jpg'));
     }
 
-    public function test_kapital_png_is_the_only_visible_brand(): void
+    public function test_das_kapital_limited_is_the_only_brand(): void
     {
         $this->seed(DatabaseSeeder::class);
 
         $home = $this->get('/')->assertOk();
-        $home->assertSee('<meta property="og:site_name" content="Kapital PNG">', false)
-            ->assertSee('<meta property="og:image" content="'.asset('images/logo-kapital-png.png').'">', false)
-            ->assertSee('"name": "Kapital PNG"', false)
+        $home->assertSee('<meta property="og:site_name" content="Das Kapital Limited">', false)
+            ->assertSee('<meta property="og:image" content="'.asset('images/og-das-kapital.png').'">', false)
+            ->assertSee('"name": "Das Kapital Limited"', false)
             ->assertSee('"legalName": "Das Kapital Limited"', false)
-            ->assertSee('"logo": "'.asset('images/logo-kapital-png.png').'"', false)
+            ->assertSee('"logo": "'.asset('images/logo-mark-das-kapital.png').'"', false)
             ->assertSee('href="'.asset('favicon.ico').'"', false)
             ->assertSee('href="'.asset('apple-touch-icon.png').'"', false)
-            ->assertDontSee('logo-das-kapital', false)
-            ->assertDontSee('A service of Das Kapital Limited', false);
+            ->assertSee('Cloud bookkeeping and AI-aided analytics</span>', false)
+            ->assertDontSee('trading name', false);
 
-        $this->get('/about')->assertOk()->assertSee('<title>About Kapital PNG</title>', false);
+        $this->assertStringNotContainsString('"name": "Kapital PNG"', $this->get('/insights/xero-cloud-bookkeeping-png-gst-compliance')->getContent());
+        $this->get('/about')->assertOk()->assertSee('<title>About Das Kapital Limited</title>', false);
+        $this->assertFileDoesNotExist(public_path('images/logo-kapital-png.png'));
+        $this->assertFileExists(public_path('images/og-das-kapital.png'));
+        $this->assertFileExists(public_path('images/logo-mark-das-kapital.png'));
 
-        // The legal entity is visible in exactly two places: the footer copyright and the privacy policy "Who we are" line.
-        $copyright = '&copy; '.date('Y').' Kapital PNG, a trading name of Das Kapital Limited';
+        $copyright = '&copy; '.date('Y').' Das Kapital Limited</p>';
 
         foreach (['/', '/services', '/services/advisory-outsourced-support', '/industries', '/industries/agriculture-businesses-png', '/how-we-work', '/about', '/insights', '/insights/xero-cloud-bookkeeping-png-gst-compliance', '/insights/ai-aided-financial-analytics-for-png-business-owners', '/contact', '/book-assessment', '/privacy-policy'] as $url) {
             $html = $this->get($url)->assertOk()->getContent();
-            $this->assertStringNotContainsStringIgnoringCase('das kapital', $this->visibleText($html), $url);
+            $this->assertStringNotContainsStringIgnoringCase('kapital png', $html, $url);
+            $this->assertStringNotContainsString('logo-kapital-png', $html, $url);
             $this->assertStringContainsString($copyright, $html, $url);
 
             if ($url !== '/about') {
-                $this->assertMatchesRegularExpression('/<title>[^<]+\\| Kapital PNG<\\/title>/', $html, "{$url} title");
+                $this->assertMatchesRegularExpression('/<title>[^<]+\\| Das Kapital<\\/title>/', $html, "{$url} title");
             }
         }
 
-        $this->get('/privacy-policy')->assertSee('This website is run by Das Kapital Limited', false);
-    }
-
-    /**
-     * Page text a visitor can see or a crawler shows, with the footer copyright,
-     * the privacy "Who we are" line and JSON-LD removed.
-     */
-    private function visibleText(string $html): string
-    {
-        $html = preg_replace('#<script\b[^>]*>.*?</script>#is', '', $html);
-        $html = str_replace(' a trading name of Das Kapital Limited', '', $html);
-        $html = str_replace('This website is run by Das Kapital Limited', '', $html);
-
-        return $html;
+        $this->get('/privacy-policy')->assertSee('This website is run by Das Kapital Limited', false)->assertDontSee('trading as', false);
     }
 
     public function test_public_pages_are_light_only_with_rules_instead_of_shadows(): void
@@ -187,14 +178,14 @@ class WebsiteTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('<title>Cloud bookkeeping and Xero services in PNG | Kapital PNG</title>', false)
+            ->assertSee('<title>Cloud bookkeeping and Xero services in PNG | Das Kapital</title>', false)
             ->assertSee('Does this sound like your business?')
             ->assertSee('Reports in plain language')
             ->assertSee('Latest insights')
-            ->assertSee('<mark class="to-confirm">[To confirm: Xero partner badge, if Kapital PNG is a Xero partner]</mark>', false)
+            ->assertSee('<mark class="to-confirm">[To confirm: Xero partner badge, if Das Kapital Limited is a Xero partner]</mark>', false)
             ->assertSee('<mark class="to-confirm">[To confirm: business email on daskapitalpng.com]</mark>', false)
             ->assertSee('href="mailto:daskapitalltd@gmail.com"', false)
-            ->assertSee('&copy; '.date('Y').' Kapital PNG, a trading name of Das Kapital Limited', false);
+            ->assertSee('&copy; '.date('Y').' Das Kapital Limited</p>', false);
 
         $this->get('/contact')
             ->assertOk()

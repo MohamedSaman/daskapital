@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>New enquiry | Kapital PNG</title>
+    <title>New enquiry | Das Kapital</title>
 </head>
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 24px;">
     <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px;">
         <p style="font-size: 14px; font-weight: 600; color: {{ config('daskapital.colors.teal_deep') }}; margin: 0 0 8px;">
-            Kapital PNG
+            Das Kapital Limited
         </p>
         <h1 style="font-size: 22px; color: {{ config('daskapital.colors.navy') }}; margin: 0 0 20px;">
             New Consultation Inquiry

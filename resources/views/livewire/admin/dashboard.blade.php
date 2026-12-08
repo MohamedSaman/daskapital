@@ -7,7 +7,7 @@
                     MySQL Backend &middot; kapital
                 </span>
                 <h1 class="mt-1 font-serif text-3xl font-medium">
-                    Kapital PNG control panel
+                    Das Kapital Limited control panel
                 </h1>
             </div>
 

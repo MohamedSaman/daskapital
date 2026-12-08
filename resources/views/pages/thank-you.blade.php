@@ -1,5 +1,5 @@
 <x-layouts.app
-    :title="($fromBooking ? 'Thank you, we\'ve received your request' : 'Thank you, we\'ve received your message').' | Kapital PNG'"
+    :title="($fromBooking ? 'Thank you, we\'ve received your request' : 'Thank you, we\'ve received your message').' | Das Kapital'"
     robots="noindex, nofollow"
 >
     <section class="py-20 sm:py-28">

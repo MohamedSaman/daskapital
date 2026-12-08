@@ -1,5 +1,5 @@
 <x-layouts.app
-    :title="$post->seo_title ?: $post->title.' | Kapital PNG'"
+    :title="$post->seo_title ?: $post->title.' | '.\App\Data\CorporateProfile::SHORT_NAME"
     :description="$post->seo_description ?: $post->excerpt"
     :canonical="route('insights.show', $post->slug)"
     ogType="article"
@@ -15,14 +15,14 @@
                 'dateModified' => $post->updated_at?->toIso8601String(),
                 'author' => [
                     '@type' => 'Organization',
-                    'name' => \App\Data\CorporateProfile::BRAND_NAME,
+                    'name' => \App\Data\CorporateProfile::ENTITY_NAME,
                     'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
                 ],
                 'publisher' => [
                     '@type' => 'Organization',
-                    'name' => \App\Data\CorporateProfile::BRAND_NAME,
+                    'name' => \App\Data\CorporateProfile::ENTITY_NAME,
                     'legalName' => \App\Data\CorporateProfile::ENTITY_NAME,
-                    'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo-kapital-png.png')],
+                    'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo-mark-das-kapital.png')],
                 ],
                 'mainEntityOfPage' => route('insights.show', $post->slug),
             ];
