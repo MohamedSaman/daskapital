@@ -277,7 +277,11 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('<thead role="rowgroup" class="max-md:sr-only">', $section);
         $this->assertStringContainsString('<tr role="row" class="border-b border-rule text-sm">', $section);
         $this->assertMatchesRegularExpression('/<th scope="col" role="columnheader" class="[^"]*text-slate-600">Without us<\/th>/', $section);
-        $this->assertMatchesRegularExpression('/<th scope="col" role="columnheader" class="[^"]*text-brand-teal-deep">With Das Kapital<\/th>/', $section);
+        $this->assertMatchesRegularExpression('/<th scope="col" role="columnheader" class="border-l border-rule [^"]*text-brand-teal-deep">With Das Kapital<\/th>/', $section);
+
+        // No arrows: only the check before each fix.
+        $this->assertStringNotContainsString('comparison-arrow', $section);
+        $this->assertSame(4, substr_count($section, '<svg '));
 
         // Four rows, rules between; each problem is the row header and its fix the cell, in order.
         $this->assertStringContainsString('<tbody role="rowgroup" class="divide-y divide-rule max-md:block">', $section);
@@ -293,13 +297,14 @@ class HomeVisualTest extends TestCase
         ], $pairs);
 
         foreach ($rows as [, $problemClass, , $fixClass, $fix]) {
-            // Problem slate-600; 20px vertical padding from md, two equal columns 16px either side of the divide.
+            // Problem slate-600; 20px vertical padding from md, two equal columns 16px either side of the line.
             $this->assertStringContainsString('font-normal text-slate-600', $problemClass);
             $this->assertStringContainsString('md:py-5 md:pr-4', $problemClass);
             $this->assertStringContainsString('md:py-5 md:pl-4', $fixClass);
 
-            // Arrow: slate-400, centred in the 32px gap, aria-hidden, hidden below md.
-            $this->assertMatchesRegularExpression('/<svg class="comparison-arrow absolute top-\[1\.625rem\] -left-2 hidden h-4 w-4 text-slate-400 md:block"[^>]*aria-hidden="true"/', $fix);
+            // A 1px rule-colour line between the columns, from md only.
+            $this->assertStringContainsString('md:border-l md:border-rule', $fixClass);
+            $this->assertDoesNotMatchRegularExpression('/(^| )border-l( |$)/', $fixClass);
 
             // Fix in navy with a deep-teal check before it.
             $this->assertMatchesRegularExpression('/<span class="flex items-start gap-2 text-brand-navy">\s*<svg class="mt-1 h-5 w-5 shrink-0 text-brand-teal-deep"[^>]*aria-hidden="true"/', $fix);

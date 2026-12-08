@@ -154,8 +154,8 @@
 
     {{-- Problem: heading left and lead right on one row, then each problem paired with its fix.
          A real table: the problem is the row header, the fix its cell, so screen readers read them as pairs.
-         From md two equal columns with 16px either side of the divide: 1fr, a 32px gap with the arrow centred in it (aria-hidden), 1fr. Below md each pair stacks,
-         the header row is visually hidden and the arrows are hidden; the ARIA roles keep the table semantics. --}}
+         From md two equal columns with 16px either side of a 1px rule-colour line between them. Below md each pair stacks,
+         the header row is visually hidden and the line is dropped; the ARIA roles keep the table semantics. --}}
     @php
         $comparison = [
             ['problem' => 'The books are months behind and the receipts keep piling up.', 'fix' => 'Books reconciled every week or month.'],
@@ -180,15 +180,14 @@
                 <thead role="rowgroup" class="max-md:sr-only">
                     <tr role="row" class="border-b border-rule text-sm">
                         <th scope="col" role="columnheader" class="pr-4 pb-3 font-semibold text-slate-600">Without us</th>
-                        <th scope="col" role="columnheader" class="pb-3 pl-4 font-semibold text-brand-teal-deep">With Das Kapital</th>
+                        <th scope="col" role="columnheader" class="border-l border-rule pb-3 pl-4 font-semibold text-brand-teal-deep">With Das Kapital</th>
                     </tr>
                 </thead>
                 <tbody role="rowgroup" class="divide-y divide-rule max-md:block">
                     @foreach($comparison as $row)
                         <tr role="row" class="comparison-row max-md:block max-md:py-5">
                             <th scope="row" role="rowheader" class="block font-normal text-slate-600 md:table-cell md:py-5 md:pr-4 md:align-top">{{ $row['problem'] }}</th>
-                            <td role="cell" class="relative mt-2 block md:mt-0 md:table-cell md:py-5 md:pl-4 md:align-top">
-                                <x-icon name="arrow-right" class="comparison-arrow absolute top-[1.625rem] -left-2 hidden h-4 w-4 text-slate-400 md:block" />
+                            <td role="cell" class="mt-2 block md:mt-0 md:table-cell md:border-l md:border-rule md:py-5 md:pl-4 md:align-top">
                                 <span class="flex items-start gap-2 text-brand-navy">
                                     <x-icon name="check" class="mt-1 h-5 w-5 shrink-0 text-brand-teal-deep" />
                                     <span>{{ $row['fix'] }}</span>
