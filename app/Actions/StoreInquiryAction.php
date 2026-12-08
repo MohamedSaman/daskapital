@@ -25,8 +25,8 @@ class StoreInquiryAction
         $inquiry = Inquiry::create([
             'service_topic' => $data['service_topic'],
             'full_name' => $data['full_name'],
-            'business_name' => $data['business_name'],
-            'email' => $data['email'],
+            'business_name' => ($data['business_name'] ?? null) ?: null,
+            'email' => ($data['email'] ?? null) ?: null,
             'phone' => ($data['phone'] ?? null) ?: null,
             'sector' => $data['sector'] ?? null,
             'books_method' => $data['books_method'] ?? null,

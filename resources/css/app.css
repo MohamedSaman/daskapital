@@ -175,3 +175,12 @@ body {
 [x-cloak] {
     display: none !important;
 }
+
+/* Quick booking popup: dim the page and stop it scrolling behind the dialog. */
+.quick-booking::backdrop {
+    background: rgb(13 45 71 / 0.6);
+}
+
+html:has(.quick-booking[open]) {
+    overflow: hidden;
+}

@@ -24,11 +24,11 @@
             </tr>
             <tr>
                 <td style="padding: 8px 0; font-weight: 600; color: #475569;">Business / Org:</td>
-                <td style="padding: 8px 0;">{{ $inquiry->business_name }}</td>
+                <td style="padding: 8px 0;">{{ $inquiry->business_name ?: 'Not provided' }}</td>
             </tr>
             <tr>
                 <td style="padding: 8px 0; font-weight: 600; color: #475569;">Email:</td>
-                <td style="padding: 8px 0;">{{ $inquiry->email }}</td>
+                <td style="padding: 8px 0;">{{ $inquiry->email ?: 'Not provided' }}</td>
             </tr>
             <tr>
                 <td style="padding: 8px 0; font-weight: 600; color: #475569;">Phone:</td>

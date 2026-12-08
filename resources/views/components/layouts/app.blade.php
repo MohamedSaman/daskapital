@@ -103,7 +103,7 @@
 
             <div class="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
                 <a
-                    href="{{ route('book-assessment') }}"
+                    href="{{ route('book-assessment') }}" data-quick-booking
                     class="hidden h-12 items-center rounded-lg bg-brand-navy px-5 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark sm:inline-flex"
                 >
                     Book a free assessment
@@ -219,7 +219,7 @@
                             <span class="leading-relaxed text-white/80">{{ \App\Data\CorporateProfile::ADDRESS }}</span>
                         </li>
                     </ul>
-                    <a href="{{ route('book-assessment') }}" class="mt-6 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white">
+                    <a href="{{ route('book-assessment') }}" data-quick-booking class="mt-6 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white">
                         Book a free assessment
                     </a>
                 </div>
@@ -242,10 +242,55 @@
             <x-icon name="message-circle" class="h-4 w-4" />
             WhatsApp
         </a>
-        <a href="{{ route('book-assessment') }}" class="flex items-center justify-center bg-brand-navy py-3.5 text-white">
+        <a href="{{ route('book-assessment') }}" data-quick-booking class="flex items-center justify-center bg-brand-navy py-3.5 text-white">
             Book
         </a>
     </nav>
+
+    {{--
+        Quick booking popup. Links marked data-quick-booking open it; they still
+        point at /book-assessment, which loads normally without JavaScript or
+        when opened in a new tab. Not rendered on the booking page itself.
+    --}}
+    @unless(request()->routeIs('book-assessment', 'admin.*'))
+        <dialog
+            id="quick-booking"
+            x-data
+            @click.window="
+                const link = $event.target.closest('a[data-quick-booking]');
+                if (! link || $event.defaultPrevented || $event.button !== 0 || $event.metaKey || $event.ctrlKey || $event.shiftKey || $event.altKey) return;
+                $event.preventDefault();
+                $el.showModal();
+                $nextTick(() => document.getElementById('quick-full-name')?.focus());
+            "
+            @click="if ($event.target === $el) $el.close()"
+            aria-labelledby="quick-booking-title"
+            class="quick-booking m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-rule bg-white p-0 text-ink"
+        >
+            <div class="p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4">
+                    <h2 id="quick-booking-title" class="type-h3">Book a free assessment</h2>
+                    <button
+                        type="button"
+                        @click="$el.closest('dialog').close()"
+                        aria-label="Close"
+                        class="-mt-1 -mr-2 rounded-lg p-2 text-slate-600 hover:text-brand-navy cursor-pointer"
+                    >
+                        <x-icon name="x" class="h-5 w-5" />
+                    </button>
+                </div>
+                <p class="mt-2 text-sm text-slate-600">Leave your name and number and we'll call you back.</p>
+
+                <div class="mt-6">
+                    <livewire:quick-booking />
+                </div>
+
+                <p class="mt-6 border-t border-rule pt-4 text-sm text-slate-600">
+                    Prefer to tell us more first? <a href="{{ route('book-assessment') }}" class="font-semibold text-brand-teal-deep underline underline-offset-2 hover:text-brand-navy">Use the full booking form</a>
+                </p>
+            </div>
+        </dialog>
+    @endunless
 
     @livewireScripts
 </body>

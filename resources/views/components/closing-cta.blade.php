@@ -9,7 +9,7 @@
         @if($text)
             <p class="mt-4 type-lead text-slate-600">{{ $text }}</p>
         @endif
-        <a href="{{ route('book-assessment') }}" @class(['inline-flex h-12 items-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark', 'mt-8' => $heading || $text])>
+        <a href="{{ route('book-assessment') }}" data-quick-booking @class(['inline-flex h-12 items-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark', 'mt-8' => $heading || $text])>
             Book a free assessment
         </a>
         {{ $slot }}

@@ -70,7 +70,7 @@
 
                     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
-                            href="{{ route('book-assessment') }}"
+                            href="{{ route('book-assessment') }}" data-quick-booking
                             class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark lg:w-auto"
                         >
                             Book a free assessment
@@ -345,7 +345,7 @@
             <p class="mt-4 type-lead text-white/80">
                 Book a free assessment. We'll review your current bookkeeping and tell you what it would take to get it current.
             </p>
-            <a href="{{ route('book-assessment') }}" class="mt-8 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white">
+            <a href="{{ route('book-assessment') }}" data-quick-booking class="mt-8 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white">
                 Book a free assessment
             </a>
             <p class="mt-5 text-base text-white/80">

@@ -27,8 +27,9 @@ class NewConsultationInquiry extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Website Consultation Inquiry: '.$this->inquiry->service_topic.' — '.$this->inquiry->business_name,
-            replyTo: [$this->inquiry->email],
+            subject: 'New Website Consultation Inquiry: '.$this->inquiry->service_topic.' — '.($this->inquiry->business_name ?: $this->inquiry->full_name),
+            // The quick booking popup collects no email, so there may be no one to reply to.
+            replyTo: $this->inquiry->email ? [$this->inquiry->email] : [],
         );
     }
 

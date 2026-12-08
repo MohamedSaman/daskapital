@@ -106,8 +106,8 @@
                                 class="flex w-full items-start justify-between gap-3 py-3.5 text-left hover:bg-slate-50 px-2 rounded-lg cursor-pointer"
                             >
                                 <div>
-                                    <div class="text-sm font-semibold">{{ $inq->full_name }} &middot; {{ $inq->business_name }}</div>
-                                    <div class="text-xs text-slate-500">{{ $inq->service_topic }} &middot; {{ $inq->email }}</div>
+                                    <div class="text-sm font-semibold">{{ $inq->full_name }}@if($inq->business_name) &middot; {{ $inq->business_name }}@endif</div>
+                                    <div class="text-xs text-slate-500">{{ $inq->service_topic }} &middot; {{ $inq->email ?: $inq->phone }}</div>
                                 </div>
                                 <div class="text-right">
                                     <span class="inline-block rounded-full bg-brand-teal/15 px-2.5 py-0.5 text-xs font-semibold uppercase text-brand-navy">
@@ -127,8 +127,8 @@
                         <h2 class="font-heading text-xl leading-[1.1] font-semibold tracking-tight">Lead Details #{{ $this->selectedInquiry->id }}</h2>
                         <dl class="mt-4 space-y-2 text-xs">
                             <div><dt class="font-semibold text-slate-500">Name:</dt><dd>{{ $this->selectedInquiry->full_name }}</dd></div>
-                            <div><dt class="font-semibold text-slate-500">Organisation:</dt><dd>{{ $this->selectedInquiry->business_name }}</dd></div>
-                            <div><dt class="font-semibold text-slate-500">Email / Phone:</dt><dd>{{ $this->selectedInquiry->email }} &middot; {{ $this->selectedInquiry->phone ?: 'N/A' }}</dd></div>
+                            <div><dt class="font-semibold text-slate-500">Organisation:</dt><dd>{{ $this->selectedInquiry->business_name ?: 'N/A' }}</dd></div>
+                            <div><dt class="font-semibold text-slate-500">Email / Phone:</dt><dd>{{ $this->selectedInquiry->email ?: 'N/A' }} &middot; {{ $this->selectedInquiry->phone ?: 'N/A' }}</dd></div>
                             @if($this->selectedInquiry->sector)
                                 <div><dt class="font-semibold text-slate-500">Industry:</dt><dd>{{ $this->selectedInquiry->sector }}</dd></div>
                             @endif

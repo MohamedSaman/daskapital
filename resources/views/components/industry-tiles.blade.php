@@ -85,7 +85,7 @@
         <div class="flex aspect-[4/5] flex-col justify-between rounded-lg bg-brand-navy p-3 xl:p-4">
             <p class="font-heading text-xl leading-[1.1] font-semibold tracking-tight text-white">Not sure where you fit?</p>
             <a
-                href="{{ route('book-assessment') }}"
+                href="{{ route('book-assessment') }}" data-quick-booking
                 class="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-teal px-3 py-2 text-center text-base leading-tight font-semibold text-brand-navy transition-colors hover:bg-white"
             >
                 Book a free assessment

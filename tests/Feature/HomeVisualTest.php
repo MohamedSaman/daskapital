@@ -88,7 +88,7 @@ class HomeVisualTest extends TestCase
         $this->assertNotEmpty($cta);
         $this->assertStringContainsString('bg-brand-navy', $cta[0]);
         $this->assertStringContainsString('<p class="font-heading text-xl leading-[1.1] font-semibold tracking-tight text-white">Not sure where you fit?</p>', $cta[0]);
-        $this->assertMatchesRegularExpression('/href="[^"]*\/book-assessment"\s+class="[^"]*bg-brand-teal[^"]*text-brand-navy[^"]*"\s*>\s*Book a free assessment\s*</', $cta[0]);
+        $this->assertMatchesRegularExpression('/href="[^"]*\/book-assessment" data-quick-booking\s+class="[^"]*bg-brand-teal[^"]*text-brand-navy[^"]*"\s*>\s*Book a free assessment\s*</', $cta[0]);
 
         // Below 640px: two per row, 180px tiles.
         $this->assertStringContainsString('<ul class="grid grid-cols-2 gap-4 lg:grid-cols-4">', $section[0]);

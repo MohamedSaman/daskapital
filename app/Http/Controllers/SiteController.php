@@ -74,7 +74,7 @@ class SiteController extends Controller
     public function thankYou(): View
     {
         return view('pages.thank-you', [
-            'fromBooking' => session('enquiry_source') === 'book-assessment',
+            'fromBooking' => in_array(session('enquiry_source'), ['book-assessment', 'quick-booking'], true),
         ]);
     }
 
