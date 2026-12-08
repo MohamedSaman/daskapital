@@ -256,20 +256,56 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('<span class="mt-1 text-xs text-slate-600">Cloud bookkeeping and AI-aided analytics</span>', $footer[0]);
     }
 
-    public function test_problem_section_uses_the_editorial_grid_with_dashed_ruled_rows(): void
+    public function test_problem_section_pairs_each_problem_with_its_fix(): void
     {
         $html = $this->home();
 
         preg_match('/<section id="problem".*?<\/section>/s', $html, $section);
         $section = $section[0];
 
-        $this->assertStringContainsString('lg:grid-cols-12', $section);
-        $this->assertMatchesRegularExpression('/<div class="lg:col-span-4">\s*<h2 class="type-h2 lg:sticky lg:top-28">Does this sound like your business\?<\/h2>/', $section);
-        $this->assertStringContainsString('<div class="lg:col-span-8">', $section);
-        $this->assertStringContainsString('divide-y divide-rule border-y border-rule', $section);
-        $this->assertSame(4, substr_count($section, 'class="problem-row'));
-        $this->assertSame(4, substr_count($section, 'bg-brand-teal" aria-hidden="true"></span>'));
-        $this->assertStringContainsString('<p class="mt-8 type-lead text-brand-navy">', $section);
+        // Top row: H2 left, lead right, one row from lg, bottom-aligned; no closing line, no editorial grid.
+        $this->assertMatchesRegularExpression('/<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">\s*<h2 class="type-h2">Does this sound like your business\?<\/h2>\s*<p class="max-w-xl type-lead text-slate-600">We fix that with books kept current on a cycle that suits you, and reports you can read\.<\/p>/', $section);
+        $this->assertSame(1, substr_count($section, 'We fix that with books kept current'));
+        $this->assertStringNotContainsString('lg:grid-cols-12', $section);
+        $this->assertStringNotContainsString('problem-row', $section);
+
+        // A real table, captioned, with explicit roles so the pairing survives the stacked layout below md.
+        $this->assertStringContainsString('<table role="table" class="comparison mt-10 w-full table-fixed border-collapse text-left text-base max-md:block lg:mt-12">', $section);
+        $this->assertStringContainsString('<caption class="sr-only">Without us and with Das Kapital</caption>', $section);
+
+        // Header row: 14px, slate-600 and deep teal, 1px rule under it; visually hidden below md, still read.
+        $this->assertStringContainsString('<thead role="rowgroup" class="max-md:sr-only">', $section);
+        $this->assertStringContainsString('<tr role="row" class="border-b border-rule text-sm">', $section);
+        $this->assertMatchesRegularExpression('/<th scope="col" role="columnheader" class="[^"]*text-slate-600">Without us<\/th>/', $section);
+        $this->assertMatchesRegularExpression('/<th scope="col" role="columnheader" class="[^"]*text-brand-teal-deep">With Das Kapital<\/th>/', $section);
+
+        // Four rows, rules between; each problem is the row header and its fix the cell, in order.
+        $this->assertStringContainsString('<tbody role="rowgroup" class="divide-y divide-rule max-md:block">', $section);
+        preg_match_all('/<tr role="row" class="comparison-row max-md:block max-md:py-5">\s*<th scope="row" role="rowheader" class="([^"]*)">([^<]+)<\/th>\s*<td role="cell" class="([^"]*)">(.*?)<\/td>\s*<\/tr>/s', $section, $rows, PREG_SET_ORDER);
+        $this->assertCount(4, $rows);
+
+        $pairs = array_map(fn ($row) => [html_entity_decode($row[2], ENT_QUOTES), trim(strip_tags($row[4]))], $rows);
+        $this->assertSame([
+            ['The books are months behind and the receipts keep piling up.', 'Books reconciled every week or month.'],
+            ['You don\'t know your real cash position until the bank statement arrives.', 'Your cash position in Xero, any time.'],
+            ['GST and payroll deadlines turn into a last-minute rush.', 'GST and payroll records ready before the deadline.'],
+            ['You get reports, but no one explains what they mean.', 'A plain-language summary with every report.'],
+        ], $pairs);
+
+        foreach ($rows as [, $problemClass, , $fixClass, $fix]) {
+            // Problem slate-600; 20px vertical padding from md, two equal columns 16px either side of the divide.
+            $this->assertStringContainsString('font-normal text-slate-600', $problemClass);
+            $this->assertStringContainsString('md:py-5 md:pr-4', $problemClass);
+            $this->assertStringContainsString('md:py-5 md:pl-4', $fixClass);
+
+            // Arrow: slate-400, centred in the 32px gap, aria-hidden, hidden below md.
+            $this->assertMatchesRegularExpression('/<svg class="comparison-arrow absolute top-\[1\.625rem\] -left-2 hidden h-4 w-4 text-slate-400 md:block"[^>]*aria-hidden="true"/', $fix);
+
+            // Fix in navy with a deep-teal check before it.
+            $this->assertMatchesRegularExpression('/<span class="flex items-start gap-2 text-brand-navy">\s*<svg class="mt-1 h-5 w-5 shrink-0 text-brand-teal-deep"[^>]*aria-hidden="true"/', $fix);
+        }
+        $this->assertStringContainsString('<colgroup class="max-md:hidden">', $section);
+        $this->assertSame(2, substr_count($section, '<col class="w-1/2">'));
     }
 
     public function test_home_header_and_footer_use_24px_side_padding_on_mobile(): void

@@ -152,30 +152,52 @@
         </div>
     </section>
 
-    {{-- Problem: editorial grid, sticky heading left, ruled rows with a teal dash right --}}
+    {{-- Problem: heading left and lead right on one row, then each problem paired with its fix.
+         A real table: the problem is the row header, the fix its cell, so screen readers read them as pairs.
+         From md two equal columns with 16px either side of the divide: 1fr, a 32px gap with the arrow centred in it (aria-hidden), 1fr. Below md each pair stacks,
+         the header row is visually hidden and the arrows are hidden; the ARIA roles keep the table semantics. --}}
+    @php
+        $comparison = [
+            ['problem' => 'The books are months behind and the receipts keep piling up.', 'fix' => 'Books reconciled every week or month.'],
+            ['problem' => 'You don\'t know your real cash position until the bank statement arrives.', 'fix' => 'Your cash position in Xero, any time.'],
+            ['problem' => 'GST and payroll deadlines turn into a last-minute rush.', 'fix' => 'GST and payroll records ready before the deadline.'],
+            ['problem' => 'You get reports, but no one explains what they mean.', 'fix' => 'A plain-language summary with every report.'],
+        ];
+    @endphp
     <section id="problem" class="bg-white py-16 sm:py-20">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-            <div class="lg:col-span-4">
-                <h2 class="type-h2 lg:sticky lg:top-28">Does this sound like your business?</h2>
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+                <h2 class="type-h2">Does this sound like your business?</h2>
+                <p class="max-w-xl type-lead text-slate-600">We fix that with books kept current on a cycle that suits you, and reports you can read.</p>
             </div>
-            <div class="lg:col-span-8">
-                <ul class="divide-y divide-rule border-y border-rule text-base text-ink">
-                    @foreach([
-                        'The books are months behind and the receipts keep piling up.',
-                        'You don\'t know your real cash position until the bank statement arrives.',
-                        'GST and payroll deadlines turn into a last-minute rush.',
-                        'You get reports, but no one explains what they mean.',
-                    ] as $problem)
-                        <li class="problem-row flex items-baseline gap-4 py-5">
-                            <span class="h-0.5 w-3 shrink-0 translate-y-[-0.3em] bg-brand-teal" aria-hidden="true"></span>
-                            <span>{{ $problem }}</span>
-                        </li>
+
+            <table role="table" class="comparison mt-10 w-full table-fixed border-collapse text-left text-base max-md:block lg:mt-12">
+                <caption class="sr-only">Without us and with Das Kapital</caption>
+                <colgroup class="max-md:hidden">
+                    <col class="w-1/2">
+                    <col class="w-1/2">
+                </colgroup>
+                <thead role="rowgroup" class="max-md:sr-only">
+                    <tr role="row" class="border-b border-rule text-sm">
+                        <th scope="col" role="columnheader" class="pr-4 pb-3 font-semibold text-slate-600">Without us</th>
+                        <th scope="col" role="columnheader" class="pb-3 pl-4 font-semibold text-brand-teal-deep">With Das Kapital</th>
+                    </tr>
+                </thead>
+                <tbody role="rowgroup" class="divide-y divide-rule max-md:block">
+                    @foreach($comparison as $row)
+                        <tr role="row" class="comparison-row max-md:block max-md:py-5">
+                            <th scope="row" role="rowheader" class="block font-normal text-slate-600 md:table-cell md:py-5 md:pr-4 md:align-top">{{ $row['problem'] }}</th>
+                            <td role="cell" class="relative mt-2 block md:mt-0 md:table-cell md:py-5 md:pl-4 md:align-top">
+                                <x-icon name="arrow-right" class="comparison-arrow absolute top-[1.625rem] -left-2 hidden h-4 w-4 text-slate-400 md:block" />
+                                <span class="flex items-start gap-2 text-brand-navy">
+                                    <x-icon name="check" class="mt-1 h-5 w-5 shrink-0 text-brand-teal-deep" />
+                                    <span>{{ $row['fix'] }}</span>
+                                </span>
+                            </td>
+                        </tr>
                     @endforeach
-                </ul>
-                <p class="mt-8 type-lead text-brand-navy">
-                    We fix that with books kept current on a cycle that suits you, and reports you can read.
-                </p>
-            </div>
+                </tbody>
+            </table>
         </div>
     </section>
 
