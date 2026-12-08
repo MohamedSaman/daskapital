@@ -213,6 +213,12 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('hover:bg-page', $section[0]);
         $this->assertStringContainsString('group-hover:translate-x-1', $section[0]);
 
+        // Hover fill and rules share the same edges: no negative margin on the rows.
+        $this->assertSame(4, substr_count($section[0], 'class="service-row group grid grid-cols-1 gap-3 px-4 py-6'));
+        $this->assertStringNotContainsString('-mx-4', $section[0]);
+        // From xl the name column is half the row at 22px, so no name wraps at 1280px.
+        $this->assertSame(4, substr_count($section[0], 'md:col-span-5 xl:col-span-6 xl:text-[22px]'));
+
         $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
         $this->assertMatchesRegularExpression('/trust-item[^>]*>\s*<svg class="h-4 w-4 shrink-0 text-brand-teal"/', $html);
 
