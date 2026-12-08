@@ -244,7 +244,8 @@
 
                         <div>
                             <label for="post-body" class="mb-1 block font-medium">Body</label>
-                            <textarea id="post-body" rows="6" wire:model="postBody" required @error('postBody') aria-invalid="true" aria-describedby="post-body-error" @enderror class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"></textarea>
+                            <textarea id="post-body" rows="6" wire:model="postBody" required aria-describedby="{{ $errors->has('postBody') ? 'post-body-help post-body-error' : 'post-body-help' }}" @error('postBody') aria-invalid="true" @enderror class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"></textarea>
+                            <p id="post-body-help" class="mt-1 text-xs text-slate-600">You can use Markdown: ## for a heading, - for a list, [text](https://link) for a link.</p>
                             @error('postBody') <p id="post-body-error" role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p> @enderror
                         </div>
 

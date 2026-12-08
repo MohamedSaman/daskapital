@@ -5,6 +5,7 @@
     From lg an eighth tile fills the empty slot with a call to book; below lg it is hidden.
     Below 640px the tiles sit two per row, 180px tall.
     withFocus: each industry's focus line sits under its tile (the Industries page).
+    Names never break at a hyphen: each hyphenated word ("not-for-profits", "Start-ups") is kept on one line.
     small: a row of small tiles with no booking tile (Other industries on an industry page):
         two per row below sm, three from sm, six from lg; 4:3 tiles.
 --}}
@@ -49,7 +50,7 @@
                     {{-- The one gradient on the site: navy at the bottom so the name stays legible. --}}
                     <span class="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-brand-navy/90 to-transparent" aria-hidden="true"></span>
                 @endif
-                <span @class(['relative leading-snug font-semibold text-white underline-offset-4 group-hover:underline', 'p-4 text-base' => ! $small, 'p-3 text-sm' => $small])>{{ $tile['name'] }}</span>
+                <span @class(['relative leading-snug font-semibold text-white underline-offset-4 group-hover:underline', 'p-4 text-base' => ! $small, 'p-3 text-sm' => $small])>{!! preg_replace('/(\S+-\S+)/', '<span class="whitespace-nowrap">$1</span>', e($tile['name'])) !!}</span>
             </a>
             @if($withFocus)
                 <p class="industry-focus mt-3 text-sm text-slate-600">{{ $tile['focus'] }}</p>

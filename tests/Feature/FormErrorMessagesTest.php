@@ -56,4 +56,16 @@ class FormErrorMessagesTest extends TestCase
             ->assertSeeHtml('id="set-email-error"')
             ->assertSeeHtml('id="set-phone-error"');
     }
+
+    public function test_admin_post_body_explains_markdown_and_links_the_help_text(): void
+    {
+        Livewire::actingAs(User::factory()->create())
+            ->test(Dashboard::class)
+            ->call('setTab', 'posts')
+            ->call('newPost')
+            ->assertSeeHtml('<p id="post-body-help" class="mt-1 text-xs text-slate-600">You can use Markdown: ## for a heading, - for a list, [text](https://link) for a link.</p>')
+            ->assertSeeHtml('aria-describedby="post-body-help"')
+            ->call('savePost')
+            ->assertSeeHtml('aria-describedby="post-body-help post-body-error"');
+    }
 }

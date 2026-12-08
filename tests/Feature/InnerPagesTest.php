@@ -602,4 +602,31 @@ class InnerPagesTest extends TestCase
         }
         $this->assertStringContainsString('Last updated: 8 December 2026', $this->section($html, 'page-header'));
     }
+
+    // Follow-up
+
+    public function test_industry_tile_names_never_break_at_a_hyphen(): void
+    {
+        foreach (['/', '/industries', '/industries/agriculture-businesses-png'] as $url) {
+            $html = $this->html($url);
+            $this->assertStringContainsString('NGOs and <span class="whitespace-nowrap">not-for-profits</span>', $html, $url);
+            $this->assertStringContainsString('<span class="whitespace-nowrap">Start-ups</span> and growing businesses', $html, $url);
+        }
+    }
+
+    public function test_about_header_shows_the_office_photo(): void
+    {
+        $this->assertFileExists(public_path('images/about/office.webp'));
+        $this->assertFileDoesNotExist(public_path('images/about/office.png'));
+        [$width] = getimagesize(public_path('images/about/office.webp'));
+        $this->assertSame(1200, $width);
+
+        $this->assertStringContainsString('images/about/office.webp', $this->section($this->html('/about'), 'page-header'));
+    }
+
+    public function test_unused_advisory_photo_is_deleted(): void
+    {
+        $this->assertFileDoesNotExist(public_path('images/about-advisory.jpg'));
+        $this->assertFileDoesNotExist(public_path('images/about-advisory.webp'));
+    }
 }
