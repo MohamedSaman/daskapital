@@ -80,7 +80,7 @@
                     </div>
 
                     {{-- Trust row: a teal check per item --}}
-                    <ul class="hero-trust mt-10 flex flex-col gap-x-8 gap-y-2 text-sm text-white/80 lg:flex-row lg:flex-wrap">
+                    <ul class="hero-trust mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80 lg:gap-x-8">
                         @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
                             <li class="trust-item flex items-center gap-2">
                                 <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-teal" />
@@ -200,7 +200,8 @@
                     <li class="grid grid-cols-[3.5rem_1fr] gap-x-4 lg:block">
                         <span class="relative inline-block bg-brand-navy font-serif text-5xl leading-none font-medium text-brand-teal lg:pr-4">{{ $index + 1 }}</span>
                         <div class="lg:mt-6">
-                            <h3 class="type-h3 text-white">{{ $item['title'] }}</h3>
+                            {{-- Titles wrap only between words: no auto hyphens, and a hyphenated word stays on one line. --}}
+                            <h3 class="type-h3 hyphens-none text-white">{!! preg_replace('/(\S+-\S+)/', '<span class="whitespace-nowrap">$1</span>', e($item['title'])) !!}</h3>
                             <p class="mt-2 text-base text-white/80">{{ $item['description'] }}</p>
                         </div>
                     </li>

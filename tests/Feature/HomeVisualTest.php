@@ -139,10 +139,11 @@ class HomeVisualTest extends TestCase
         // Photo right, sheet over it, white caption.
         $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[260px\] w-full object-cover object-\[center_25%\] lg:ml-12 lg:h-\[440px\]/', $hero);
 
-        // Below lg: full-width button, vertical trust list, sheet over the photo's bottom edge, unrotated.
+        // Below lg: full-width button, trust items wrapping inline, sheet over the photo's bottom edge, unrotated.
         $this->assertStringContainsString('h-12 w-full items-center justify-center', $hero);
         $this->assertStringContainsString('lg:w-auto', $hero);
-        $this->assertStringContainsString('hero-trust mt-10 flex flex-col', $hero);
+        $this->assertStringContainsString('hero-trust mt-10 flex flex-wrap', $hero);
+        $this->assertStringNotContainsString('flex-col', $hero);
         $this->assertMatchesRegularExpression('/report-sheet relative mx-4 -mt-16 [^"]*lg:-rotate-\[1\.5deg\]/', $hero);
         $this->assertDoesNotMatchRegularExpression('/report-sheet[^"]* -rotate-/', $hero);
         $this->assertStringContainsString('lg:-rotate-[1.5deg]', $hero);
@@ -201,6 +202,15 @@ class HomeVisualTest extends TestCase
         foreach ($containers[0] as $container) {
             $this->assertMatchesRegularExpression('/ px-6 [^"]*lg:px-8/', $container);
         }
+    }
+
+    public function test_how_we_work_titles_wrap_only_between_words(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<section id="process".*?<\/section>/s', $html, $section);
+        $this->assertSame(5, substr_count($section[0], '<h3 class="type-h3 hyphens-none text-white">'));
+        $this->assertStringContainsString('Advisory <span class="whitespace-nowrap">check-ins</span>', $section[0]);
     }
 
     public function test_reports_section_has_a_summary_card_and_a_six_bar_sample_chart(): void
