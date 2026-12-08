@@ -72,7 +72,7 @@
                     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                             href="{{ route('book-assessment') }}"
-                            class="inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white"
+                            class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white lg:w-auto"
                         >
                             Book a free assessment
                         </a>
@@ -80,7 +80,7 @@
                     </div>
 
                     {{-- Trust row: a teal check per item --}}
-                    <ul class="hero-trust mt-10 flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/80">
+                    <ul class="hero-trust mt-10 flex flex-col gap-x-8 gap-y-2 text-sm text-white/80 lg:flex-row lg:flex-wrap">
                         @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
                             <li class="trust-item flex items-center gap-2">
                                 <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-teal" />
@@ -101,13 +101,13 @@
                             height="{{ $teamPhotoSize[1] }}"
                             fetchpriority="high"
                             decoding="async"
-                            class="hero-photo h-[440px] w-full object-cover object-[center_25%] lg:ml-12 lg:w-[calc(100%-3rem)]"
+                            class="hero-photo h-[260px] w-full object-cover object-[center_25%] lg:ml-12 lg:h-[440px] lg:w-[calc(100%-3rem)]"
                         >
                     @else
-                        <div class="hero-photo h-[440px] w-full bg-brand-navy-dark lg:ml-12 lg:w-[calc(100%-3rem)]" aria-hidden="true"></div>
+                        <div class="hero-photo h-[260px] w-full bg-brand-navy-dark lg:ml-12 lg:h-[440px] lg:w-[calc(100%-3rem)]" aria-hidden="true"></div>
                     @endif
 
-                    <div class="report-sheet relative mr-3 mb-3 -mt-44 text-ink lg:-ml-6 lg:mr-4 lg:-rotate-[1.5deg] xl:ml-0 xl:mr-16">
+                    <div class="report-sheet relative mx-4 -mt-16 mb-3 text-ink lg:-mt-44 lg:-ml-6 lg:mr-4 lg:-rotate-[1.5deg] xl:ml-0 xl:mr-16">
                         {{-- Second sheet: border only, 12px behind. --}}
                         <div class="absolute inset-0 translate-x-3 translate-y-3 border border-rule bg-white" aria-hidden="true"></div>
 

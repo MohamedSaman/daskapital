@@ -137,7 +137,14 @@ class HomeVisualTest extends TestCase
         $this->assertStringNotContainsString('<div class="border-y border-rule bg-white">', $html);
 
         // Photo right, sheet over it, white caption.
-        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[440px\][^"]*object-cover object-\[center_25%\] lg:ml-12/', $hero);
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[260px\] w-full object-cover object-\[center_25%\] lg:ml-12 lg:h-\[440px\]/', $hero);
+
+        // Below lg: full-width button, vertical trust list, sheet over the photo's bottom edge, unrotated.
+        $this->assertStringContainsString('h-12 w-full items-center justify-center', $hero);
+        $this->assertStringContainsString('lg:w-auto', $hero);
+        $this->assertStringContainsString('hero-trust mt-10 flex flex-col', $hero);
+        $this->assertMatchesRegularExpression('/report-sheet relative mx-4 -mt-16 [^"]*lg:-rotate-\[1\.5deg\]/', $hero);
+        $this->assertDoesNotMatchRegularExpression('/report-sheet[^"]* -rotate-/', $hero);
         $this->assertStringContainsString('lg:-rotate-[1.5deg]', $hero);
         $this->assertStringContainsString('<figcaption class="mt-4 text-xs text-white/70">Sample figures for illustration only.</figcaption>', $hero);
     }

@@ -47,7 +47,7 @@ class WebsiteTest extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertStringContainsString('Das Kapital</span> &middot; Monthly report &middot; Sample', $html);
-        $this->assertStringContainsString('report-sheet relative mr-3 mb-3 -mt-44 text-ink lg:-ml-6 lg:mr-4 lg:-rotate-[1.5deg] xl:ml-0 xl:mr-16', $html);
+        $this->assertStringContainsString('report-sheet relative mx-4 -mt-16 mb-3 text-ink lg:-mt-44 lg:-ml-6 lg:mr-4 lg:-rotate-[1.5deg] xl:ml-0 xl:mr-16', $html);
         $this->assertStringContainsString('absolute inset-0 translate-x-3 translate-y-3 border border-rule bg-white', $html);
         $this->assertStringNotContainsString('logo-kapital-png', $html);
         $this->assertStringContainsString('Supplier invoice (duplicate)', $html);
