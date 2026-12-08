@@ -504,4 +504,33 @@ class InnerPagesTest extends TestCase
             }
         }
     }
+
+    // 9. Contact
+
+    public function test_contact_has_details_with_icon_squares_left_and_the_form_card_right(): void
+    {
+        $html = $this->html('/contact');
+        $this->assertSame(['page-header:bg-hero', 'contact-details:bg-white'], $this->sectionOrder($html));
+        $this->assertStringNotContainsString('page-header-photo', $html);
+
+        preg_match('/<section id="contact-details".*?<\/section>/s', $html, $section);
+        $this->assertStringContainsString('lg:grid-cols-12', $section[0]);
+
+        // Details come first in the source, so they stack above the form on mobile.
+        $details = strpos($section[0], '<div class="lg:col-span-5">');
+        $form = strpos($section[0], '<div class="lg:col-span-7">');
+        $this->assertNotFalse($details);
+        $this->assertGreaterThan($details, $form);
+        $this->assertStringContainsString('wire:submit="submit"', substr($section[0], $form));
+        $this->assertStringContainsString('rounded-2xl border border-rule bg-white p-6 sm:p-8', substr($section[0], $form), 'form in a card');
+
+        $this->assertSame(4, substr_count($section[0], 'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12'));
+        foreach (['Phone', 'WhatsApp', 'Email', 'Postal address'] as $label) {
+            $this->assertStringContainsString('<dt class="text-sm text-slate-600">'.$label.'</dt>', $section[0]);
+        }
+        $this->assertStringContainsString('href="'.CorporateProfile::PHONE_URI.'"', $section[0]);
+        $this->assertStringContainsString('href="https://wa.me/67575388212"', $section[0]);
+        $this->assertStringContainsString('href="mailto:daskapitalltd@gmail.com"', $section[0]);
+        $this->assertStringContainsString(e(CorporateProfile::ADDRESS), $section[0]);
+    }
 }

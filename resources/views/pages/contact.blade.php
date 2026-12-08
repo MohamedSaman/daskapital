@@ -23,33 +23,38 @@
         :crumbs="[['label' => 'Contact']]"
     />
 
-    <section class="bg-white py-14 sm:py-20">
-        <div class="mx-auto max-w-7xl px-6 lg:px-8">
-            <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
-                <div class="lg:col-span-5">
-                    <dl class="divide-y divide-rule border-y border-rule text-base">
-                        <div class="grid grid-cols-3 gap-4 py-4">
-                            <dt class="text-slate-600">Phone</dt>
-                            <dd class="col-span-2 text-ink"><a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a></dd>
+    <section id="contact-details" class="bg-white py-14 sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+            {{-- Details first: on the left from lg, above the form on mobile --}}
+            <div class="lg:col-span-5">
+                <dl class="divide-y divide-rule border-y border-rule">
+                    @foreach([
+                        ['phone', 'Phone', \App\Data\CorporateProfile::PHONE, \App\Data\CorporateProfile::PHONE_URI],
+                        ['message-circle', 'WhatsApp', \App\Data\CorporateProfile::PHONE, 'https://wa.me/67575388212'],
+                        ['mail', 'Email', \App\Data\CorporateProfile::EMAIL, 'mailto:'.\App\Data\CorporateProfile::EMAIL],
+                        ['map-pin', 'Postal address', \App\Data\CorporateProfile::ADDRESS, null],
+                    ] as [$icon, $label, $value, $href])
+                        <div class="contact-row flex items-start gap-4 py-5">
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12" aria-hidden="true">
+                                <x-icon :name="$icon" class="h-6 w-6 text-brand-teal-deep" />
+                            </span>
+                            <div class="min-w-0">
+                                <dt class="text-sm text-slate-600">{{ $label }}</dt>
+                                <dd class="mt-1 text-base text-ink">
+                                    @if($href)
+                                        <a href="{{ $href }}" class="break-all font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal-deep">{{ $value }}</a>
+                                    @else
+                                        {{ $value }}
+                                    @endif
+                                </dd>
+                            </div>
                         </div>
-                        <div class="grid grid-cols-3 gap-4 py-4">
-                            <dt class="text-slate-600">WhatsApp</dt>
-                            <dd class="col-span-2 text-ink"><a href="https://wa.me/67575388212" class="font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a></dd>
-                        </div>
-                        <div class="grid grid-cols-3 gap-4 py-4">
-                            <dt class="text-slate-600">Email</dt>
-                            <dd class="col-span-2 text-ink"><a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="break-all font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::EMAIL }}</a></dd>
-                        </div>
-                        <div class="grid grid-cols-3 gap-4 py-4">
-                            <dt class="text-slate-600">Postal address</dt>
-                            <dd class="col-span-2 text-ink">{{ \App\Data\CorporateProfile::ADDRESS }}</dd>
-                        </div>
-                    </dl>
-                </div>
+                    @endforeach
+                </dl>
+            </div>
 
-                <div class="lg:col-span-7">
-                    <livewire:contact-form />
-                </div>
+            <div class="lg:col-span-7">
+                <livewire:contact-form />
             </div>
         </div>
     </section>
