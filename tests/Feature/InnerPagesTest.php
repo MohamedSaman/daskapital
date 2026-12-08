@@ -317,4 +317,28 @@ class InnerPagesTest extends TestCase
             $this->sectionOrder($this->html('/services/ai-financial-analytics'))
         );
     }
+
+    // 5. Industries index
+
+    public function test_industries_index_shows_photo_tiles_with_their_focus_line(): void
+    {
+        $html = $this->html('/industries');
+
+        $this->assertSame(['page-header:bg-hero', 'industries:bg-white', 'closing-cta:bg-page'], $this->sectionOrder($html));
+        $this->assertStringNotContainsString('page-header-photo', $html);
+        $this->assertStringNotContainsString('<table', $html);
+
+        preg_match('/<section id="industries".*?<\/section>/s', $html, $section);
+        $sectors = CorporateProfile::sectors();
+        $this->assertSame(count($sectors), substr_count($section[0], 'industry-tile group relative flex h-[180px]'));
+        foreach ($sectors as $sector) {
+            $this->assertMatchesRegularExpression(
+                '/<a\s+href="'.preg_quote(route('sectors.show', $sector['slug']), '/').'".*?<\/a>\s*<p class="industry-focus mt-3 text-sm text-slate-600">'.preg_quote(e($sector['description']), '/').'<\/p>/s',
+                $section[0],
+                $sector['slug']
+            );
+        }
+        // The home page tiles carry no focus line.
+        $this->assertStringNotContainsString('industry-focus', $this->html('/'));
+    }
 }

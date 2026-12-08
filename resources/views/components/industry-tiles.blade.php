@@ -5,8 +5,9 @@
     retail and professional use their current photo; the other five are a solid navy tile.
     From lg an eighth tile fills the empty slot with a call to book; below lg it is hidden.
     Below 640px the tiles sit two per row, 180px tall.
+    withFocus: each industry's focus line sits under its tile (the Industries page).
 --}}
-@props(['sectors'])
+@props(['sectors', 'withFocus' => false])
 
 @php
     // Current photos kept as the fallback, with alt text describing what they show.
@@ -48,6 +49,7 @@
 
         return [
             'name' => $sector['shortName'] ?? $sector['name'],
+            'focus' => $sector['description'] ?? '',
             'url' => route('sectors.show', $sector['slug']),
             'photo' => $photo,
             'alt' => $alt,
@@ -79,6 +81,9 @@
                 @endif
                 <span class="relative p-4 text-base leading-snug font-semibold text-white underline-offset-4 group-hover:underline">{{ $tile['name'] }}</span>
             </a>
+            @if($withFocus)
+                <p class="industry-focus mt-3 text-sm text-slate-600">{{ $tile['focus'] }}</p>
+            @endif
         </li>
     @endforeach
     <li class="industry-cta hidden lg:block">
