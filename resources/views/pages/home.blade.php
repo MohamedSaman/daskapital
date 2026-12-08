@@ -46,45 +46,68 @@
         <script type="application/ld+json">{!! json_encode($localBusinessSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    {{-- ------------------------------------------------------------------ --}}
-    {{-- HERO SECTION WITH ATMOSPHERIC ARCHITECTURAL BACKGROUND IMAGE       --}}
-    {{-- ------------------------------------------------------------------ --}}
-    <section id="top" class="bg-white pt-12 pb-16 sm:pt-16 sm:pb-20">
-
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-                {{-- Hero Left Copy --}}
-                <div class="lg:col-span-6 xl:col-span-7">
-                    <h1 class="type-h1">
+    {{-- Hero: navy, copy and trust row left, team photo right with the sample report sheet over its lower-left corner. --}}
+    @php
+        $teamPhoto = 'images/home/team.webp';
+        $teamPhotoSize = is_file(public_path($teamPhoto)) ? getimagesize(public_path($teamPhoto)) : false;
+        $ledger = [
+            ['line' => 'Customer payment', 'amount' => '4,200', 'status' => 'Matched'],
+            ['line' => 'Supplier invoice', 'amount' => '2,150', 'status' => 'Matched'],
+            ['line' => 'Fuel and transport', 'amount' => '860', 'status' => 'Matched'],
+            ['line' => 'Supplier invoice (duplicate)', 'amount' => '2,150', 'status' => 'Flagged'],
+        ];
+    @endphp
+    <section id="top" class="bg-brand-navy pt-12 pb-16 text-white sm:pt-16 sm:pb-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+                <div class="lg:col-span-7">
+                    <h1 class="type-h1 text-white">
                         Smarter numbers. Stronger business. Built for Papua New Guinea.
                     </h1>
 
-                    <p class="mt-6 type-lead text-slate-600">
+                    <p class="mt-6 type-lead text-white/85">
                         We keep your books up to date in Xero and explain your numbers in plain language, so you always know where your business stands.
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                             href="{{ route('book-assessment') }}"
-                            class="inline-flex h-12 items-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark"
+                            class="inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white"
                         >
                             Book a free assessment
                         </a>
-                        <a href="{{ route('process') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">See how we work</a>
+                        <a href="{{ route('process') }}" class="text-sm font-semibold text-white underline underline-offset-4 hover:text-brand-teal">See how we work</a>
                     </div>
+
+                    {{-- Trust row: a teal check per item --}}
+                    <ul class="hero-trust mt-10 flex flex-wrap gap-x-8 gap-y-2 text-sm text-white/80">
+                        @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
+                            <li class="trust-item flex items-center gap-2">
+                                <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-teal" />
+                                {{ $item }}
+                            </li>
+                        @endforeach
+                        <li>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Das Kapital Limited is a Xero partner]') }}</li>
+                    </ul>
                 </div>
 
-                {{-- Hero visual: the sample ledger as a printed monthly report. Bank lines resolve one by one on load (CSS only, once, under 2 s); reduced motion shows the finished state. --}}
-                <figure class="lg:col-span-6 xl:col-span-5">
-                    @php
-                        $ledger = [
-                            ['line' => 'Customer payment', 'amount' => '4,200', 'status' => 'Matched'],
-                            ['line' => 'Supplier invoice', 'amount' => '2,150', 'status' => 'Matched'],
-                            ['line' => 'Fuel and transport', 'amount' => '860', 'status' => 'Matched'],
-                            ['line' => 'Supplier invoice (duplicate)', 'amount' => '2,150', 'status' => 'Flagged'],
-                        ];
-                    @endphp
-                    <div class="report-sheet relative mr-3 mb-3 lg:-rotate-1">
+                {{-- Hero visual: team photo, and the sample ledger as a printed monthly report. Bank lines resolve one by one on load (CSS only, once, under 2 s); reduced motion shows the finished state. --}}
+                <figure class="hero-visual lg:col-span-5">
+                    @if($teamPhotoSize)
+                        <img
+                            src="{{ asset($teamPhoto) }}"
+                            alt="Two professionals reviewing financial reports at a table in a bright office"
+                            width="{{ $teamPhotoSize[0] }}"
+                            height="{{ $teamPhotoSize[1] }}"
+                            fetchpriority="high"
+                            decoding="async"
+                            class="hero-photo h-[440px] w-full object-cover object-[center_25%] lg:ml-12 lg:w-[calc(100%-3rem)]"
+                        >
+                    @else
+                        <div class="hero-photo h-[440px] w-full bg-brand-navy-dark lg:ml-12 lg:w-[calc(100%-3rem)]" aria-hidden="true"></div>
+                    @endif
+
+                    <div class="report-sheet relative mr-3 mb-3 -mt-44 text-ink lg:-ml-6 lg:mr-4 lg:-rotate-[1.5deg] xl:ml-0 xl:mr-16">
                         {{-- Second sheet: border only, 12px behind. --}}
                         <div class="absolute inset-0 translate-x-3 translate-y-3 border border-rule bg-white" aria-hidden="true"></div>
 
@@ -122,24 +145,11 @@
                             </p>
                         </div>
                     </div>
-                    <figcaption class="mt-3 text-xs text-slate-600">Sample figures for illustration only.</figcaption>
+                    <figcaption class="mt-4 text-xs text-white/70">Sample figures for illustration only.</figcaption>
                 </figure>
             </div>
         </div>
     </section>
-
-    {{-- Trust row: one line, a teal check per item --}}
-    <div class="border-y border-rule bg-white">
-        <ul class="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-2 px-4 py-4 text-sm text-ink sm:px-6 lg:px-8">
-            @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
-                <li class="trust-item flex items-center gap-2">
-                    <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-teal" />
-                    {{ $item }}
-                </li>
-            @endforeach
-            <li>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Das Kapital Limited is a Xero partner]') }}</li>
-        </ul>
-    </div>
 
     {{-- Problem --}}
     <section id="problem" class="bg-page py-16 sm:py-20">

@@ -19,7 +19,7 @@ class HomeVisualTest extends TestCase
         return $this->get('/')->assertOk()->getContent();
     }
 
-    public function test_home_sections_alternate_white_and_page_white_with_two_navy_bands(): void
+    public function test_home_sections_alternate_white_and_page_white_with_navy_hero_and_bands(): void
     {
         $html = $this->home();
 
@@ -27,7 +27,7 @@ class HomeVisualTest extends TestCase
         $backgrounds = array_column($matches, 2, 1);
 
         $this->assertSame([
-            'top' => 'bg-white',
+            'top' => 'bg-brand-navy',
             'problem' => 'bg-page',
             'services' => 'bg-white',
             'process' => 'bg-brand-navy',
@@ -115,6 +115,31 @@ class HomeVisualTest extends TestCase
         $this->assertSame(3, substr_count($section[0], 'bg-linear-to-t'), 'one gradient per photo tile only');
         $this->assertStringNotContainsString('images/industries/', str_replace('images/industries/agriculture-businesses-png.webp', '', $section[0]));
         $this->assertStringNotContainsString('<ul class="grid grid-cols-1 border-t', $section[0]);
+    }
+
+    public function test_hero_is_navy_with_teal_button_trust_row_and_team_photo(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<section id="top".*?<\/section>/s', $html, $hero);
+        $hero = $hero[0];
+
+        $this->assertStringContainsString('<h1 class="type-h1 text-white">', $hero);
+        $this->assertStringContainsString('type-lead text-white/85', $hero);
+        $this->assertStringContainsString('bg-brand-teal px-6 text-base font-semibold text-brand-navy', $hero);
+        $this->assertMatchesRegularExpression('/text-white underline underline-offset-4[^"]*">See how we work</', $hero);
+
+        // The trust row lives in the hero now; the separate strip is gone.
+        $this->assertStringContainsString('hero-trust', $hero);
+        $this->assertStringContainsString('text-white/80', $hero);
+        $this->assertSame(3, substr_count($hero, 'class="trust-item flex items-center gap-2">'));
+        $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
+        $this->assertStringNotContainsString('<div class="border-y border-rule bg-white">', $html);
+
+        // Photo right, sheet over it, white caption.
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[440px\][^"]*object-cover object-\[center_25%\] lg:ml-12/', $hero);
+        $this->assertStringContainsString('lg:-rotate-[1.5deg]', $hero);
+        $this->assertStringContainsString('<figcaption class="mt-4 text-xs text-white/70">Sample figures for illustration only.</figcaption>', $hero);
     }
 
     public function test_photo_band_shows_the_placeholder_until_the_team_photo_exists(): void
