@@ -151,23 +151,30 @@
         </div>
     </section>
 
-    {{-- Problem --}}
+    {{-- Problem: editorial grid, sticky heading left, ruled rows with a teal dash right --}}
     <section id="problem" class="bg-page py-16 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 class="type-h2">Does this sound like your business?</h2>
-            <ul class="mt-8 max-w-3xl divide-y divide-rule border-y border-rule text-base text-ink">
-                @foreach([
-                    'The books are months behind and the receipts keep piling up.',
-                    'You don\'t know your real cash position until the bank statement arrives.',
-                    'GST and payroll deadlines turn into a last-minute rush.',
-                    'You get reports, but no one explains what they mean.',
-                ] as $problem)
-                    <li class="py-3">{{ $problem }}</li>
-                @endforeach
-            </ul>
-            <p class="mt-6 type-lead text-ink">
-                We fix that with books kept current on a cycle that suits you, and reports you can read.
-            </p>
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+            <div class="lg:col-span-4">
+                <h2 class="type-h2 lg:sticky lg:top-28">Does this sound like your business?</h2>
+            </div>
+            <div class="lg:col-span-8">
+                <ul class="divide-y divide-rule border-y border-rule text-base text-ink">
+                    @foreach([
+                        'The books are months behind and the receipts keep piling up.',
+                        'You don\'t know your real cash position until the bank statement arrives.',
+                        'GST and payroll deadlines turn into a last-minute rush.',
+                        'You get reports, but no one explains what they mean.',
+                    ] as $problem)
+                        <li class="problem-row flex items-baseline gap-4 py-5">
+                            <span class="h-0.5 w-3 shrink-0 translate-y-[-0.3em] bg-brand-teal" aria-hidden="true"></span>
+                            <span>{{ $problem }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+                <p class="mt-8 type-lead text-brand-navy">
+                    We fix that with books kept current on a cycle that suits you, and reports you can read.
+                </p>
+            </div>
         </div>
     </section>
 

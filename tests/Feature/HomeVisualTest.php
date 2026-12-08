@@ -175,6 +175,22 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('<span class="mt-1 text-xs text-slate-600">Cloud bookkeeping and AI-aided analytics</span>', $footer[0]);
     }
 
+    public function test_problem_section_uses_the_editorial_grid_with_dashed_ruled_rows(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<section id="problem".*?<\/section>/s', $html, $section);
+        $section = $section[0];
+
+        $this->assertStringContainsString('lg:grid-cols-12', $section);
+        $this->assertMatchesRegularExpression('/<div class="lg:col-span-4">\s*<h2 class="type-h2 lg:sticky lg:top-28">Does this sound like your business\?<\/h2>/', $section);
+        $this->assertStringContainsString('<div class="lg:col-span-8">', $section);
+        $this->assertStringContainsString('divide-y divide-rule border-y border-rule', $section);
+        $this->assertSame(4, substr_count($section, 'class="problem-row'));
+        $this->assertSame(4, substr_count($section, 'bg-brand-teal" aria-hidden="true"></span>'));
+        $this->assertStringContainsString('<p class="mt-8 type-lead text-brand-navy">', $section);
+    }
+
     public function test_reports_section_has_a_summary_card_and_a_six_bar_sample_chart(): void
     {
         $html = $this->home();
