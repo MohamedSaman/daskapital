@@ -47,12 +47,15 @@ class WebsiteTest extends TestCase
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertStringContainsString('Das Kapital</span> &middot; Monthly report &middot; Sample', $html);
-        $this->assertStringContainsString('report-sheet relative mx-4 -mt-16 mb-3 text-ink lg:-mt-44 lg:-ml-6 lg:mr-4 lg:-rotate-[1.5deg] xl:ml-0 xl:mr-16', $html);
-        $this->assertStringContainsString('absolute inset-0 translate-x-3 translate-y-3 border border-rule bg-white', $html);
+        // One upright card: no tilt, no second sheet behind it.
+        $this->assertSame(1, substr_count($html, 'class="report-card '));
+        $this->assertStringNotContainsString('report-sheet', $html);
+        $this->assertStringNotContainsString('translate-x-3 translate-y-3', $html);
+        $this->assertDoesNotMatchRegularExpression('/\brotate-/', $html);
         $this->assertStringNotContainsString('logo-kapital-png', $html);
         $this->assertStringContainsString('Supplier invoice (duplicate)', $html);
         $this->assertSame(3, substr_count($html, '>Matched</span>'));
-        $this->assertMatchesRegularExpression('/text-variance">Flagged<\/span>/', $html);
+        $this->assertMatchesRegularExpression('/status-pill [^"]*bg-flag-bg text-flag">Flagged<\/span>/', $html);
         $this->assertStringContainsString('Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.', $html);
         $this->assertStringContainsString('Sample figures for illustration only.', $html);
         $this->assertStringNotContainsString('hero-dashboard', $html);
@@ -113,7 +116,7 @@ class WebsiteTest extends TestCase
         $this->get('/privacy-policy')->assertSee('This website is run by Das Kapital Limited', false)->assertDontSee('trading as', false);
     }
 
-    public function test_public_pages_are_light_only_with_rules_instead_of_shadows(): void
+    public function test_public_pages_are_light_only_with_rules_and_one_shadow(): void
     {
         $this->seed(DatabaseSeeder::class);
 
@@ -121,7 +124,9 @@ class WebsiteTest extends TestCase
             $html = $this->get($url)->assertOk()->getContent();
 
             $this->assertDoesNotMatchRegularExpression('/[\s"\']dark:/', $html, "{$url} has a dark: class");
-            $this->assertDoesNotMatchRegularExpression('/\bshadow-(sm|md|lg|xl|2xl)\b/', $html, "{$url} has a soft shadow");
+            // The hero report card is the only shadow on the site.
+            $this->assertDoesNotMatchRegularExpression('/\bshadow-(?!card\b)[a-z0-9\[]/', $html, "{$url} has a shadow other than the hero card");
+            $this->assertSame($url === '/' ? 1 : 0, preg_match_all('/\bshadow-card\b/', $html), "{$url} shadow-card count");
             $this->assertDoesNotMatchRegularExpression('/class="[^"]*\buppercase\b/', $html, "{$url} has an all-caps label");
             $this->assertStringContainsString('<meta name="color-scheme" content="light">', $html);
         }

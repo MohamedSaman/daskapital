@@ -31,6 +31,13 @@
     --color-variance: #B42318; /* flagged variances; 6.6:1 on white */
     --color-ink: #0F2233; /* body text */
     --color-page: #F6F9FA; /* page white: alternate section background */
+    --color-hero: #F4F8F9; /* home hero background */
+    --color-card-rule: #DDE5EA; /* border of the hero report card */
+    --color-flag: #A8361F; /* "Flagged" pill text; 5.4:1 on flag-bg */
+    --color-flag-bg: #FBE6E2; /* "Flagged" pill fill */
+
+    /* The only shadow on the site: the hero report card. */
+    --shadow-card: 0 12px 32px rgba(18, 59, 92, 0.12);
 
     /* Type scale. Nothing below 13px; body 16px on mobile, 17px from lg. */
     --text-xs: 0.8125rem;

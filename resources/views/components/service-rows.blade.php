@@ -3,7 +3,8 @@
     rows (default): ruled rows, icon and name, one line, link. Hover: page-white row, link shifts 4px.
         The hover fill and the rules share the same edges; from xl the name column is half the row so no name wraps.
     grid: one column below lg, 2 x 2 from lg, with 1px rules only between blocks (no card boxes).
-        Each block: tinted icon square, name, description, link; 32px padding; hover fills the whole block page-white.
+        Each block: tinted icon square, name, description, link; 32px padding; hover fills the whole block white
+        (both uses sit on a page-white background).
 --}}
 @props(['services', 'level' => 'h3', 'variant' => 'rows'])
 
@@ -11,7 +12,7 @@
     <ul class="service-grid grid grid-cols-1 lg:grid-cols-2">
         @foreach($services as $service)
             <li @class([
-                'service-block group border-rule p-8 transition-colors hover:bg-page',
+                'service-block group border-rule p-8 transition-colors hover:bg-white',
                 'border-t' => ! $loop->first,
                 'lg:border-t-0' => $loop->index === 1,
                 'lg:border-r' => $loop->index % 2 === 0,

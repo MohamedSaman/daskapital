@@ -19,7 +19,7 @@ class HomeVisualTest extends TestCase
         return $this->get('/')->assertOk()->getContent();
     }
 
-    public function test_home_sections_alternate_white_and_page_white_with_navy_hero_and_bands(): void
+    public function test_home_sections_alternate_with_a_light_hero_and_two_navy_bands(): void
     {
         $html = $this->home();
 
@@ -27,9 +27,9 @@ class HomeVisualTest extends TestCase
         $backgrounds = array_column($matches, 2, 1);
 
         $this->assertSame([
-            'top' => 'bg-brand-navy',
-            'problem' => 'bg-page',
-            'services' => 'bg-white',
+            'top' => 'bg-hero',
+            'problem' => 'bg-white',
+            'services' => 'bg-page',
             'process' => 'bg-brand-navy',
             'industries' => 'bg-white',
             'reports' => 'bg-page',
@@ -135,37 +135,81 @@ class HomeVisualTest extends TestCase
         $this->assertStringNotContainsString('<ul class="grid grid-cols-1 border-t', $section[0]);
     }
 
-    public function test_hero_is_navy_with_teal_button_trust_row_and_team_photo(): void
+    public function test_light_hero_with_navy_button_teal_link_trust_row_and_team_photo(): void
     {
         $html = $this->home();
 
         preg_match('/<section id="top".*?<\/section>/s', $html, $hero);
         $hero = $hero[0];
 
-        $this->assertStringContainsString('<h1 class="type-h1 text-white">', $hero);
-        $this->assertStringContainsString('type-lead text-white/85', $hero);
-        $this->assertStringContainsString('bg-brand-teal px-6 text-base font-semibold text-brand-navy', $hero);
-        $this->assertMatchesRegularExpression('/text-white underline underline-offset-4[^"]*">See how we work</', $hero);
+        // Pale tint, no navy or white-on-navy styles left in the hero.
+        $this->assertStringStartsWith('<section id="top" class="bg-hero ', $hero);
+        $this->assertStringNotContainsString('text-white/', $hero);
+        $this->assertStringNotContainsString('text-brand-teal"', $hero);
+        $this->assertStringContainsString('--color-hero: #F4F8F9;', file_get_contents(base_path('resources/css/app.css')));
 
-        // The trust row lives in the hero now; the separate strip is gone.
-        $this->assertStringContainsString('hero-trust', $hero);
-        $this->assertStringContainsString('text-white/80', $hero);
-        $this->assertSame(3, substr_count($hero, 'class="trust-item flex items-center gap-2">'));
-        $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
-        $this->assertStringNotContainsString('<div class="border-y border-rule bg-white">', $html);
+        // Text: navy H1 at 56px from lg (40px type-h1 below), slate-700 lead at 34rem.
+        $this->assertStringContainsString('<h1 class="type-h1 text-brand-navy lg:text-[3.5rem]">', $hero);
+        $this->assertStringContainsString('<p class="mt-6 max-w-[34rem] type-lead text-slate-700">', $hero);
 
-        // Photo right, sheet over it, white caption.
-        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[260px\] w-full object-cover object-\[center_25%\] lg:ml-12 lg:h-\[440px\]/', $hero);
-
-        // Below lg: full-width button, trust items wrapping inline, sheet over the photo's bottom edge, unrotated.
+        // Navy button with white text, deep-teal underlined link.
+        $this->assertStringContainsString('rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark lg:w-auto', $hero);
         $this->assertStringContainsString('h-12 w-full items-center justify-center', $hero);
-        $this->assertStringContainsString('lg:w-auto', $hero);
-        $this->assertStringContainsString('hero-trust mt-10 flex flex-wrap', $hero);
-        $this->assertStringNotContainsString('flex-col', $hero);
-        $this->assertMatchesRegularExpression('/report-sheet relative mx-4 -mt-16 [^"]*lg:-rotate-\[1\.5deg\]/', $hero);
-        $this->assertDoesNotMatchRegularExpression('/report-sheet[^"]* -rotate-/', $hero);
-        $this->assertStringContainsString('lg:-rotate-[1.5deg]', $hero);
-        $this->assertStringContainsString('<figcaption class="mt-4 text-xs text-white/70">Sample figures for illustration only.</figcaption>', $hero);
+        $this->assertMatchesRegularExpression('/class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4[^"]*">See how we work</', $hero);
+
+        // Trust row in slate-700 with deep-teal checks, directly under the buttons; the marker on its own line.
+        $this->assertStringContainsString('hero-trust mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700', $hero);
+        $this->assertSame(3, substr_count($hero, '<svg class="h-4 w-4 shrink-0 text-brand-teal-deep"'));
+        $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
+        $this->assertMatchesRegularExpression('/<li class="basis-full"><mark class="to-confirm">\[To confirm: Xero partner badge/', $hero);
+
+        // Photo: 280px below lg, 520px from lg, rounded 16px, cover at center 25%; the column starts at the top.
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[280px\] w-full rounded-2xl object-cover object-\[center_25%\] lg:h-\[520px\]"/', $hero);
+        $this->assertStringContainsString('lg:grid-cols-[45fr_55fr]', $hero);
+        $this->assertStringContainsString('<div class="lg:self-center">', $hero);
+        $this->assertStringContainsString('hero-visual relative lg:self-start', $hero);
+    }
+
+    public function test_hero_report_card_is_one_upright_card_with_status_pills(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<section id="top".*?<\/section>/s', $html, $hero);
+        $hero = $hero[0];
+
+        preg_match('/<div class="(report-card [^"]*)"/', $hero, $card);
+        $classes = explode(' ', $card[1]);
+
+        // White, 1px #DDE5EA border, rounded 12px, the one soft shadow.
+        foreach (['bg-white', 'border', 'border-card-rule', 'rounded-xl', 'shadow-card'] as $class) {
+            $this->assertContains($class, $classes);
+        }
+        $css = file_get_contents(base_path('resources/css/app.css'));
+        $this->assertStringContainsString('--color-card-rule: #DDE5EA;', $css);
+        $this->assertStringContainsString('--shadow-card: 0 12px 32px rgba(18, 59, 92, 0.12);', $css);
+
+        // Below lg: over the photo's bottom edge by 40px, 16px in from each side, upright.
+        foreach (['relative', 'mx-4', '-mt-10'] as $class) {
+            $this->assertContains($class, $classes);
+        }
+        // From lg: bottom 24px below the 520px photo, hanging left by the 48px column gap only.
+        foreach (['lg:absolute', 'lg:top-[calc(520px+24px)]', 'lg:-translate-y-full', 'lg:-left-12', 'lg:w-[var(--card-w)]'] as $class) {
+            $this->assertContains($class, $classes);
+        }
+        $this->assertStringContainsString('lg:gap-x-12', $hero);
+        $this->assertDoesNotMatchRegularExpression('/\brotate-/', $hero);
+
+        // Header line, four lines, summary, caption underneath.
+        $this->assertStringContainsString('<span class="font-serif text-base font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample', $hero);
+        $this->assertSame(4, substr_count($hero, 'class="ledger-status"'));
+        $this->assertStringContainsString('ledger-summary', $hero);
+        $this->assertMatchesRegularExpression('/<\/div>\s*<figcaption class="[^"]*">Sample figures for illustration only\.<\/figcaption>\s*<\/figure>/', $hero);
+
+        // Status pills: Matched deep teal on teal at 8% (4.53:1; 10% gives 4.46:1), Flagged #A8361F on #FBE6E2.
+        $this->assertSame(3, substr_count($hero, 'status-pill inline-flex rounded-full px-2.5 py-0.5 text-sm font-semibold bg-brand-teal/8 text-brand-teal-deep">Matched</span>'));
+        $this->assertSame(1, substr_count($hero, 'status-pill inline-flex rounded-full px-2.5 py-0.5 text-sm font-semibold bg-flag-bg text-flag">Flagged</span>'));
+        $this->assertStringContainsString('--color-flag: #A8361F;', $css);
+        $this->assertStringContainsString('--color-flag-bg: #FBE6E2;', $css);
     }
 
     public function test_photo_band_is_gone_and_the_team_photo_is_only_in_the_hero(): void
@@ -254,7 +298,7 @@ class HomeVisualTest extends TestCase
         foreach ($classes as $i => $class) {
             $this->assertContains('border-rule', $class);
             $this->assertContains('p-8', $class);
-            $this->assertContains('hover:bg-page', $class);
+            $this->assertContains('hover:bg-white', $class);
             $this->assertSame($i > 0, in_array('border-t', $class, true), "block $i top rule");
             $this->assertSame($i === 1, in_array('lg:border-t-0', $class, true), "block $i top rule from lg");
             $this->assertSame($i % 2 === 0, in_array('lg:border-r', $class, true), "block $i column rule");
@@ -312,7 +356,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('group-hover:translate-x-1', $section[0]);
 
         $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
-        $this->assertMatchesRegularExpression('/trust-item[^>]*>\s*<svg class="h-4 w-4 shrink-0 text-brand-teal"/', $html);
+        $this->assertMatchesRegularExpression('/trust-item[^>]*>\s*<svg class="h-4 w-4 shrink-0 text-brand-teal-deep"/', $html);
 
         preg_match_all('/<a[^>]+href="[^"]*book-assessment"[^>]*class="([^"]*rounded-lg[^"]*)"|<a\s+href="[^"]*book-assessment"\s+class="([^"]*rounded-lg[^"]*)"/', $html, $buttons);
         $classes = array_filter(array_merge($buttons[1], $buttons[2]));

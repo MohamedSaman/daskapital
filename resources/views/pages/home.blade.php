@@ -46,7 +46,7 @@
         <script type="application/ld+json">{!! json_encode($localBusinessSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    {{-- Hero: navy, copy and trust row left, team photo right with the sample report sheet over its lower-left corner. --}}
+    {{-- Hero: pale tint, copy and trust row left (vertically centred), team photo right from the top, one upright report card over the photo's lower-left corner. --}}
     @php
         $teamPhoto = 'images/home/team.webp';
         $teamPhotoSize = is_file(public_path($teamPhoto)) ? getimagesize(public_path($teamPhoto)) : false;
@@ -57,42 +57,44 @@
             ['line' => 'Supplier invoice (duplicate)', 'amount' => '2,150', 'status' => 'Flagged'],
         ];
     @endphp
-    <section id="top" class="bg-brand-navy pt-12 pb-16 text-white sm:pt-16 sm:pb-20">
+    <section id="top" class="bg-hero pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
-            <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-                <div class="lg:col-span-7">
-                    <h1 class="type-h1 text-white">
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-[45fr_55fr] lg:gap-x-12">
+                <div class="lg:self-center">
+                    <h1 class="type-h1 text-brand-navy lg:text-[3.5rem]">
                         Smarter numbers. Stronger business. Built for Papua New Guinea.
                     </h1>
 
-                    <p class="mt-6 type-lead text-white/85">
+                    <p class="mt-6 max-w-[34rem] type-lead text-slate-700">
                         We keep your books up to date in Xero and explain your numbers in plain language, so you always know where your business stands.
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                             href="{{ route('book-assessment') }}"
-                            class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white lg:w-auto"
+                            class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark lg:w-auto"
                         >
                             Book a free assessment
                         </a>
-                        <a href="{{ route('process') }}" class="text-sm font-semibold text-white underline underline-offset-4 hover:text-brand-teal">See how we work</a>
+                        <a href="{{ route('process') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">See how we work</a>
                     </div>
 
-                    {{-- Trust row: a teal check per item --}}
-                    <ul class="hero-trust mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80 lg:gap-x-8">
+                    {{-- Trust row: a deep-teal check per item, directly under the buttons; the marker on its own line --}}
+                    <ul class="hero-trust mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700 lg:gap-x-8">
                         @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
                             <li class="trust-item flex items-center gap-2">
-                                <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-teal" />
+                                <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-teal-deep" />
                                 {{ $item }}
                             </li>
                         @endforeach
-                        <li>{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Das Kapital Limited is a Xero partner]') }}</li>
+                        <li class="basis-full">{{ \App\Support\Copy::mark('[To confirm: Xero partner badge, if Das Kapital Limited is a Xero partner]') }}</li>
                     </ul>
                 </div>
 
-                {{-- Hero visual: team photo, and the sample ledger as a printed monthly report. Bank lines resolve one by one on load (CSS only, once, under 2 s); reduced motion shows the finished state. --}}
-                <figure class="hero-visual lg:col-span-5">
+                {{-- Hero visual. Bank lines resolve one by one on load (CSS only, once, under 2 s); reduced motion shows the finished state.
+                     From lg the card is --card-w wide and hangs left of the photo by the 48px column gap only, so it never covers the copy;
+                     its bottom sits 24px below the photo's. --}}
+                <figure class="hero-visual relative lg:self-start lg:[--card-w:min(26rem,85%)]">
                     @if($teamPhotoSize)
                         <img
                             src="{{ asset($teamPhoto) }}"
@@ -101,58 +103,57 @@
                             height="{{ $teamPhotoSize[1] }}"
                             fetchpriority="high"
                             decoding="async"
-                            class="hero-photo h-[260px] w-full object-cover object-[center_25%] lg:ml-12 lg:h-[440px] lg:w-[calc(100%-3rem)]"
+                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-[center_25%] lg:h-[520px]"
                         >
                     @else
-                        <div class="hero-photo h-[260px] w-full bg-brand-navy-dark lg:ml-12 lg:h-[440px] lg:w-[calc(100%-3rem)]" aria-hidden="true"></div>
+                        <div class="hero-photo h-[280px] w-full rounded-2xl bg-page lg:h-[520px]" aria-hidden="true"></div>
                     @endif
 
-                    <div class="report-sheet relative mx-4 -mt-16 mb-3 text-ink lg:-mt-44 lg:-ml-6 lg:mr-4 lg:-rotate-[1.5deg] xl:ml-0 xl:mr-16">
-                        {{-- Second sheet: border only, 12px behind. --}}
-                        <div class="absolute inset-0 translate-x-3 translate-y-3 border border-rule bg-white" aria-hidden="true"></div>
-
-                        <div class="relative border border-rule bg-white">
-                            <div class="flex items-center gap-3 border-b border-rule px-3 py-3 sm:px-5">
-                                <p class="text-sm text-slate-600"><span class="font-serif text-base font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
-                            </div>
-
-                            <table class="w-full text-left text-[1rem]">
-                                <thead>
-                                    <tr class="border-b border-rule text-slate-600">
-                                        <th scope="col" class="px-3 py-2.5 sm:px-5 font-medium">Bank line</th>
-                                        <th scope="col" class="px-3 py-2.5 sm:px-5 text-right font-medium">Amount</th>
-                                        <th scope="col" class="px-3 py-2.5 sm:px-5 text-right font-medium">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-rule">
-                                    @foreach($ledger as $i => $row)
-                                        <tr>
-                                            <td class="px-3 py-3 sm:px-5 text-ink">{{ $row['line'] }}</td>
-                                            <td class="px-3 py-3 sm:px-5 text-right whitespace-nowrap text-ink">K&nbsp;{{ $row['amount'] }}</td>
-                                            <td class="px-3 py-3 sm:px-5 text-right">
-                                                <span class="ledger-status" style="--ledger-delay: {{ 0.3 * ($i + 1) }}s">
-                                                    <span class="ledger-pending text-slate-600" aria-hidden="true">&hellip;</span>
-                                                    <span @class(['ledger-final font-semibold', 'text-brand-teal-deep' => $row['status'] === 'Matched', 'text-variance' => $row['status'] === 'Flagged'])>{{ $row['status'] }}</span>
-                                                </span>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-
-                            <p class="ledger-summary border-t border-rule px-5 py-4 text-[1rem] font-medium text-ink" style="--ledger-delay: 1.5s">
-                                Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.
-                            </p>
+                    <div class="report-card relative mx-4 -mt-10 rounded-xl border border-card-rule bg-white text-ink shadow-card lg:absolute lg:top-[calc(520px+24px)] lg:-left-12 lg:mx-0 lg:mt-0 lg:w-[var(--card-w)] lg:-translate-y-full">
+                        <div class="border-b border-card-rule px-4 py-3 sm:px-5">
+                            <p class="text-sm text-slate-600"><span class="font-serif text-base font-semibold text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
                         </div>
+
+                        <table class="w-full text-left text-[1rem]">
+                            <thead>
+                                <tr class="border-b border-card-rule text-slate-600">
+                                    <th scope="col" class="px-4 py-2.5 sm:px-5 font-medium">Bank line</th>
+                                    <th scope="col" class="px-2 py-2.5 text-right font-medium">Amount</th>
+                                    <th scope="col" class="px-4 py-2.5 sm:px-5 text-right font-medium">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-card-rule">
+                                @foreach($ledger as $i => $row)
+                                    <tr>
+                                        <td class="px-4 py-3 sm:px-5 text-ink">{{ $row['line'] }}</td>
+                                        <td class="px-2 py-3 text-right whitespace-nowrap text-ink">K&nbsp;{{ $row['amount'] }}</td>
+                                        <td class="px-4 py-3 sm:px-5 text-right">
+                                            <span class="ledger-status" style="--ledger-delay: {{ 0.3 * ($i + 1) }}s">
+                                                <span class="ledger-pending justify-self-end text-slate-600" aria-hidden="true">&hellip;</span>
+                                                <span @class([
+                                                    'ledger-final status-pill inline-flex rounded-full px-2.5 py-0.5 text-sm font-semibold',
+                                                    'bg-brand-teal/8 text-brand-teal-deep' => $row['status'] === 'Matched',
+                                                    'bg-flag-bg text-flag' => $row['status'] === 'Flagged',
+                                                ])>{{ $row['status'] }}</span>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+
+                        <p class="ledger-summary border-t border-card-rule px-4 py-4 text-[1rem] font-medium text-ink sm:px-5" style="--ledger-delay: 1.5s">
+                            Cash is up K&nbsp;12,400 on last month. One duplicate invoice is flagged for review.
+                        </p>
                     </div>
-                    <figcaption class="mt-4 text-xs text-white/70">Sample figures for illustration only.</figcaption>
+                    <figcaption class="mx-4 mt-3 text-xs text-slate-600 lg:mx-0 lg:mt-9 lg:-ml-12">Sample figures for illustration only.</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
     {{-- Problem: editorial grid, sticky heading left, ruled rows with a teal dash right --}}
-    <section id="problem" class="bg-page py-16 sm:py-20">
+    <section id="problem" class="bg-white py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <h2 class="type-h2 lg:sticky lg:top-28">Does this sound like your business?</h2>
@@ -179,7 +180,7 @@
     </section>
 
     {{-- Services: heading left and lead right on one row, then a 2 x 2 grid with rules between blocks --}}
-    <section id="services" class="bg-white py-16 sm:py-20">
+    <section id="services" class="bg-page py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
                 <h2 class="type-h2">What we do</h2>
