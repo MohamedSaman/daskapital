@@ -171,29 +171,6 @@
         </div>
     </section>
 
-    {{-- Photo band: public/images/home/team.webp when supplied, otherwise a navy placeholder. --}}
-    @php
-        $teamPhoto = 'images/home/team.webp';
-        $teamPhotoSize = is_file(public_path($teamPhoto)) ? getimagesize(public_path($teamPhoto)) : false;
-    @endphp
-    @if($teamPhotoSize)
-        <figure class="photo-band h-[420px] w-full overflow-hidden bg-brand-navy">
-            <img
-                src="{{ asset($teamPhoto) }}"
-                alt="Two professionals reviewing financial reports at a table in a bright office"
-                width="{{ $teamPhotoSize[0] }}"
-                height="{{ $teamPhotoSize[1] }}"
-                loading="lazy"
-                decoding="async"
-                class="h-full w-full object-cover"
-            >
-        </figure>
-    @else
-        <div class="photo-band flex h-[420px] w-full items-center justify-center bg-brand-navy px-4">
-            <p class="type-lead text-center text-white">{{ \App\Support\Copy::mark('[To confirm: photo of your team or office]') }}</p>
-        </div>
-    @endif
-
     {{-- Services: editorial grid, sticky heading left, ruled rows right --}}
     <section id="services" class="bg-white py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">

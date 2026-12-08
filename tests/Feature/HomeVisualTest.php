@@ -149,13 +149,16 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('<figcaption class="mt-4 text-xs text-white/70">Sample figures for illustration only.</figcaption>', $hero);
     }
 
-    public function test_photo_band_shows_the_placeholder_until_the_team_photo_exists(): void
+    public function test_photo_band_is_gone_and_the_team_photo_is_only_in_the_hero(): void
     {
-        if (is_file(public_path('images/home/team.webp'))) {
-            $this->markTestSkipped('Team photo supplied.');
-        }
+        $html = $this->home();
 
-        $this->assertStringContainsString('<mark class="to-confirm">[To confirm: photo of your team or office]</mark>', $this->home());
+        $this->assertStringNotContainsString('photo-band', $html);
+        $this->assertStringNotContainsString('[To confirm: photo of your team or office]', $html);
+        $this->assertSame(1, substr_count($html, 'images/home/team.webp'));
+
+        preg_match('/<section id="top".*?<\/section>/s', $html, $hero);
+        $this->assertStringContainsString('images/home/team.webp', $hero[0]);
     }
 
     public function test_reports_section_has_a_summary_card_and_a_six_bar_sample_chart(): void
