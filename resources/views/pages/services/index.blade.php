@@ -23,13 +23,13 @@
         :crumbs="[['label' => 'Services']]"
     />
 
-    <section class="bg-white py-14 sm:py-20">
+    <section id="services" class="bg-white py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
-            <div>
-                <x-service-rows :services="$services" level="h2" variant="grid" />
-            </div>
+            <x-service-rows :services="$services" level="h2" variant="grid" tone="white" />
         </div>
     </section>
+
+    <x-steps-strip :steps="$howWeWork" />
 
     <x-closing-cta />
 </x-layouts.app>

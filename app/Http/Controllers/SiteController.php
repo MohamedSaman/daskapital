@@ -36,6 +36,7 @@ class SiteController extends Controller
     {
         return view('pages.services.index', [
             'services' => CorporateProfile::services(),
+            'howWeWork' => CorporateProfile::howWeWork(),
         ]);
     }
 

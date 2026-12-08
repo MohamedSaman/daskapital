@@ -196,4 +196,25 @@ class InnerPagesTest extends TestCase
             $this->assertStringContainsString($step['title'], $strip);
         }
     }
+
+    // 3. Services index
+
+    public function test_services_index_is_header_grid_step_strip_and_closing_cta(): void
+    {
+        $html = $this->html('/services');
+
+        $this->assertSame(['page-header:bg-hero', 'services:bg-white', 'steps-strip:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html));
+        $this->assertStringNotContainsString('page-header-photo', $html);
+
+        preg_match('/<section id="services".*?<\/section>/s', $html, $grid);
+        $this->assertStringContainsString('service-grid grid grid-cols-1 lg:grid-cols-2', $grid[0]);
+        $this->assertSame(4, substr_count($grid[0], 'flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/12'));
+        // On white the hover is page-white, not white.
+        $this->assertSame(4, substr_count($grid[0], 'hover:bg-page'));
+        $this->assertStringNotContainsString('hover:bg-white', $grid[0]);
+
+        $strip = $this->section($html, 'steps-strip');
+        $this->assertStringContainsString('href="'.route('process').'"', $strip);
+        $this->assertSame(5, substr_count($strip, '<li class="flex items-baseline gap-4'));
+    }
 }
