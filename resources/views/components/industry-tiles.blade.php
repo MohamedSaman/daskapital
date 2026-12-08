@@ -1,6 +1,7 @@
 {{--
     Industries as photo tiles linking to each industry page.
-    Each tile looks for public/images/industries/<slug>.webp first. Without it,
+    Each tile looks for <slug>.webp in config('daskapital.industry_images_path')
+    (public/images/industries) first. Without it,
     retail and professional use their current photo; the other five are a solid navy tile.
 --}}
 @props(['sectors'])
@@ -23,20 +24,25 @@
         'startups' => 'Founder working on a laptop in a co-working space',
     ];
 
-    $tiles = array_map(function (array $sector) use ($currentPhotos, $industryPhotos) {
-        $custom = 'images/industries/'.$sector['slug'].'.webp';
+    $industryDir = rtrim((string) config('daskapital.industry_images_path', public_path('images/industries')), '/');
+
+    $tiles = array_map(function (array $sector) use ($currentPhotos, $industryPhotos, $industryDir) {
+        $customFile = $industryDir.'/'.$sector['slug'].'.webp';
         $photo = null;
+        $file = null;
         $alt = '';
 
-        if (is_file(public_path($custom))) {
-            $photo = $custom;
+        if (is_file($customFile)) {
+            $photo = 'images/industries/'.$sector['slug'].'.webp';
+            $file = $customFile;
             $alt = $industryPhotos[$sector['id'] ?? ''] ?? ($sector['shortName'] ?? $sector['name']);
         } elseif (isset($currentPhotos[$sector['id'] ?? '']) && ! empty($sector['image']) && is_file(public_path(ltrim($sector['image'], '/')))) {
             $photo = ltrim($sector['image'], '/');
+            $file = public_path($photo);
             $alt = $currentPhotos[$sector['id']];
         }
 
-        [$width, $height] = $photo ? (getimagesize(public_path($photo)) ?: [900, 600]) : [null, null];
+        [$width, $height] = $file ? (getimagesize($file) ?: [900, 600]) : [null, null];
 
         return [
             'name' => $sector['shortName'] ?? $sector['name'],

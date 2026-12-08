@@ -8,6 +8,9 @@ return [
     'address' => env('DASKAPITAL_ADDRESS', 'P.O. Box 414, Vision City, Waigani, Port Moresby, Papua New Guinea'),
     'default_og_image' => '/images/og-das-kapital.png',
 
+    // Folder the home industry tiles look in for <slug>.webp. Served from /images/industries/.
+    'industry_images_path' => public_path('images/industries'),
+
     // Brand colours for places that cannot use the Tailwind theme (inline email styles).
     // Keep in step with the @theme block in resources/css/app.css.
     'colors' => [

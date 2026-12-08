@@ -78,42 +78,43 @@ class HomeVisualTest extends TestCase
         }
     }
 
-    public function test_industry_tiles_fall_back_to_current_photos_or_solid_navy(): void
+    public function test_industry_tiles_use_a_new_photo_then_the_current_photo_then_navy(): void
     {
-        $html = $this->home();
-
-        preg_match('/<section id="industries".*?<\/section>/s', $html, $section);
-
-        // Retail and professional keep their current photo; the other five are navy tiles.
-        $this->assertSame(2, substr_count($section[0], '<img'));
-        $this->assertStringContainsString('images/sectors/retail.webp', $section[0]);
-        $this->assertStringContainsString('images/sectors/professional.webp', $section[0]);
-        $this->assertSame(2, substr_count($section[0], 'bg-linear-to-t'), 'one gradient per photo tile only');
-        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+retail\.webp"\s+alt="[^"]+"\s+width="900"\s+height="600"\s+loading="lazy"/', $section[0]);
-        $this->assertStringNotContainsString('<ul class="grid grid-cols-1 border-t', $section[0]);
-    }
-
-    public function test_an_industry_image_in_public_images_industries_takes_precedence(): void
-    {
-        $file = public_path('images/industries/agriculture-businesses-png.webp');
-        $created = ! is_file($file);
-
-        if ($created) {
-            File::ensureDirectoryExists(dirname($file));
-            File::copy(public_path('images/sectors/agriculture.webp'), $file);
-        }
+        // Point the tile lookup at a temporary folder, so the result does not depend
+        // on which photos are in public/images/industries/.
+        $dir = sys_get_temp_dir().'/industry-tiles-'.bin2hex(random_bytes(4));
+        File::ensureDirectoryExists($dir);
+        File::copy(public_path('images/sectors/agriculture.webp'), $dir.'/agriculture-businesses-png.webp');
+        config(['daskapital.industry_images_path' => $dir]);
 
         try {
             $html = $this->home();
-            $this->assertMatchesRegularExpression('/<img\\s+src="[^"]+images\\/industries\\/agriculture-businesses-png\\.webp"\\s+alt="Coffee cooperative manager with a tablet among coffee plants"/', $html);
         } finally {
-            if ($created) {
-                File::delete($file);
-                if (File::isEmptyDirectory(dirname($file))) {
-                    File::deleteDirectory(dirname($file));
-                }
-            }
+            File::deleteDirectory($dir);
         }
+
+        preg_match('/<section id="industries".*?<\/section>/s', $html, $section);
+        preg_match_all('/<li>\s*<a\s+href="[^"]*\/industries\/([a-z0-9-]+)".*?<\/li>/s', $section[0], $matches);
+        $tiles = array_combine($matches[1], $matches[0]);
+        $this->assertCount(7, $tiles);
+
+        // 1. A new photo in the folder takes precedence.
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/industries\/agriculture-businesses-png\.webp"\s+alt="Coffee cooperative manager with a tablet among coffee plants"\s+width="\d+"\s+height="\d+"\s+loading="lazy"/', $tiles['agriculture-businesses-png']);
+
+        // 2. Retail and professional without a new photo keep their current photo.
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/sectors\/retail\.webp"\s+alt="A shop assistant taking a card payment at a point-of-sale terminal"\s+width="900"\s+height="600"\s+loading="lazy"/', $tiles['retail-trade-services-png']);
+        $this->assertStringContainsString('images/sectors/professional.webp', $tiles['professional-practices-consultancies-png']);
+
+        // 3. Import and export without a new photo is a solid navy tile.
+        $this->assertStringNotContainsString('<img', $tiles['import-export-businesses-png']);
+        $this->assertStringNotContainsString('bg-linear-to-t', $tiles['import-export-businesses-png']);
+        $this->assertStringContainsString('bg-brand-navy', $tiles['import-export-businesses-png']);
+
+        // Only those three tiles have a photo, each with one gradient; the rest are navy.
+        $this->assertSame(3, substr_count($section[0], '<img'));
+        $this->assertSame(3, substr_count($section[0], 'bg-linear-to-t'), 'one gradient per photo tile only');
+        $this->assertStringNotContainsString('images/industries/', str_replace('images/industries/agriculture-businesses-png.webp', '', $section[0]));
+        $this->assertStringNotContainsString('<ul class="grid grid-cols-1 border-t', $section[0]);
     }
 
     public function test_photo_band_shows_the_placeholder_until_the_team_photo_exists(): void
