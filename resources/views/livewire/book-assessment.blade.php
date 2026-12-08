@@ -8,7 +8,6 @@
     <x-form-field id="book-books-method" label="How do you keep your books now?" model="booksMethod" as="select" :options="$booksMethods" placeholder="Select an option" :error="$errors->first('booksMethod')" required />
     <x-form-field id="book-help-needed" label="What do you need help with? (optional)" model="helpNeeded" as="textarea" :error="$errors->first('helpNeeded')" />
 
-    <x-form-footer prefix="book" button="Book my free assessment">
-        <x-slot:note>We'll contact you as soon as possible to arrange a time.</x-slot:note>
-    </x-form-footer>
+    {{-- The "We'll contact you…" note sits beside the form on the booking page. --}}
+    <x-form-footer prefix="book" button="Book my free assessment" />
 </form>

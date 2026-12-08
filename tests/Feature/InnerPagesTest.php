@@ -533,4 +533,32 @@ class InnerPagesTest extends TestCase
         $this->assertStringContainsString('href="mailto:daskapitalltd@gmail.com"', $section[0]);
         $this->assertStringContainsString(e(CorporateProfile::ADDRESS), $section[0]);
     }
+
+    // 10. Book an assessment
+
+    public function test_book_page_puts_intro_and_note_left_and_the_form_card_right(): void
+    {
+        $html = $this->html('/book-assessment');
+        $header = $this->section($html, 'page-header');
+
+        $this->assertSame(['page-header:bg-hero'], $this->sectionOrder($html));
+        $this->assertStringContainsString('grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12', $header);
+
+        $left = strpos($header, '<div class="lg:col-span-7">');
+        $right = strpos($header, '<div class="lg:col-span-5">');
+        $this->assertNotFalse($left);
+        $this->assertGreaterThan($left, $right);
+
+        $leftColumn = substr($header, $left, $right - $left);
+        $this->assertStringContainsString('Book a free bookkeeping assessment</h1>', $leftColumn);
+        $this->assertStringContainsString('with no obligation.', $leftColumn);
+        $this->assertStringContainsString("We'll contact you as soon as possible to arrange a time.", $leftColumn);
+
+        $rightColumn = substr($header, $right);
+        $this->assertStringContainsString('wire:submit="submit"', $rightColumn);
+        $this->assertStringContainsString('rounded-2xl border border-rule bg-white p-6 sm:p-8', $rightColumn);
+
+        // The note appears once, beside the form, not inside it.
+        $this->assertSame(1, substr_count($html, 'to arrange a time.'));
+    }
 }
