@@ -56,7 +56,7 @@
 
     @stack('structured-data')
 </head>
-<body class="min-h-screen pb-14 lg:pb-0 bg-page text-ink selection:bg-teal-500/20 selection:text-teal-700">
+<body class="min-h-screen bg-page text-ink selection:bg-teal-500/20 selection:text-teal-700">
     {{-- Skip link for keyboard accessibility --}}
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
         Skip to main content
@@ -155,38 +155,80 @@
         {{ $slot }}
     </main>
 
-    {{-- Footer --}}
-    <footer class="border-t border-rule bg-white py-12 text-sm text-slate-600">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:px-8">
-            <div class="space-y-3 lg:col-span-6">
-                <a href="{{ route('home') }}" class="inline-block">
-                    <x-brand-logo />
-                </a>
-                <p>Das Kapital Limited, Port Moresby, Papua New Guinea.</p>
-                <p>{{ \App\Data\CorporateProfile::ADDRESS }}.</p>
-                <p>Phone: <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="text-ink underline underline-offset-2">{{ \App\Data\CorporateProfile::PHONE }}</a></p>
-                <p>
-                    Email: <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="text-ink underline underline-offset-2">{{ \App\Data\CorporateProfile::EMAIL }}</a>
-                </p>
-                <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
+    {{-- Footer: navy-dark, directly under the closing section with a 1px white/10 line between.
+         Desktop four columns; tablet brand and contact on top, services and company below;
+         mobile one column with services and company side by side. On mobile its bottom padding
+         clears the fixed quick-contact bar. --}}
+    @php
+        $footerLink = 'text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline';
+    @endphp
+    <footer class="border-t border-white/10 bg-brand-navy-dark pb-14 text-sm lg:pb-0">
+        <div class="mx-auto max-w-7xl px-6 pt-16 lg:px-8">
+            <div class="footer-columns grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
+                <div class="footer-brand">
+                    <a href="{{ route('home') }}" class="inline-block">
+                        <x-brand-logo light />
+                    </a>
+                    <p class="mt-4 max-w-xs leading-relaxed text-white/70">Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>
+                </div>
+
+                <div class="footer-nav grid grid-cols-2 gap-12 md:order-3 md:col-span-2 lg:contents">
+                    <nav aria-labelledby="footer-services" class="lg:order-2">
+                        <h2 id="footer-services" class="text-sm font-semibold text-white">Services</h2>
+                        <ul class="mt-4 space-y-3">
+                            @foreach([
+                                ['Cloud bookkeeping', route('services.show', 'cloud-bookkeeping-png')],
+                                ['AI-aided financial analytics', route('services.show', 'ai-financial-analytics')],
+                                ['Xero setup and migration', route('services.show', 'xero-setup-migration')],
+                                ['Advisory and outsourced support', route('services.show', 'advisory-outsourced-support')],
+                            ] as [$label, $url])
+                                <li><a href="{{ $url }}" class="{{ $footerLink }}">{{ $label }}</a></li>
+                            @endforeach
+                        </ul>
+                    </nav>
+
+                    <nav aria-labelledby="footer-company" class="lg:order-3">
+                        <h2 id="footer-company" class="text-sm font-semibold text-white">Company</h2>
+                        <ul class="mt-4 space-y-3">
+                            @foreach([
+                                ['Industries', route('sectors.index')],
+                                ['How we work', route('process')],
+                                ['About', route('about')],
+                                ['Insights', route('insights.index')],
+                                ['Contact', route('contact')],
+                            ] as [$label, $url])
+                                <li><a href="{{ $url }}" class="{{ $footerLink }}">{{ $label }}</a></li>
+                            @endforeach
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="footer-contact md:order-2 lg:order-4">
+                    <h2 class="text-sm font-semibold text-white">Contact</h2>
+                    <ul class="mt-4 space-y-3">
+                        <li class="flex items-start gap-3">
+                            <x-icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
+                            <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="{{ $footerLink }}">{{ \App\Data\CorporateProfile::PHONE }}</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <x-icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
+                            <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="break-all {{ $footerLink }}">{{ \App\Data\CorporateProfile::EMAIL }}</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
+                            <span class="leading-relaxed text-white/80">{{ \App\Data\CorporateProfile::ADDRESS }}</span>
+                        </li>
+                    </ul>
+                    <a href="{{ route('book-assessment') }}" class="mt-6 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white">
+                        Book a free assessment
+                    </a>
+                </div>
             </div>
 
-            <nav aria-label="Footer" class="grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:col-span-6">
-                @foreach([
-                    ['Cloud bookkeeping', route('services.show', 'cloud-bookkeeping-png')],
-                    ['AI-aided financial analytics', route('services.show', 'ai-financial-analytics')],
-                    ['Xero setup and migration', route('services.show', 'xero-setup-migration')],
-                    ['Advisory and outsourced support', route('services.show', 'advisory-outsourced-support')],
-                    ['Industries', route('sectors.index')],
-                    ['How we work', route('process')],
-                    ['About', route('about')],
-                    ['Insights', route('insights.index')],
-                    ['Contact', route('contact')],
-                    ['Privacy policy', route('privacy-policy')],
-                ] as [$label, $url])
-                    <a href="{{ $url }}" class="text-ink hover:text-brand-teal-deep">{{ $label }}</a>
-                @endforeach
-            </nav>
+            <div class="footer-bottom mt-16 flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+                <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
+                <a href="{{ route('privacy-policy') }}" class="underline-offset-4 transition-colors hover:text-white hover:underline">Privacy policy</a>
+            </div>
         </div>
     </footer>
 

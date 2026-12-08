@@ -250,10 +250,50 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('class="sticky top-0 z-40 border-b border-rule bg-white"', $header[0]);
         $this->assertStringNotContainsString('backdrop-blur', $header[0]);
         $this->assertStringContainsString('<span class="mt-1 text-xs text-slate-600 hidden sm:block">Cloud bookkeeping and AI-aided analytics</span>', $header[0]);
+    }
 
-        // The footer keeps its tagline at every width.
+    public function test_footer_is_navy_dark_with_four_columns_and_a_bottom_bar(): void
+    {
+        $html = $this->home();
+
         preg_match('/<footer.*?<\/footer>/s', $html, $footer);
-        $this->assertStringContainsString('<span class="mt-1 text-xs text-slate-600">Cloud bookkeeping and AI-aided analytics</span>', $footer[0]);
+        $footer = $footer[0];
+
+        // Navy-dark under the navy closing section, 1px white/10 line between; 64px top padding; clears the mobile bar.
+        $this->assertStringContainsString('<footer class="border-t border-white/10 bg-brand-navy-dark pb-14 text-sm lg:pb-0">', $footer);
+        $this->assertStringContainsString('<div class="mx-auto max-w-7xl px-6 pt-16 lg:px-8">', $footer);
+        $this->assertMatchesRegularExpression('/<section id="contact" class="bg-brand-navy [^"]*">.*?<\/section>\s*<\/main>\s*\{?\{?[^<]*<footer/s', $html);
+        $this->assertStringNotContainsString('pb-14', substr($html, strpos($html, '<body'), 120));
+
+        // One column, two on tablet, four on desktop; 48px gaps. Services and company pair up below lg.
+        $this->assertStringContainsString('grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4', $footer);
+        $this->assertStringContainsString('footer-nav grid grid-cols-2 gap-12 md:order-3 md:col-span-2 lg:contents', $footer);
+        $this->assertStringContainsString('footer-contact md:order-2 lg:order-4', $footer);
+
+        // Column 1: white text logo, no tagline, description in white/70.
+        $this->assertStringContainsString('<span class="font-heading text-[22px] font-semibold tracking-tight text-white sm:text-2xl">Das Kapital</span>', $footer);
+        $this->assertStringNotContainsString('text-slate-600', $footer);
+        $this->assertStringContainsString('text-white/70">Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>', $footer);
+
+        // Headings 14px semibold white, sentence case, in desktop order.
+        preg_match_all('/<h2[^>]*class="text-sm font-semibold text-white">([^<]+)<\/h2>/', $footer, $headings);
+        $this->assertSame(['Services', 'Company', 'Contact'], $headings[1]);
+
+        // Links white/80, white with underline on hover.
+        $link = 'class="text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"';
+        foreach (['Cloud bookkeeping', 'AI-aided financial analytics', 'Xero setup and migration', 'Advisory and outsourced support', 'Industries', 'How we work', 'About', 'Insights', 'Contact', '+675 7538 8212'] as $label) {
+            $this->assertStringContainsString($link.'>'.$label.'</a>', $footer);
+        }
+
+        // Contact: teal icons, gmail only, postal address, teal button with navy text.
+        $this->assertSame(3, substr_count($footer, '<svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal"'));
+        $this->assertStringContainsString('href="mailto:daskapitalltd@gmail.com"', $footer);
+        $this->assertStringContainsString('P.O. Box 414, Vision City, Waigani, Port Moresby, Papua New Guinea', $footer);
+        $this->assertMatchesRegularExpression('/class="mt-6 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy[^"]*">\s*Book a free assessment/', $footer);
+
+        // Bottom bar: line, copyright left, privacy right, 14px white/60.
+        $this->assertMatchesRegularExpression('/<div class="footer-bottom mt-16 flex [^"]*border-t border-white\/10 py-6 text-sm text-white\/60 sm:flex-row sm:items-center sm:justify-between">\s*<p>&copy; '.date('Y').' Das Kapital Limited<\/p>\s*<a href="[^"]*\/privacy-policy"[^>]*>Privacy policy<\/a>/', $footer);
+        $this->assertStringNotContainsString('[To confirm', $footer);
     }
 
     public function test_problem_section_pairs_each_problem_with_its_fix(): void
