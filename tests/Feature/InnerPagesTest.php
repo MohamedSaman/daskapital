@@ -561,4 +561,45 @@ class InnerPagesTest extends TestCase
         // The note appears once, beside the form, not inside it.
         $this->assertSame(1, substr_count($html, 'to arrange a time.'));
     }
+
+    // 11. Thank you, 404 and privacy policy
+
+    public function test_thank_you_is_centred_with_a_check_square_and_button_links(): void
+    {
+        foreach ([null, 'book-assessment', 'quick-booking'] as $source) {
+            $html = ($source ? $this->withSession(['enquiry_source' => $source]) : $this)->get('/thank-you')->assertOk()->getContent();
+            preg_match('/<section class="status-page.*?<\/section>/s', $html, $section);
+
+            $this->assertStringContainsString('mx-auto max-w-2xl px-6 text-center', $section[0]);
+            $this->assertStringContainsString('mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-teal/12', $section[0]);
+            $this->assertStringContainsString('<path d="M20 6 9 17l-5-5"/>', $section[0], 'check icon');
+            $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-flex h-12 items-center rounded-lg bg-brand-navy[^"]*">Back to home<\/a>/', $section[0]);
+            $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('insights.index'), '/').'" class="inline-flex h-12 items-center rounded-lg border border-rule[^"]*">Read our latest insights<\/a>/', $section[0]);
+        }
+    }
+
+    public function test_404_is_centred_with_a_search_square_and_button_links(): void
+    {
+        $html = $this->get('/no-such-page')->assertNotFound()->getContent();
+        preg_match('/<section class="status-page.*?<\/section>/s', $html, $section);
+
+        $this->assertStringContainsString('text-center', $section[0]);
+        $this->assertStringContainsString('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', $section[0], 'search icon');
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('book-assessment'), '/').'" data-quick-booking class="inline-flex h-12[^"]*bg-brand-navy[^"]*">Book a free assessment<\/a>/', $section[0]);
+        foreach ([['home', 'Home'], ['services.index', 'Services'], ['contact', 'Contact']] as [$route, $label]) {
+            $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route($route), '/').'" class="inline-flex h-12 items-center rounded-lg border border-rule[^"]*">'.$label.'<\/a>/', $section[0], $label);
+        }
+    }
+
+    public function test_privacy_policy_is_a_68ch_column_of_ruled_sections(): void
+    {
+        $html = $this->html('/privacy-policy');
+
+        $this->assertStringContainsString('<div class="privacy-body max-w-[68ch] border-t border-rule text-base text-ink">', $html);
+        $this->assertSame(7, substr_count($html, '<section class="privacy-section border-b border-rule py-6">'));
+        foreach (['Who we are.', 'What we collect.', 'Why we collect it.', 'Who we share it with.', 'Your choices.', 'Cookies.', 'Contact.'] as $heading) {
+            $this->assertStringContainsString('<h2 class="text-lg font-semibold text-ink">'.$heading.'</h2>', $html);
+        }
+        $this->assertStringContainsString('Last updated: 8 December 2026', $this->section($html, 'page-header'));
+    }
 }
