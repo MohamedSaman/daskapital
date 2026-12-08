@@ -23,16 +23,37 @@
         :crumbs="[['label' => 'Insights']]"
     />
 
-    <section class="bg-white py-14 sm:py-20">
+    <section id="articles" class="bg-white py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             @if($posts->isEmpty())
                 <p class="border-y border-rule py-8 text-base text-slate-600">No articles yet.</p>
             @else
-                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    @foreach($posts as $post)
-                        <x-insight-card :post="$post" level="h2" />
-                    @endforeach
-                </div>
+                @php
+                    $featured = $posts->first();
+                    $rest = $posts->slice(1);
+                @endphp
+
+                {{-- The newest article, featured --}}
+                <article class="insight-featured grid grid-cols-1 gap-6 rounded-lg border border-rule bg-white p-6 sm:p-10 lg:grid-cols-12 lg:gap-12">
+                    <div class="lg:col-span-7">
+                        <p class="text-sm text-slate-600">
+                            {{ $featured->category }} &middot; {{ $featured->read_minutes }} min read
+                        </p>
+                        <h2 class="mt-4 type-h2">
+                            <a href="{{ route('insights.show', $featured->slug) }}" class="hover:text-brand-teal-deep">{{ $featured->title }}</a>
+                        </h2>
+                        <time datetime="{{ $featured->published_at?->toDateString() }}" class="mt-5 block text-sm text-slate-600">{{ $featured->published_at?->format('j M Y') }}</time>
+                    </div>
+                    <p class="type-lead text-slate-600 lg:col-span-5 lg:self-end">{{ $featured->excerpt }}</p>
+                </article>
+
+                @if($rest->isNotEmpty())
+                    <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                        @foreach($rest as $post)
+                            <x-insight-card :post="$post" level="h2" />
+                        @endforeach
+                    </div>
+                @endif
             @endif
         </div>
     </section>

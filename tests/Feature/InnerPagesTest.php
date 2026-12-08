@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Data\CorporateProfile;
+use App\Models\Post;
 use App\Support\IndustryPhoto;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -416,5 +417,91 @@ class InnerPagesTest extends TestCase
         // The HowTo schema is unchanged.
         $this->assertStringContainsString('"@type": "HowTo"', $html);
         $this->assertSame(count($howWeWork), substr_count($html, '"@type": "HowToStep"'));
+    }
+
+    // 8. Insights
+
+    public function test_insights_index_features_the_newest_article_then_preview_cards(): void
+    {
+        $posts = Post::published()->get();
+        $this->assertGreaterThanOrEqual(2, $posts->count());
+
+        $html = $this->html('/insights');
+        preg_match('/<section id="articles".*?<\/section>/s', $html, $section);
+
+        preg_match('/<article class="insight-featured[^"]*">.*?<\/article>/s', $section[0], $featured);
+        $this->assertNotEmpty($featured);
+        $this->assertStringContainsString('lg:grid-cols-12', $featured[0]);
+        $this->assertMatchesRegularExpression('/<h2 class="mt-4 type-h2">\s*<a href="'.preg_quote(route('insights.show', $posts[0]->slug), '/').'"/', $featured[0]);
+        $this->assertStringContainsString(e($posts[0]->excerpt), $featured[0]);
+
+        // The rest as preview cards, newest excluded.
+        $this->assertSame($posts->count() - 1, substr_count($section[0], '<article class="flex flex-col rounded-lg border border-rule bg-white p-6">'));
+        $this->assertSame(1, substr_count($section[0], route('insights.show', $posts[0]->slug).'"'));
+        foreach ($posts->slice(1) as $post) {
+            $this->assertStringContainsString('href="'.route('insights.show', $post->slug).'"', $section[0]);
+        }
+    }
+
+    public function test_article_has_meta_under_the_h1_and_a_68ch_reading_column(): void
+    {
+        $post = Post::published()->first();
+        $html = $this->html('/insights/'.$post->slug);
+        $header = $this->section($html, 'page-header');
+
+        $this->assertMatchesRegularExpression('/<h1 class="type-page-h1 mt-6">[^<]+<\/h1>\s*<p class="article-meta mt-4 text-sm text-slate-600">\s*'.preg_quote(e($post->category), '/').' &middot;\s*<time datetime="'.$post->published_at->toDateString().'">'.$post->published_at->format('j M Y').'<\/time>\s*&middot; '.$post->read_minutes.' min read/', $header);
+        $this->assertStringContainsString('<div class="article-body max-w-[68ch] text-lg text-ink">', $html);
+
+        preg_match('/<section id="more-insights".*?<\/section>/s', $html, $more);
+        $this->assertStringContainsString('<h2 class="type-h2">More insights</h2>', $more[0]);
+        $this->assertGreaterThan(0, substr_count($more[0], '<article class="flex flex-col rounded-lg border border-rule bg-white p-6">'));
+        $this->assertStringNotContainsString('href="'.route('insights.show', $post->slug).'"', $more[0]);
+
+        // Article schema unchanged.
+        $this->assertStringContainsString('"@type": "Article"', $html);
+    }
+
+    public function test_article_body_renders_headings_lists_and_links_and_escapes_html(): void
+    {
+        Post::create([
+            'slug' => 'markdown-check',
+            'title' => 'Markdown check',
+            'category' => 'Xero',
+            'excerpt' => 'Excerpt.',
+            'seo_title' => 'Markdown check',
+            'seo_description' => 'Excerpt.',
+            'body' => "First paragraph.\n\n## A heading\n\n- One\n- Two\n\n1. First\n2. Second\n\nSee [our services](/services).\n\n<script>alert(1)</script>\n\n[bad](javascript:alert(1))",
+            'read_minutes' => 2,
+            'is_published' => true,
+            'published_at' => now()->subYear(),
+        ]);
+
+        $html = $this->html('/insights/markdown-check');
+        preg_match('/<div class="article-body[^"]*">(.*?)<\/div>/s', $html, $body);
+
+        $this->assertStringContainsString('<p>First paragraph.</p>', $body[1]);
+        $this->assertStringContainsString('<h2>A heading</h2>', $body[1]);
+        $this->assertStringContainsString('<ul>', $body[1]);
+        $this->assertStringContainsString('<li>One</li>', $body[1]);
+        $this->assertStringContainsString('<ol>', $body[1]);
+        $this->assertStringContainsString('<a href="/services">our services</a>', $body[1]);
+        $this->assertStringNotContainsString('<script>', $body[1]);
+        $this->assertStringContainsString('&lt;script&gt;', $body[1]);
+        $this->assertStringNotContainsString('javascript:', $body[1]);
+
+        $css = file_get_contents(resource_path('css/app.css'));
+        foreach (['.article-body :where(h2)', '.article-body :where(ul, ol)', '.article-body :where(a)'] as $selector) {
+            $this->assertStringContainsString($selector, $css);
+        }
+    }
+
+    public function test_seeded_articles_render_their_paragraphs_as_before(): void
+    {
+        foreach (Post::published()->get() as $post) {
+            $html = $this->html('/insights/'.$post->slug);
+            foreach (preg_split("/\n\n/", trim(str_replace("\r", '', $post->body))) as $paragraph) {
+                $this->assertStringContainsString('<p>'.e($paragraph, false).'</p>', $html, $post->slug);
+            }
+        }
     }
 }

@@ -47,34 +47,41 @@
             :intro="$post->excerpt"
             :crumbs="[['label' => 'Insights', 'url' => route('insights.index')]]"
         >
-            <p class="mt-5 text-sm text-slate-600">
-                {{ $post->category }} &middot;
-                <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->format('j M Y') }}</time>
-                &middot; {{ $post->read_minutes }} min read
-            </p>
+            {{-- Category, date and read time under the H1 (the intro follows it). --}}
+            <x-slot:meta>
+                <p class="article-meta mt-4 text-sm text-slate-600">
+                    {{ $post->category }} &middot;
+                    <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->format('j M Y') }}</time>
+                    &middot; {{ $post->read_minutes }} min read
+                </p>
+            </x-slot:meta>
         </x-page-header>
 
         <div class="bg-white py-14 sm:py-20">
-        <div class="mx-auto max-w-3xl px-6">
-            <div class="space-y-5 text-base text-ink">
-                @foreach(preg_split("/\r\n|\n\n|\r/", trim($post->body)) as $paragraph)
-                    <p>{{ $paragraph }}</p>
-                @endforeach
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+                {{-- Body as Markdown: headings, lists and links; raw HTML is escaped and unsafe links are dropped. --}}
+                <div class="article-body max-w-[68ch] text-lg text-ink">
+                    {!! \Illuminate\Support\Str::markdown(trim($post->body), ['html_input' => 'escape', 'allow_unsafe_links' => false]) !!}
+                </div>
             </div>
-
-            @if($relatedPosts->isNotEmpty())
-                <h2 class="mt-16 type-h2">More insights</h2>
-                <ul class="mt-5 divide-y divide-rule border-y border-rule">
-                    @foreach($relatedPosts as $related)
-                        <li>
-                            <a href="{{ route('insights.show', $related->slug) }}" class="block py-4 text-base font-medium text-ink hover:text-brand-teal-deep">{{ $related->title }}</a>
-                        </li>
-                    @endforeach
-                </ul>
-            @endif
-        </div>
         </div>
     </article>
 
-    <x-closing-cta />
+    @if($relatedPosts->isNotEmpty())
+        <section id="more-insights" class="bg-page py-14 sm:py-20">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
+                <div class="flex flex-wrap items-baseline justify-between gap-4">
+                    <h2 class="type-h2">More insights</h2>
+                    <a href="{{ route('insights.index') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">All insights</a>
+                </div>
+                <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+                    @foreach($relatedPosts as $related)
+                        <x-insight-card :post="$related" level="h3" />
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    <x-closing-cta :tone="$relatedPosts->isNotEmpty() ? 'white' : 'page'" />
 </x-layouts.app>

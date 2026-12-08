@@ -3,7 +3,7 @@
     $crumbs: [['label' => ..., 'url' => ...|null], ...] after Home.
     Optional photo on the right: 16px radius, 400px tall from lg; below lg it stacks under the text at 240px.
       $photo is a path under public/; $photoFallback (jpg) adds a <picture> source pair.
-    Slots: $above (e.g. an icon square, above the H1), $actions (buttons under the intro),
+    Slots: $above (e.g. an icon square, above the H1), $meta (a line straight under the H1), $actions (buttons under the intro),
       $aside (right column content in place of a photo, e.g. a form card), default slot (extra lines under the intro).
 --}}
 @props([
@@ -44,6 +44,8 @@
                 @endisset
 
                 <h1 @class(['type-page-h1', 'mt-6' => ! isset($above), 'mt-5' => isset($above)])>{{ $title }}</h1>
+
+                {{ $meta ?? '' }}
 
                 @if($intro)
                     <p class="mt-5 max-w-2xl type-lead text-slate-600">{{ $intro }}</p>
