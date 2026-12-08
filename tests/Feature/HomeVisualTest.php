@@ -191,6 +191,18 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('<p class="mt-8 type-lead text-brand-navy">', $section);
     }
 
+    public function test_home_header_and_footer_use_24px_side_padding_on_mobile(): void
+    {
+        $html = $this->home();
+
+        $this->assertStringNotContainsString('px-4 sm:px-6', $html);
+        preg_match_all('/<(?:section|header|footer)[^>]*>\s*<div class="mx-auto [^"]*"/', $html, $containers);
+        $this->assertGreaterThanOrEqual(10, count($containers[0]));
+        foreach ($containers[0] as $container) {
+            $this->assertMatchesRegularExpression('/ px-6 [^"]*lg:px-8/', $container);
+        }
+    }
+
     public function test_reports_section_has_a_summary_card_and_a_six_bar_sample_chart(): void
     {
         $html = $this->home();

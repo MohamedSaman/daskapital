@@ -78,7 +78,7 @@
         @keydown.escape.window="if (mobileOpen) { mobileOpen = false; $refs.menuToggle.focus() }"
         class="sticky top-0 z-40 border-b border-rule bg-white"
     >
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3.5 lg:px-8">
             <a href="{{ route('home') }}" class="shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal-deep rounded-md">
                 <x-brand-logo header />
             </a>
@@ -128,7 +128,7 @@
             id="mobile-nav-drawer"
             x-show="mobileOpen"
             x-cloak
-            class="border-t border-slate-200 bg-white px-4 py-4 lg:hidden"
+            class="border-t border-slate-200 bg-white px-6 py-4 lg:hidden"
         >
             <nav aria-label="Mobile Navigation" class="flex flex-col space-y-2.5 text-[15px] font-medium">
                 @foreach($navItems as $item)
@@ -156,7 +156,7 @@
 
     {{-- Footer --}}
     <footer class="border-t border-rule bg-white py-12 text-sm text-slate-600">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:px-8">
             <div class="space-y-3 lg:col-span-6">
                 <a href="{{ route('home') }}" class="inline-block">
                     <x-brand-logo />

@@ -153,7 +153,7 @@
 
     {{-- Problem: editorial grid, sticky heading left, ruled rows with a teal dash right --}}
     <section id="problem" class="bg-page py-16 sm:py-20">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <h2 class="type-h2 lg:sticky lg:top-28">Does this sound like your business?</h2>
             </div>
@@ -180,7 +180,7 @@
 
     {{-- Services: editorial grid, sticky heading left, ruled rows right --}}
     <section id="services" class="bg-white py-16 sm:py-20">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <h2 class="type-h2 lg:sticky lg:top-28">What we do</h2>
             </div>
@@ -192,7 +192,7 @@
 
     {{-- How we work: the only numbered list on the site --}}
     <section id="process" class="bg-brand-navy py-16 text-white sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <h2 class="type-h2 text-white">How we work with you</h2>
             {{-- Timeline from lg: numerals on one thin teal line. Below lg: a vertical list. --}}
             <ol class="relative mt-12 grid grid-cols-1 gap-y-10 lg:grid-cols-5 lg:gap-x-8 lg:before:absolute lg:before:top-6 lg:before:right-[17%] lg:before:left-0 lg:before:h-px lg:before:bg-brand-teal">
@@ -211,7 +211,7 @@
 
     {{-- Who we work with: editorial grid --}}
     <section id="industries" class="bg-white py-16 sm:py-20">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <div class="lg:sticky lg:top-28">
                     <h2 class="type-h2">Who we work with</h2>
@@ -228,7 +228,7 @@
 
     {{-- Reports in plain language --}}
     <section id="reports" class="bg-page py-16 sm:py-20">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <h2 class="type-h2">Reports in plain language</h2>
                 <p class="mt-4 type-lead text-slate-600">
@@ -283,7 +283,7 @@
 
     {{-- Why: editorial grid, text grid right, no boxes --}}
     <section id="why" class="bg-white py-16 sm:py-20">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <h2 class="type-h2 lg:sticky lg:top-28">Why businesses choose Das Kapital Limited</h2>
             </div>
@@ -301,7 +301,7 @@
     @if($posts->isNotEmpty())
         {{-- Latest insights: cards allowed here --}}
         <section id="insights" class="bg-page py-16 sm:py-20">
-            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <div class="flex flex-wrap items-baseline justify-between gap-4">
                     <h2 class="type-h2">Latest insights</h2>
                     <a href="{{ route('insights.index') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">All insights</a>
@@ -317,7 +317,7 @@
 
     {{-- Closing --}}
     <section id="contact" class="bg-brand-navy py-16 text-white sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <h2 class="max-w-3xl type-h2 text-white">Find out where your books stand</h2>
             <p class="mt-4 type-lead text-white/80">
                 Book a free assessment. We'll review your current bookkeeping and tell you what it would take to get it current.
