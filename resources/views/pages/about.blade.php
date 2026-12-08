@@ -17,15 +17,15 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="py-14 sm:py-20">
-        <div class="mx-auto max-w-3xl px-4 sm:px-6">
-            <x-page-header
-                title="About us"
-                intro="Das Kapital Limited is a Port Moresby firm providing cloud bookkeeping and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
-                :crumbs="[['label' => 'About']]"
-            />
+    <x-page-header
+        title="About us"
+        intro="Das Kapital Limited is a Port Moresby firm providing cloud bookkeeping and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
+        :crumbs="[['label' => 'About']]"
+    />
 
-            <h2 class="mt-14 type-h2">Why we started</h2>
+    <section class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-3xl px-6">
+            <h2 class="type-h2">Why we started</h2>
             <p class="mt-4 text-base text-ink">More and more businesses in Papua New Guinea run on cloud platforms like Xero, but few local providers build their bookkeeping and analysis around these tools. We set up Das Kapital Limited to close that gap, combining qualified accounting expertise with cloud technology and AI-aided analysis.</p>
 
             <h2 class="mt-14 type-h2">Our mission</h2>

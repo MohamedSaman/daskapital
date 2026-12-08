@@ -29,30 +29,18 @@
         <script type="application/ld+json">{!! json_encode($howToSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="py-14 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-                <div class="lg:col-span-7">
-                    <x-page-header
-                        title="How we work"
-                        intro="Five steps from your first conversation to books that stay current."
-                        :crumbs="[['label' => 'How we work']]"
-                    />
-                </div>
-                <div class="lg:col-span-5">
-                    <x-picture
-                        webp="images/about-advisory.webp"
-                        fallback="images/about-advisory.jpg"
-                        alt="Accountants working through a client's books on a laptop"
-                        width="1200"
-                        height="800"
-                        :priority="true"
-                        class="h-64 w-full rounded-lg object-cover"
-                    />
-                </div>
-            </div>
+    <x-page-header
+        title="How we work"
+        intro="Five steps from your first conversation to books that stay current."
+        :crumbs="[['label' => 'How we work']]"
+        photo="images/about-advisory.webp"
+        photoFallback="images/about-advisory.jpg"
+        photoAlt="Accountants working through a client's books on a laptop"
+    />
 
-            <div class="mt-14 overflow-x-auto">
+    <section class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="overflow-x-auto">
                 <table class="w-full min-w-[36rem] border-y border-rule text-left">
                     <thead>
                         <tr class="border-b border-rule text-sm text-slate-600">

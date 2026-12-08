@@ -49,27 +49,20 @@
         @endif
     @endpush
 
-    <section class="py-14 sm:py-20">
-        <div class="mx-auto max-w-3xl px-4 sm:px-6">
-            <x-page-header
-                :title="$service['title']"
-                :intro="$service['tagline']"
-                :crumbs="[['label' => 'Services', 'url' => route('services.index')], ['label' => $service['title']]]"
-            />
+    <x-page-header
+        :title="$service['title']"
+        :intro="$service['tagline']"
+        :crumbs="[['label' => 'Services', 'url' => route('services.index')], ['label' => $service['title']]]"
+        :photo="$service['image'] ? ltrim($service['image'], '/') : null"
+        :photoFallback="$service['image'] ? ltrim($service['fallbackImage'], '/') : null"
+        :photoAlt="$service['imageAlt']"
+        photoWidth="1000"
+        photoHeight="667"
+    />
 
-            @if($service['image'])
-                <x-picture
-                    :webp="ltrim($service['image'], '/')"
-                    :fallback="ltrim($service['fallbackImage'], '/')"
-                    :alt="$service['imageAlt']"
-                    width="1000"
-                    height="667"
-                    :priority="true"
-                    class="mt-10 h-64 w-full rounded-lg object-cover sm:h-80"
-                />
-            @endif
-
-            <h2 class="mt-14 type-h2">What's included</h2>
+    <section class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-3xl px-6">
+            <h2 class="type-h2">What's included</h2>
             <ul class="mt-5 divide-y divide-rule border-y border-rule">
                 @foreach($service['deliverables'] as $deliverable)
                     <li class="py-3.5 text-base text-ink">{{ $deliverable }}</li>

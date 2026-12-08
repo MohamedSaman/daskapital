@@ -41,25 +41,22 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <article class="py-14 sm:py-20">
-        <div class="mx-auto max-w-3xl px-4 sm:px-6">
-            <nav aria-label="Breadcrumb" class="text-sm text-slate-600">
-                <a href="{{ route('home') }}" class="hover:text-brand-teal-deep">Home</a>
-                <span class="mx-1.5" aria-hidden="true">/</span>
-                <a href="{{ route('insights.index') }}" class="hover:text-brand-teal-deep">Insights</a>
-            </nav>
-
-            <p class="mt-6 text-sm text-slate-600">
+    <article>
+        <x-page-header
+            :title="$post->title"
+            :intro="$post->excerpt"
+            :crumbs="[['label' => 'Insights', 'url' => route('insights.index')]]"
+        >
+            <p class="mt-5 text-sm text-slate-600">
                 {{ $post->category }} &middot;
                 <time datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->format('j M Y') }}</time>
                 &middot; {{ $post->read_minutes }} min read
             </p>
+        </x-page-header>
 
-            <h1 class="mt-3 type-h1">{{ $post->title }}</h1>
-
-            <p class="mt-5 type-lead text-slate-600">{{ $post->excerpt }}</p>
-
-            <div class="mt-10 space-y-5 border-t border-rule pt-10 text-base text-ink">
+        <div class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-3xl px-6">
+            <div class="space-y-5 text-base text-ink">
                 @foreach(preg_split("/\r\n|\n\n|\r/", trim($post->body)) as $paragraph)
                     <p>{{ $paragraph }}</p>
                 @endforeach
@@ -75,6 +72,7 @@
                     @endforeach
                 </ul>
             @endif
+        </div>
         </div>
     </article>
 

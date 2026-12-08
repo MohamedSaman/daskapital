@@ -83,6 +83,20 @@
     }
 }
 
+/* Inner page H1: 40px, 52px from lg (the home H1 keeps type-h1). */
+@utility type-page-h1 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-variant-numeric: normal;
+    font-size: 2.5rem;
+    line-height: 1.1;
+
+    @media (width >= 64rem) {
+        font-size: 3.25rem;
+    }
+}
+
 @utility type-h2 {
     font-family: var(--font-heading);
     font-weight: 600;

@@ -17,15 +17,15 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="py-14 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <x-page-header
-                title="Industries we work with"
-                intro="Every industry has its own bookkeeping problems. Here is what we focus on for each."
-                :crumbs="[['label' => 'Industries']]"
-            />
+    <x-page-header
+        title="Industries we work with"
+        intro="Every industry has its own bookkeeping problems. Here is what we focus on for each."
+        :crumbs="[['label' => 'Industries']]"
+    />
 
-            <table class="mt-12 w-full border-y border-rule text-left">
+    <section class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <table class="w-full border-y border-rule text-left">
                 <thead>
                     <tr class="border-b border-rule text-sm text-slate-600">
                         <th scope="col" class="py-3 pr-6 font-medium">Industry</th>

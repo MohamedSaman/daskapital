@@ -3,12 +3,16 @@
     description="How Das Kapital Limited collects and uses the details you send through this website."
     :canonical="route('privacy-policy')"
 >
-    <section class="py-14 sm:py-20">
-        <div class="mx-auto max-w-2xl px-4 sm:px-6">
-            <h1 class="type-h1">Privacy policy</h1>
-            <p class="mt-3 text-sm text-slate-600">Last updated: 8 December 2026</p>
+    <x-page-header
+        title="Privacy policy"
+        :crumbs="[['label' => 'Privacy policy']]"
+    >
+        <p class="mt-4 text-sm text-slate-600">Last updated: 8 December 2026</p>
+    </x-page-header>
 
-            <div class="mt-10 space-y-5 text-base text-ink">
+    <section class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-2xl px-6">
+            <div class="space-y-5 text-base text-ink">
                 <p><strong class="text-ink">Who we are.</strong> This website is run by Das Kapital Limited, P.O. Box 414, Vision City, Waigani, Port Moresby, Papua New Guinea.</p>
                 <p><strong class="text-ink">What we collect.</strong> When you send a form we collect your name, business name, email, phone number, your message and your IP address.</p>
                 <p><strong class="text-ink">Why we collect it.</strong> To reply to your enquiry, to provide our services and to protect the site from spam.</p>

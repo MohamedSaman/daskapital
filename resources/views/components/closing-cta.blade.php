@@ -1,8 +1,8 @@
-{{-- Closing call to action at the foot of a page. --}}
-@props(['heading' => null, 'text' => null])
+{{-- Closing call to action at the foot of a page. $tone: white (default) or page, to keep sections alternating. --}}
+@props(['heading' => null, 'text' => null, 'tone' => 'white'])
 
-<section class="border-t border-rule py-14 sm:py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section @class(['closing-cta border-t border-rule py-14 sm:py-16', 'bg-white' => $tone === 'white', 'bg-page' => $tone === 'page'])>
+    <div class="mx-auto max-w-7xl px-6 lg:px-8">
         @if($heading)
             <h2 class="type-h2">{{ $heading }}</h2>
         @endif

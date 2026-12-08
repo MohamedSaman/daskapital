@@ -17,18 +17,18 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="py-14 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <x-page-header
-                title="Insights"
-                intro="Practical articles on Xero, GST, payroll and cash flow for businesses in Papua New Guinea."
-                :crumbs="[['label' => 'Insights']]"
-            />
+    <x-page-header
+        title="Insights"
+        intro="Practical articles on Xero, GST, payroll and cash flow for businesses in Papua New Guinea."
+        :crumbs="[['label' => 'Insights']]"
+    />
 
+    <section class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
             @if($posts->isEmpty())
-                <p class="mt-12 border-y border-rule py-8 text-base text-slate-600">No articles yet.</p>
+                <p class="border-y border-rule py-8 text-base text-slate-600">No articles yet.</p>
             @else
-                <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach($posts as $post)
                         <x-insight-card :post="$post" level="h2" />
                     @endforeach

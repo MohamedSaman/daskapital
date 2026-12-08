@@ -17,17 +17,17 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="py-14 sm:py-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <x-page-header
+        title="Contact us"
+        intro="Call us, send a WhatsApp message, or use the form and we'll get back to you as soon as possible."
+        :crumbs="[['label' => 'Contact']]"
+    />
+
+    <section class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-5">
-                    <x-page-header
-                        title="Contact us"
-                        intro="Call us, send a WhatsApp message, or use the form and we'll get back to you as soon as possible."
-                        :crumbs="[['label' => 'Contact']]"
-                    />
-
-                    <dl class="mt-10 divide-y divide-rule border-y border-rule text-base">
+                    <dl class="divide-y divide-rule border-y border-rule text-base">
                         <div class="grid grid-cols-3 gap-4 py-4">
                             <dt class="text-slate-600">Phone</dt>
                             <dd class="col-span-2 text-ink"><a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-brand-navy underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a></dd>

@@ -19,24 +19,19 @@
         <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    <section class="py-14 sm:py-20">
-        <div class="mx-auto max-w-3xl px-4 sm:px-6">
-            <x-page-header
-                :title="'Bookkeeping for '.\App\Data\CorporateProfile::inSentence($sector['name'])"
-                :crumbs="[['label' => 'Industries', 'url' => route('sectors.index')], ['label' => $sector['name']]]"
-            />
+    <x-page-header
+        :title="'Bookkeeping for '.\App\Data\CorporateProfile::inSentence($sector['name'])"
+        :crumbs="[['label' => 'Industries', 'url' => route('sectors.index')], ['label' => $sector['name']]]"
+        :photo="ltrim($sector['image'], '/')"
+        :photoFallback="ltrim($sector['fallbackImage'], '/')"
+        :photoAlt="$sector['name'].' in Papua New Guinea'"
+        photoWidth="900"
+        photoHeight="600"
+    />
 
-            <x-picture
-                :webp="ltrim($sector['image'], '/')"
-                :fallback="ltrim($sector['fallbackImage'], '/')"
-                :alt="$sector['name'].' in Papua New Guinea'"
-                width="900"
-                height="600"
-                :priority="true"
-                class="mt-10 h-64 w-full rounded-lg object-cover sm:h-80"
-            />
-
-            <h2 class="mt-14 type-h2">Common problems we fix</h2>
+    <section class="bg-white py-14 sm:py-20">
+        <div class="mx-auto max-w-3xl px-6">
+            <h2 class="type-h2">Common problems we fix</h2>
             <ul class="mt-5 divide-y divide-rule border-y border-rule">
                 @foreach($sector['painPoints'] as $point)
                     <li class="py-3.5 text-base text-ink">{{ $point }}</li>
