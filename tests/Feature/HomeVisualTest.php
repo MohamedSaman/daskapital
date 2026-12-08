@@ -43,7 +43,7 @@ class HomeVisualTest extends TestCase
     {
         $html = $this->home();
 
-        foreach (['services' => 'What we do', 'industries' => 'Who we work with', 'why' => 'Why businesses choose Das Kapital Limited'] as $id => $heading) {
+        foreach (['industries' => 'Who we work with', 'why' => 'Why businesses choose Das Kapital Limited'] as $id => $heading) {
             preg_match('/<section id="'.$id.'".*?<\/section>/s', $html, $section);
             $this->assertNotEmpty($section, $id);
             $this->assertStringContainsString('lg:grid-cols-12', $section[0], $id);
@@ -231,6 +231,64 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('Advisory <span class="whitespace-nowrap">check-ins</span>', $section[0]);
     }
 
+    public function test_what_we_do_has_a_heading_and_lead_row_then_a_ruled_two_by_two_grid(): void
+    {
+        $html = $this->home();
+
+        preg_match('/<section id="services".*?<\/section>/s', $html, $section);
+        $section = $section[0];
+
+        // Heading left, lead right, one row from lg, bottom-aligned; no editorial grid or sticky heading here.
+        $this->assertMatchesRegularExpression('/<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">\s*<h2 class="type-h2">What we do<\/h2>\s*<p class="max-w-xl type-lead text-slate-600">Four services, built around Xero and other cloud accounting platforms\. Use one, or combine them\.<\/p>/', $section);
+        $this->assertStringNotContainsString('lg:grid-cols-12', $section);
+        $this->assertStringNotContainsString('lg:sticky', $section);
+
+        // One column below lg, 2 x 2 from lg.
+        $this->assertStringContainsString('<ul class="service-grid grid grid-cols-1 lg:grid-cols-2">', $section);
+        preg_match_all('/<li class="(service-block [^"]*)"/', $section, $blocks);
+        $this->assertCount(4, $blocks[1]);
+        $classes = array_map(fn ($class) => explode(' ', $class), $blocks[1]);
+
+        // Rules only between blocks. Below lg: a top rule on every block but the first.
+        // From lg: a right rule on the left column, a top rule on the second row only.
+        foreach ($classes as $i => $class) {
+            $this->assertContains('border-rule', $class);
+            $this->assertContains('p-8', $class);
+            $this->assertContains('hover:bg-page', $class);
+            $this->assertSame($i > 0, in_array('border-t', $class, true), "block $i top rule");
+            $this->assertSame($i === 1, in_array('lg:border-t-0', $class, true), "block $i top rule from lg");
+            $this->assertSame($i % 2 === 0, in_array('lg:border-r', $class, true), "block $i column rule");
+        }
+
+        // Icon in a 48px rounded square, teal at 12%, icon in deep teal; then H3, description, link.
+        $this->assertSame(4, substr_count($section, '<span class="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/12" aria-hidden="true">'));
+        $this->assertSame(4, substr_count($section, 'class="h-6 w-6 text-brand-teal-deep"'));
+        $this->assertSame(4, substr_count($section, '<h3 class="mt-5 type-h3">'));
+        $this->assertSame(4, substr_count($section, '<p class="mt-3 text-base text-slate-600">'));
+        $this->assertStringContainsString('Read about cloud bookkeeping', $section);
+
+        // No card boxes, no shadows.
+        $this->assertStringNotContainsString('shadow', $section);
+        $this->assertStringNotContainsString('rounded-lg border', $section);
+    }
+
+    public function test_services_page_uses_the_grid_and_industry_pages_keep_the_rows(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $services = $this->get('/services')->assertOk()->getContent();
+        $this->assertStringContainsString('service-grid', $services);
+        $this->assertSame(4, substr_count($services, '<h2 class="mt-5 type-h3">'));
+        $this->assertStringNotContainsString('class="service-row ', $services);
+
+        $sector = CorporateProfile::defaultSectors()[0]['slug'];
+        $industry = $this->get('/industries/'.$sector)->assertOk()->getContent();
+        $this->assertStringNotContainsString('service-grid', $industry);
+        $this->assertGreaterThan(0, substr_count($industry, 'class="service-row group grid grid-cols-1 gap-3 px-4 py-6'));
+        $this->assertStringContainsString('md:col-span-5 xl:col-span-6 xl:text-[22px]', $industry);
+        $this->assertStringContainsString('mt-1 h-6 w-6 shrink-0 text-brand-teal', $industry);
+    }
+
     public function test_reports_section_has_a_summary_card_and_a_six_bar_sample_chart(): void
     {
         $html = $this->home();
@@ -249,15 +307,9 @@ class HomeVisualTest extends TestCase
         $html = $this->home();
 
         preg_match('/<section id="services".*?<\/section>/s', $html, $section);
-        $this->assertSame(4, substr_count($section[0], 'mt-1 h-6 w-6 shrink-0 text-brand-teal'));
-        $this->assertStringContainsString('hover:bg-page', $section[0]);
+        $this->assertStringContainsString('service-grid', $section[0]);
+        $this->assertStringNotContainsString('class="service-row ', $section[0]);
         $this->assertStringContainsString('group-hover:translate-x-1', $section[0]);
-
-        // Hover fill and rules share the same edges: no negative margin on the rows.
-        $this->assertSame(4, substr_count($section[0], 'class="service-row group grid grid-cols-1 gap-3 px-4 py-6'));
-        $this->assertStringNotContainsString('-mx-4', $section[0]);
-        // From xl the name column is half the row at 22px, so no name wraps at 1280px.
-        $this->assertSame(4, substr_count($section[0], 'md:col-span-5 xl:col-span-6 xl:text-[22px]'));
 
         $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
         $this->assertMatchesRegularExpression('/trust-item[^>]*>\s*<svg class="h-4 w-4 shrink-0 text-brand-teal"/', $html);

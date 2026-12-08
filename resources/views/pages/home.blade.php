@@ -178,14 +178,15 @@
         </div>
     </section>
 
-    {{-- Services: editorial grid, sticky heading left, ruled rows right --}}
+    {{-- Services: heading left and lead right on one row, then a 2 x 2 grid with rules between blocks --}}
     <section id="services" class="bg-white py-16 sm:py-20">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-            <div class="lg:col-span-4">
-                <h2 class="type-h2 lg:sticky lg:top-28">What we do</h2>
+        <div class="mx-auto max-w-7xl px-6 lg:px-8">
+            <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+                <h2 class="type-h2">What we do</h2>
+                <p class="max-w-xl type-lead text-slate-600">Four services, built around Xero and other cloud accounting platforms. Use one, or combine them.</p>
             </div>
-            <div class="lg:col-span-8">
-                <x-service-rows :services="$services" />
+            <div class="mt-10 lg:mt-12">
+                <x-service-rows :services="$services" variant="grid" />
             </div>
         </div>
     </section>

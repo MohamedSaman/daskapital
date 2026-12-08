@@ -25,7 +25,7 @@
                 :crumbs="[['label' => 'Services']]"
             />
             <div class="mt-12">
-                <x-service-rows :services="$services" level="h2" />
+                <x-service-rows :services="$services" level="h2" variant="grid" />
             </div>
         </div>
     </section>
