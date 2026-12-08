@@ -44,7 +44,7 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $ogImageUrl }}">
 
-    {{-- Temporary favicon (navy square, white D) until the client supplies a square mark. --}}
+    {{-- Favicons: the black DAS box from the logo, centred on white. --}}
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">

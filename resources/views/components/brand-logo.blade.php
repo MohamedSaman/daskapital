@@ -1,10 +1,15 @@
-{{-- Temporary text logo until the client supplies a Das Kapital Limited logo. In the header the tagline hides below 640px so the bar stays one line high.
-     "light" is the white version for the navy footer: name only, no tagline. --}}
+{{-- Das Kapital Limited logo, PNGs at 2x the 36px display height (296x72).
+     Header: black logo, 28px tall on mobile and 36px from 640px, with the tagline to its right (hidden below 640px).
+     "light" is the white version for the navy footer: 36px, no tagline. --}}
 @props(['header' => false, 'light' => false])
 
-<span class="flex flex-col whitespace-nowrap leading-none select-none">
-    <span class="font-heading text-[22px] font-semibold tracking-tight {{ $light ? 'text-white' : 'text-brand-navy' }} sm:text-2xl">Das Kapital</span>
-    @unless($light)
-        <span @class(['mt-1 text-xs text-slate-600', 'hidden sm:block' => $header])>Cloud bookkeeping and AI-aided analytics</span>
-    @endunless
-</span>
+@if($light)
+    <img src="{{ asset('images/logo-das-kapital-light.png') }}" alt="Das Kapital Limited" width="148" height="36" class="block h-9 w-auto">
+@else
+    <span class="flex items-center gap-4 whitespace-nowrap select-none">
+        <img src="{{ asset('images/logo-das-kapital.png') }}" alt="Das Kapital Limited" width="148" height="36" class="block h-7 w-auto sm:h-9">
+        @if($header)
+            <span class="hidden text-sm text-slate-600 sm:block">Cloud bookkeeping and AI-aided analytics</span>
+        @endif
+    </span>
+@endif

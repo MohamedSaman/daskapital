@@ -15,7 +15,7 @@ class CorporateProfile
 
     public const BRAND_NAME = self::ENTITY_NAME;
 
-    /** Short form, only where space is tight: page titles, the text logo, the hero report header. */
+    /** Short form, only where space is tight: page titles and the hero report header. */
     public const SHORT_NAME = 'Das Kapital';
 
     public const ADDRESS = 'P.O. Box 414, Vision City, Waigani, Port Moresby, Papua New Guinea';

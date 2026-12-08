@@ -100,6 +100,7 @@ class WebsiteTest extends TestCase
         $this->assertFileDoesNotExist(public_path('images/logo-kapital-png.png'));
         $this->assertFileExists(public_path('images/og-das-kapital.png'));
         $this->assertFileExists(public_path('images/logo-mark-das-kapital.png'));
+        $this->assertStringContainsString('<img src="'.asset('images/logo-das-kapital.png').'" alt="Das Kapital Limited"', $home->getContent());
 
         $copyright = '&copy; '.date('Y').' Das Kapital Limited</p>';
 
@@ -328,5 +329,35 @@ class WebsiteTest extends TestCase
             'slug' => 'png-payroll-superannuation-in-xero',
             'is_published' => true,
         ]);
+    }
+
+    public function test_logo_favicon_and_social_images_are_generated_at_the_right_sizes(): void
+    {
+        // Logos at 2x the 36px display height, transparent background.
+        foreach (['images/logo-das-kapital.png', 'images/logo-das-kapital-light.png'] as $file) {
+            [$w, $h, $type] = getimagesize(public_path($file));
+            $this->assertSame([296, 72, IMAGETYPE_PNG], [$w, $h, $type], $file);
+            $this->assertSame(6, ord(file_get_contents(public_path($file), false, null, 25, 1)), $file.' is RGBA');
+        }
+        $this->assertFileExists(public_path('images/logo-das-kapital-source.png'));
+
+        $this->assertSame([32, 32], array_slice(getimagesize(public_path('favicon-32.png')), 0, 2));
+        $this->assertSame([180, 180], array_slice(getimagesize(public_path('apple-touch-icon.png')), 0, 2));
+        $this->assertSame([512, 512], array_slice(getimagesize(public_path('images/logo-mark-das-kapital.png')), 0, 2));
+        $this->assertSame([1200, 630], array_slice(getimagesize(public_path('images/og-das-kapital.png')), 0, 2));
+
+        // favicon.ico holds 16, 32 and 48px images.
+        $ico = file_get_contents(public_path('favicon.ico'));
+        $header = unpack('vreserved/vtype/vcount', $ico);
+        $this->assertSame(1, $header['type']);
+        $sizes = [];
+        for ($i = 0; $i < $header['count']; $i++) {
+            $sizes[] = ord($ico[6 + 16 * $i]) ?: 256;
+        }
+        sort($sizes);
+        $this->assertSame([16, 32, 48], $sizes);
+
+        $html = $this->get('/')->getContent();
+        $this->assertStringContainsString('<link rel="icon" type="image/png" sizes="32x32" href="'.asset('favicon-32.png').'">', $html);
     }
 }

@@ -249,7 +249,9 @@ class HomeVisualTest extends TestCase
         preg_match('/<header.*?<\/header>/s', $html, $header);
         $this->assertStringContainsString('class="sticky top-0 z-40 border-b border-rule bg-white"', $header[0]);
         $this->assertStringNotContainsString('backdrop-blur', $header[0]);
-        $this->assertStringContainsString('<span class="mt-1 text-xs text-slate-600 hidden sm:block">Cloud bookkeeping and AI-aided analytics</span>', $header[0]);
+        // Logo image linking home: 28px mobile, 36px from sm; 14px slate-600 tagline to its right, hidden below sm.
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'"[^>]*>\s*<span class="flex items-center gap-4 whitespace-nowrap select-none">\s*<img src="'.preg_quote(asset('images/logo-das-kapital.png'), '/').'" alt="Das Kapital Limited" width="148" height="36" class="block h-7 w-auto sm:h-9">\s*<span class="hidden text-sm text-slate-600 sm:block">Cloud bookkeeping and AI-aided analytics<\/span>/', $header[0]);
+        $this->assertStringNotContainsString('font-heading', $header[0]);
     }
 
     public function test_footer_is_navy_dark_with_four_columns_and_a_bottom_bar(): void
@@ -270,8 +272,9 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('footer-nav grid grid-cols-2 gap-12 md:order-3 md:col-span-2 lg:contents', $footer);
         $this->assertStringContainsString('footer-contact md:order-2 lg:order-4', $footer);
 
-        // Column 1: white text logo, no tagline, description in white/70.
-        $this->assertStringContainsString('<span class="font-heading text-[22px] font-semibold tracking-tight text-white sm:text-2xl">Das Kapital</span>', $footer);
+        // Column 1: light logo image at 36px linking home, no tagline, description in white/70 underneath.
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-block">\s*<img src="'.preg_quote(asset('images/logo-das-kapital-light.png'), '/').'" alt="Das Kapital Limited" width="148" height="36" class="block h-9 w-auto">\s*<\/a>\s*<p class="mt-4 max-w-xs leading-relaxed text-white\/70">/', $footer);
+        $this->assertStringNotContainsString('Cloud bookkeeping and AI-aided analytics</span>', $footer);
         $this->assertStringNotContainsString('text-slate-600', $footer);
         $this->assertStringContainsString('text-white/70">Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>', $footer);
 
@@ -465,8 +468,10 @@ class HomeVisualTest extends TestCase
         $this->assertStringNotContainsStringIgnoringCase('newsreader', $html);
         $this->assertStringNotContainsString('font-serif', $html);
 
-        // Text logo in Schibsted Grotesk 600.
-        $this->assertStringContainsString('<span class="font-heading text-[22px] font-semibold tracking-tight text-brand-navy sm:text-2xl">Das Kapital</span>', $html);
+        // The hero report card header keeps "Das Kapital" as text in Schibsted Grotesk 600, not the logo image.
+        preg_match('/<section id="top".*?<\/section>/s', $html, $hero);
+        $this->assertStringContainsString('<span class="font-heading text-[15px] font-semibold tracking-tight text-brand-navy">Das Kapital</span> &middot; Monthly report', $hero[0]);
+        $this->assertStringNotContainsString('logo-das-kapital', $hero[0]);
     }
 
     public function test_reports_section_has_a_summary_card_and_a_six_bar_sample_chart(): void
