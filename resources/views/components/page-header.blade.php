@@ -23,16 +23,16 @@
     $photoClass = 'page-header-photo h-[240px] w-full rounded-2xl object-cover lg:h-[400px]';
 @endphp
 
-<section class="page-header bg-hero py-12 sm:py-16">
+<section class="page-header bg-brand-tint py-12 sm:py-16">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
         <div @class(['grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12' => $twoColumns, 'lg:items-center' => $photo])>
             <div @class(['lg:col-span-7' => $twoColumns, 'max-w-3xl' => ! $twoColumns])>
                 <nav aria-label="Breadcrumb" class="text-sm text-slate-600">
-                    <a href="{{ route('home') }}" class="hover:text-brand-teal-deep">Home</a>
+                    <a href="{{ route('home') }}" class="hover:text-brand-primary">Home</a>
                     @foreach($crumbs as $crumb)
                         <span class="mx-1.5" aria-hidden="true">/</span>
                         @if($crumb['url'] ?? null)
-                            <a href="{{ $crumb['url'] }}" class="hover:text-brand-teal-deep">{{ $crumb['label'] }}</a>
+                            <a href="{{ $crumb['url'] }}" class="hover:text-brand-primary">{{ $crumb['label'] }}</a>
                         @else
                             <span aria-current="page" class="text-ink">{{ $crumb['label'] }}</span>
                         @endif
@@ -43,7 +43,7 @@
                     <div class="mt-8">{{ $above }}</div>
                 @endisset
 
-                <h1 @class(['type-page-h1', 'mt-6' => ! isset($above), 'mt-5' => isset($above)])>{{ $title }}</h1>
+                <h1 @class(['type-page-h1 text-brand-primary', 'mt-6' => ! isset($above), 'mt-5' => isset($above)])>{{ $title }}</h1>
 
                 {{ $meta ?? '' }}
 

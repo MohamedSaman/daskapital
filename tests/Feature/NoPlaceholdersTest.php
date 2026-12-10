@@ -43,6 +43,13 @@ class NoPlaceholdersTest extends TestCase
 
         $this->assertNotEmpty(Post::published()->get(), 'The seeder should publish at least one insight.');
 
+        // The eight industry pages from INDUSTRIES.md are all checked; the removed Start-ups page is not one of them.
+        $industryUrls = array_values(array_filter($urls, fn ($url) => str_contains($url, '/industries/')));
+        $this->assertCount(8, $industryUrls);
+        $this->assertContains(route('sectors.show', 'construction-contracting-png'), $industryUrls);
+        $this->assertContains(route('sectors.show', 'mining-resource-suppliers-png'), $industryUrls);
+        $this->assertNotContains(url('/industries/startups-moving-off-manual-books-png'), $industryUrls);
+
         foreach ($urls as $url) {
             $html = $this->get($url)->assertOk()->getContent();
             $this->assertStringNotContainsString('[To confirm', $html, "Marker found on {$url}");

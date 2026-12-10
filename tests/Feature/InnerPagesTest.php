@@ -77,7 +77,7 @@ class InnerPagesTest extends TestCase
             $html = $this->html($url);
             $header = $this->section($html, 'page-header');
 
-            $this->assertStringContainsString('page-header bg-hero py-12 sm:py-16', $header, $url);
+            $this->assertStringContainsString('page-header bg-brand-tint py-12 sm:py-16', $header, $url);
             $this->assertStringContainsString('<nav aria-label="Breadcrumb" class="text-sm text-slate-600">', $header, $url);
             $this->assertMatchesRegularExpression('/<h1 class="type-page-h1[^"]*">/', $header, $url);
             $this->assertSame(1, substr_count($html, '<h1'), "{$url} has one H1");
@@ -138,19 +138,19 @@ class InnerPagesTest extends TestCase
         $this->assertMatchesRegularExpression('/<img src="[^"]+images\/about\/office\.webp" alt="The Das Kapital Limited office" width="'.$width.'" height="'.$height.'"[^>]*class="page-header-photo /', $header);
     }
 
-    public function test_about_sections_alternate_with_one_navy_band(): void
+    public function test_about_sections_alternate_with_one_primary_band(): void
     {
         $html = $this->html('/about');
 
         $this->assertSame([
-            'page-header:bg-hero',
+            'page-header:bg-brand-tint',
             'why-we-started:bg-white',
-            'mission:bg-brand-navy',
+            'mission:bg-brand-primary',
             'values:bg-white',
             'steps-strip:bg-page',
             'closing-cta:bg-white',
         ], $this->sectionOrder($html));
-        $this->assertSame(1, substr_count($html, 'bg-brand-navy py-14'), 'one navy band');
+        $this->assertSame(1, substr_count($html, 'bg-brand-primary py-14'), 'one primary band');
     }
 
     public function test_about_why_we_started_uses_the_editorial_grid(): void
@@ -163,11 +163,11 @@ class InnerPagesTest extends TestCase
         $this->assertStringContainsString('<div class="lg:col-span-8">', $section);
     }
 
-    public function test_about_mission_and_vision_are_two_statements_on_navy(): void
+    public function test_about_mission_and_vision_are_two_statements_on_primary(): void
     {
         preg_match('/<section id="mission".*?<\/section>/s', $this->html('/about'), $band);
 
-        $this->assertSame(2, substr_count($band[0], '<h2 class="text-sm font-semibold text-brand-teal">'));
+        $this->assertSame(2, substr_count($band[0], '<h2 class="text-sm font-semibold text-brand-tint-strong">'));
         $this->assertStringContainsString('>Our mission</h2>', $band[0]);
         $this->assertStringContainsString('>Our vision</h2>', $band[0]);
         $this->assertSame(2, substr_count($band[0], '<p class="mt-4 font-heading text-2xl leading-snug font-semibold tracking-tight text-white">'));
@@ -180,7 +180,7 @@ class InnerPagesTest extends TestCase
         preg_match('/<section id="values".*?<\/section>/s', $this->html('/about'), $values);
 
         $this->assertStringContainsString('grid grid-cols-1 gap-10 md:grid-cols-3', $values[0]);
-        $this->assertSame(3, substr_count($values[0], 'flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/12'));
+        $this->assertSame(3, substr_count($values[0], 'flex h-12 w-12 items-center justify-center rounded-lg bg-brand-tint-strong'));
         foreach (['Accuracy.', 'Confidentiality.', 'Client-focused advice.'] as $value) {
             $this->assertStringContainsString('<h3 class="mt-5 type-h3">'.$value.'</h3>', $values[0]);
         }
@@ -193,7 +193,7 @@ class InnerPagesTest extends TestCase
         $this->assertStringContainsString('>How we work with you</h2>', $strip);
         $this->assertStringContainsString('href="'.route('process').'"', $strip);
         $this->assertStringContainsString('>See how we work</a>', $strip);
-        $this->assertSame(5, substr_count($strip, 'font-heading text-4xl leading-none font-semibold text-brand-teal-deep'));
+        $this->assertSame(5, substr_count($strip, 'font-heading text-4xl leading-none font-semibold text-brand-primary'));
         foreach (CorporateProfile::howWeWork() as $step) {
             $this->assertStringContainsString($step['title'], $strip);
         }
@@ -205,12 +205,12 @@ class InnerPagesTest extends TestCase
     {
         $html = $this->html('/services');
 
-        $this->assertSame(['page-header:bg-hero', 'services:bg-white', 'steps-strip:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html));
+        $this->assertSame(['page-header:bg-brand-tint', 'services:bg-white', 'steps-strip:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html));
         $this->assertStringNotContainsString('page-header-photo', $html);
 
         preg_match('/<section id="services".*?<\/section>/s', $html, $grid);
         $this->assertStringContainsString('service-grid grid grid-cols-1 lg:grid-cols-2', $grid[0]);
-        $this->assertSame(4, substr_count($grid[0], 'flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/12'));
+        $this->assertSame(4, substr_count($grid[0], 'flex h-12 w-12 items-center justify-center rounded-lg bg-brand-tint-strong'));
         // On white the hover is page-white, not white.
         $this->assertSame(4, substr_count($grid[0], 'hover:bg-page'));
         $this->assertStringNotContainsString('hover:bg-white', $grid[0]);
@@ -228,10 +228,10 @@ class InnerPagesTest extends TestCase
             $url = '/services/'.$service['slug'];
             $header = $this->section($this->html($url), 'page-header');
 
-            $this->assertMatchesRegularExpression('/<div class="mt-8">\s*<span class="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal\/12" aria-hidden="true">\s*<svg[^>]*class="h-6 w-6 text-brand-teal-deep"/s', $header, $url);
-            $this->assertMatchesRegularExpression('/<\/span>\s*<\/div>\s*<h1 class="type-page-h1 mt-5">/', $header, "{$url} icon above the H1");
+            $this->assertMatchesRegularExpression('/<div class="mt-8">\s*<span class="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-tint-strong" aria-hidden="true">\s*<svg[^>]*class="h-6 w-6 text-brand-accent"/s', $header, $url);
+            $this->assertMatchesRegularExpression('/<\/span>\s*<\/div>\s*<h1 class="type-page-h1 text-brand-primary mt-5">/', $header, "{$url} icon above the H1");
             $this->assertStringContainsString(e($service['tagline']), $header, $url);
-            $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('book-assessment'), '/').'" data-quick-booking class="inline-flex h-12 items-center rounded-lg bg-brand-navy[^"]*">\s*Book a free assessment\s*<\/a>/', $header, $url);
+            $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('book-assessment'), '/').'" data-quick-booking class="inline-flex h-12 items-center rounded-lg bg-brand-primary[^"]*">\s*Book a free assessment\s*<\/a>/', $header, $url);
 
             if ($service['image']) {
                 $this->assertStringContainsString('page-header-photo', $header, "{$url} photo");
@@ -242,14 +242,14 @@ class InnerPagesTest extends TestCase
         }
     }
 
-    public function test_service_whats_included_is_a_two_column_checklist_with_deep_teal_checks(): void
+    public function test_service_whats_included_is_a_two_column_checklist_with_accent_checks(): void
     {
         $service = CorporateProfile::services()[0];
         preg_match('/<section id="included".*?<\/section>/s', $this->html('/services/'.$service['slug']), $included);
 
         $this->assertStringContainsString(">What's included</h2>", $included[0]);
         $this->assertStringContainsString('grid grid-cols-1 gap-x-10 border-t border-rule sm:grid-cols-2', $included[0]);
-        $this->assertSame(count($service['deliverables']), substr_count($included[0], 'class="mt-0.5 h-5 w-5 shrink-0 text-brand-teal-deep"'));
+        $this->assertSame(count($service['deliverables']), substr_count($included[0], 'class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent"'));
     }
 
     public function test_what_you_get_appears_on_cloud_bookkeeping_only(): void
@@ -296,7 +296,7 @@ class InnerPagesTest extends TestCase
             preg_match('/<section id="related".*?<\/section>/s', $this->html('/services/'.$service['slug']), $related);
             $this->assertNotEmpty($related, $service['slug']);
             $this->assertStringContainsString('divide-y divide-rule border-y border-rule', $related[0]);
-            $this->assertSame(2, substr_count($related[0], 'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12'));
+            $this->assertSame(2, substr_count($related[0], 'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-tint-strong'));
             foreach ($service['related'] as $link) {
                 $this->assertStringContainsString('href="'.url($link['path']).'"', $related[0]);
             }
@@ -311,11 +311,11 @@ class InnerPagesTest extends TestCase
     public function test_service_sections_alternate_white_and_page_white(): void
     {
         $this->assertSame(
-            ['page-header:bg-hero', 'included:bg-white', 'outcomes:bg-page', 'questions:bg-white', 'related:bg-page', 'closing-cta:bg-white'],
+            ['page-header:bg-brand-tint', 'included:bg-white', 'outcomes:bg-page', 'questions:bg-white', 'related:bg-page', 'closing-cta:bg-white'],
             $this->sectionOrder($this->html('/services/cloud-bookkeeping-png'))
         );
         $this->assertSame(
-            ['page-header:bg-hero', 'included:bg-white', 'questions:bg-page', 'related:bg-white', 'closing-cta:bg-page'],
+            ['page-header:bg-brand-tint', 'included:bg-white', 'questions:bg-page', 'related:bg-white', 'closing-cta:bg-page'],
             $this->sectionOrder($this->html('/services/ai-financial-analytics'))
         );
     }
@@ -326,61 +326,83 @@ class InnerPagesTest extends TestCase
     {
         $html = $this->html('/industries');
 
-        $this->assertSame(['page-header:bg-hero', 'industries:bg-white', 'closing-cta:bg-page'], $this->sectionOrder($html));
+        $this->assertSame(['page-header:bg-brand-tint', 'industries:bg-white', 'starting-out:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html));
         $this->assertStringNotContainsString('page-header-photo', $html);
         $this->assertStringNotContainsString('<table', $html);
 
+        // Intro, worded as in INDUSTRIES.md.
+        $this->assertStringContainsString('Every industry has its own bookkeeping problems. Here is what we focus on for each. Our AI-aided tools handle the routine data work, and our experienced team reviews every set of books, so you get accurate records and clear advice you can act on.', $this->section($html, 'page-header'));
+
+        // Eight photo tiles, each with its focus line; no booking tile in the grid.
         preg_match('/<section id="industries".*?<\/section>/s', $html, $section);
         $sectors = CorporateProfile::sectors();
-        $this->assertSame(count($sectors), substr_count($section[0], 'industry-tile group relative flex h-[180px]'));
+        $this->assertCount(8, $sectors);
+        $this->assertSame(8, substr_count($section[0], 'industry-tile group relative flex h-[180px]'));
+        $this->assertStringNotContainsString('industry-cta', $section[0]);
         foreach ($sectors as $sector) {
             $this->assertMatchesRegularExpression(
-                '/<a\s+href="'.preg_quote(route('sectors.show', $sector['slug']), '/').'".*?<\/a>\s*<p class="industry-focus mt-3 text-sm text-slate-600">'.preg_quote(e($sector['description']), '/').'<\/p>/s',
+                '/<a\s+href="'.preg_quote(route('sectors.show', $sector['slug']), '/').'".*?<\/a>\s*<p class="industry-focus mt-3 text-sm text-slate-600">'.preg_quote(e($sector['focusLine']), '/').'<\/p>/s',
                 $section[0],
                 $sector['slug']
             );
         }
         // The home page tiles carry no focus line.
         $this->assertStringNotContainsString('industry-focus', $this->html('/'));
+
+        // The start-ups block, then the closing block with its button.
+        preg_match('/<section id="starting-out".*?<\/section>/s', $html, $starting);
+        $this->assertStringContainsString('<h2 class="max-w-3xl type-h2">Starting a business or moving off manual books?</h2>', $starting[0]);
+        $this->assertStringContainsString('Whatever your industry, we can help you set up properly from the start: registering your records, choosing the right accounting system, and moving from paper or spreadsheets to clean digital books.', $starting[0]);
+
+        $closing = $this->section($html, 'closing-cta');
+        $this->assertStringContainsString('<h2 class="type-h2">Not sure where you fit?</h2>', $closing);
+        $this->assertStringContainsString('Book a free assessment and we will tell you what your business needs.', $closing);
+        $this->assertMatchesRegularExpression('/data-quick-booking class="[^"]*bg-brand-primary[^"]*">\s*Book a free assessment\s*<\/a>/', $closing);
     }
 
     // 6. Industry page template
 
-    public function test_every_industry_page_has_its_photo_two_columns_and_other_industries(): void
+    public function test_every_industry_page_has_header_description_checklist_outcome_and_other_industries(): void
     {
         $sectors = CorporateProfile::sectors();
-        $byKey = array_column(CorporateProfile::services(), null, 'id');
 
         foreach ($sectors as $sector) {
             $url = '/industries/'.$sector['slug'];
             $html = $this->html($url);
 
-            $this->assertSame(['page-header:bg-hero', 'problems-help:bg-white', 'other-industries:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html), $url);
+            $this->assertSame(['page-header:bg-brand-tint', 'overview:bg-white', 'other-industries:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html), $url);
+
+            // Header: "Bookkeeping for <name>" (lower-case first letter, except NGOs), the focus line as the lead, the photo.
+            $header = $this->section($html, 'page-header');
+            $this->assertStringContainsString('>Bookkeeping for '.e(CorporateProfile::inSentence($sector['name'])).'</h1>', $header, $url);
+            $this->assertStringContainsString(e($sector['focusLine']), $header, $url);
 
             // Header photo: the same photo the tile uses, else the industry photo.
             $photo = IndustryPhoto::header($sector);
             $this->assertNotNull($photo, $url);
-            $header = $this->section($html, 'page-header');
             $this->assertStringContainsString('page-header-photo', $header, $url);
             $this->assertStringContainsString($photo['src'], $header, $url);
             if ($tile = IndustryPhoto::tile($sector)) {
                 $this->assertSame($tile['src'], $photo['src'], "{$url} header and tile agree");
             }
 
-            preg_match('/<section id="problems-help".*?<\/section>/s', $html, $cols);
-            $this->assertMatchesRegularExpression('/<div class="lg:col-span-5">\s*<h2 class="type-h2">Common problems we fix<\/h2>\s*<ul class="mt-8 divide-y divide-rule border-y border-rule">/', $cols[0], $url);
-            $this->assertSame(count($sector['painPoints']), substr_count($cols[0], '<li class="py-4 text-base text-ink">'), $url);
-            $this->assertMatchesRegularExpression('/<div class="lg:col-span-7">\s*<h2 class="type-h2">How we help<\/h2>/', $cols[0], $url);
-
-            $matched = array_filter(array_map(fn ($key) => $byKey[$key] ?? null, $sector['serviceKeys'] ?? []));
-            $this->assertSame(count($matched), substr_count($cols[0], 'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12'), "{$url} icon squares");
-            foreach ($matched as $service) {
-                $this->assertStringContainsString('href="'.route('services.show', $service['slug']).'"', $cols[0], $url);
+            // Description, "How we help" checklist with accent checks, the outcome on the tint.
+            preg_match('/<section id="overview".*?<\/section>/s', $html, $overview);
+            $this->assertStringContainsString('<p class="industry-description type-lead text-slate-700 lg:col-span-8">'.e($sector['description']).'</p>', $overview[0], $url);
+            $this->assertStringContainsString('<h2 class="type-h2 mt-6 lg:col-span-4 lg:col-start-1">How we help</h2>', $overview[0], $url);
+            $this->assertSame(count($sector['howWeHelp']), substr_count($overview[0], 'class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent"'), $url);
+            foreach ($sector['howWeHelp'] as $item) {
+                $this->assertStringContainsString('<span>'.e($item).'</span>', $overview[0], $url);
             }
+            $this->assertStringContainsString('<p class="industry-outcome rounded-xl bg-brand-tint px-6 py-5 text-lg text-ink lg:col-span-8 lg:col-start-5"><strong class="font-semibold">Outcome:</strong> '.e($sector['outcome']).'</p>', $overview[0], $url);
+
+            // The old sections are gone.
+            $this->assertStringNotContainsString('Common problems we fix', $html, $url);
+            $this->assertStringNotContainsString('matched-services', $html, $url);
 
             preg_match('/<section id="other-industries".*?<\/section>/s', $html, $others);
             $this->assertStringContainsString('<h2 class="type-h2">Industries we work with</h2>', $others[0]);
-            $this->assertStringContainsString('industry-tiles-small sm:grid-cols-3 lg:grid-cols-6', $others[0]);
+            $this->assertStringContainsString('industry-tiles-small sm:grid-cols-3 lg:grid-cols-4', $others[0]);
             $this->assertSame(count($sectors) - 1, substr_count($others[0], 'industry-tile group relative flex aspect-[4/3]'), $url);
             $this->assertStringNotContainsString('href="'.route('sectors.show', $sector['slug']).'"', $others[0], "{$url} does not list itself");
             $this->assertStringNotContainsString('industry-cta', $others[0]);
@@ -393,7 +415,7 @@ class InnerPagesTest extends TestCase
     {
         $html = $this->html('/how-we-work');
 
-        $this->assertSame(['page-header:bg-hero', 'steps:bg-white', 'closing-cta:bg-page'], $this->sectionOrder($html));
+        $this->assertSame(['page-header:bg-brand-tint', 'steps:bg-white', 'closing-cta:bg-page'], $this->sectionOrder($html));
         $this->assertStringNotContainsString('page-header-photo', $html);
         $this->assertStringNotContainsString('<table', $html);
         $this->assertStringNotContainsString('overflow-x-auto', $html);
@@ -401,7 +423,7 @@ class InnerPagesTest extends TestCase
 
         preg_match('/<section id="steps".*?<\/section>/s', $html, $steps);
         $howWeWork = CorporateProfile::howWeWork();
-        $this->assertSame(count($howWeWork), substr_count($steps[0], 'font-heading text-5xl leading-none font-semibold text-brand-teal-deep sm:text-6xl'));
+        $this->assertSame(count($howWeWork), substr_count($steps[0], 'font-heading text-5xl leading-none font-semibold text-brand-primary sm:text-6xl'));
         $this->assertSame(count($howWeWork) - 1, substr_count($steps[0], 'w-px bg-rule'), 'a rule joins each number to the next');
 
         // What we do and what we need from you: stacked on mobile, side by side from md.
@@ -449,7 +471,7 @@ class InnerPagesTest extends TestCase
         $html = $this->html('/insights/'.$post->slug);
         $header = $this->section($html, 'page-header');
 
-        $this->assertMatchesRegularExpression('/<h1 class="type-page-h1 mt-6">[^<]+<\/h1>\s*<p class="article-meta mt-4 text-sm text-slate-600">\s*'.preg_quote(e($post->category), '/').' &middot;\s*<time datetime="'.$post->published_at->toDateString().'">'.$post->published_at->format('j M Y').'<\/time>\s*&middot; '.$post->read_minutes.' min read/', $header);
+        $this->assertMatchesRegularExpression('/<h1 class="type-page-h1 text-brand-primary mt-6">[^<]+<\/h1>\s*<p class="article-meta mt-4 text-sm text-slate-600">\s*'.preg_quote(e($post->category), '/').' &middot;\s*<time datetime="'.$post->published_at->toDateString().'">'.$post->published_at->format('j M Y').'<\/time>\s*&middot; '.$post->read_minutes.' min read/', $header);
         $this->assertStringContainsString('<div class="article-body max-w-[68ch] text-lg text-ink">', $html);
 
         preg_match('/<section id="more-insights".*?<\/section>/s', $html, $more);
@@ -510,7 +532,7 @@ class InnerPagesTest extends TestCase
     public function test_contact_has_details_with_icon_squares_left_and_the_form_card_right(): void
     {
         $html = $this->html('/contact');
-        $this->assertSame(['page-header:bg-hero', 'contact-details:bg-white'], $this->sectionOrder($html));
+        $this->assertSame(['page-header:bg-brand-tint', 'contact-details:bg-white'], $this->sectionOrder($html));
         $this->assertStringNotContainsString('page-header-photo', $html);
 
         preg_match('/<section id="contact-details".*?<\/section>/s', $html, $section);
@@ -524,7 +546,7 @@ class InnerPagesTest extends TestCase
         $this->assertStringContainsString('wire:submit="submit"', substr($section[0], $form));
         $this->assertStringContainsString('rounded-2xl border border-rule bg-white p-6 sm:p-8', substr($section[0], $form), 'form in a card');
 
-        $this->assertSame(4, substr_count($section[0], 'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12'));
+        $this->assertSame(4, substr_count($section[0], 'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-tint-strong'));
         foreach (['Phone', 'WhatsApp', 'Email', 'Postal address'] as $label) {
             $this->assertStringContainsString('<dt class="text-sm text-slate-600">'.$label.'</dt>', $section[0]);
         }
@@ -541,7 +563,7 @@ class InnerPagesTest extends TestCase
         $html = $this->html('/book-assessment');
         $header = $this->section($html, 'page-header');
 
-        $this->assertSame(['page-header:bg-hero'], $this->sectionOrder($html));
+        $this->assertSame(['page-header:bg-brand-tint'], $this->sectionOrder($html));
         $this->assertStringContainsString('grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12', $header);
 
         $left = strpos($header, '<div class="lg:col-span-7">');
@@ -571,9 +593,9 @@ class InnerPagesTest extends TestCase
             preg_match('/<section class="status-page.*?<\/section>/s', $html, $section);
 
             $this->assertStringContainsString('mx-auto max-w-2xl px-6 text-center', $section[0]);
-            $this->assertStringContainsString('mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-teal/12', $section[0]);
+            $this->assertStringContainsString('mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-tint-strong', $section[0]);
             $this->assertStringContainsString('<path d="M20 6 9 17l-5-5"/>', $section[0], 'check icon');
-            $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-flex h-12 items-center rounded-lg bg-brand-navy[^"]*">Back to home<\/a>/', $section[0]);
+            $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-flex h-12 items-center rounded-lg bg-brand-primary[^"]*">Back to home<\/a>/', $section[0]);
             $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('insights.index'), '/').'" class="inline-flex h-12 items-center rounded-lg border border-rule[^"]*">Read our latest insights<\/a>/', $section[0]);
         }
     }
@@ -585,7 +607,7 @@ class InnerPagesTest extends TestCase
 
         $this->assertStringContainsString('text-center', $section[0]);
         $this->assertStringContainsString('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', $section[0], 'search icon');
-        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('book-assessment'), '/').'" data-quick-booking class="inline-flex h-12[^"]*bg-brand-navy[^"]*">Book a free assessment<\/a>/', $section[0]);
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('book-assessment'), '/').'" data-quick-booking class="inline-flex h-12[^"]*bg-brand-primary[^"]*">Book a free assessment<\/a>/', $section[0]);
         foreach ([['home', 'Home'], ['services.index', 'Services'], ['contact', 'Contact']] as [$route, $label]) {
             $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route($route), '/').'" class="inline-flex h-12 items-center rounded-lg border border-rule[^"]*">'.$label.'<\/a>/', $section[0], $label);
         }
@@ -610,7 +632,7 @@ class InnerPagesTest extends TestCase
         foreach (['/', '/industries', '/industries/agriculture-businesses-png'] as $url) {
             $html = $this->html($url);
             $this->assertStringContainsString('NGOs and <span class="whitespace-nowrap">not-for-profits</span>', $html, $url);
-            $this->assertStringContainsString('<span class="whitespace-nowrap">Start-ups</span> and growing businesses', $html, $url);
+            $this->assertStringContainsString('Mining and <span class="whitespace-nowrap">resource-sector</span> suppliers', $html, $url);
         }
     }
 

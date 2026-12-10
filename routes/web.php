@@ -11,6 +11,8 @@ Route::get('/services', [SiteController::class, 'servicesIndex'])->name('service
 Route::get('/services/{slug}', [SiteController::class, 'serviceShow'])->name('services.show');
 Route::permanentRedirect('/ai-studio', '/services/ai-financial-analytics');
 Route::get('/industries', [SiteController::class, 'sectorsIndex'])->name('sectors.index');
+// Start-ups stopped being an industry on 10 December 2026; it is now a block on the industries page.
+Route::permanentRedirect('/industries/startups-moving-off-manual-books-png', '/industries');
 Route::get('/industries/{slug}', [SiteController::class, 'sectorShow'])->name('sectors.show');
 Route::get('/how-we-work', [SiteController::class, 'process'])->name('process');
 Route::get('/insights', [SiteController::class, 'insightsIndex'])->name('insights.index');

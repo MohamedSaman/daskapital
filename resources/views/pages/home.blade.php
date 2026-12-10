@@ -56,11 +56,11 @@
             ['line' => 'Supplier invoice (duplicate)', 'amount' => '2,150', 'status' => 'Flagged', 'mobile' => true],
         ];
     @endphp
-    <section id="top" class="bg-hero pt-12 pb-16 sm:pt-16 sm:pb-20">
+    <section id="top" class="bg-brand-tint pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[45fr_55fr]">
                 <div class="lg:self-center">
-                    <h1 class="type-h1 text-brand-navy lg:text-[2.75rem] xl:text-[3.5rem]">
+                    <h1 class="type-h1 text-brand-primary lg:text-[2.75rem] xl:text-[3.5rem]">
                         Smarter numbers. Stronger business. Built for Papua New Guinea.
                     </h1>
 
@@ -71,18 +71,18 @@
                     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                         <a
                             href="{{ route('book-assessment') }}" data-quick-booking
-                            class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark lg:w-auto"
+                            class="inline-flex h-12 w-full items-center justify-center rounded-lg bg-brand-primary px-6 text-base font-semibold text-white transition-colors hover:bg-brand-primary-dark lg:w-auto"
                         >
                             Book a free assessment
                         </a>
-                        <a href="{{ route('process') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">See how we work</a>
+                        <a href="{{ route('process') }}" class="text-sm font-semibold text-brand-primary underline underline-offset-4 hover:text-brand-primary-dark">See how we work</a>
                     </div>
 
-                    {{-- Trust row: a deep-teal check per item, directly under the buttons --}}
+                    {{-- Trust row: an accent check per item, directly under the buttons --}}
                     <ul class="hero-trust mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700 lg:gap-x-8">
                         @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
                             <li class="trust-item flex items-center gap-2">
-                                <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-teal-deep" />
+                                <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-accent" />
                                 {{ $item }}
                             </li>
                         @endforeach
@@ -110,7 +110,7 @@
                     {{-- Compact card: three lines from 640px; below 640px two (the payment and the flagged duplicate) and no Amount column. --}}
                     <div class="report-card relative mx-4 -mt-10 rounded-xl border border-card-rule bg-white text-ink shadow-card lg:absolute lg:top-[calc(520px+24px)] lg:-left-12 lg:mx-0 lg:mt-0 lg:w-[var(--card-w)] lg:-translate-y-full">
                         <div class="border-b border-card-rule px-4 py-1.5">
-                            <p class="text-sm text-slate-600"><span class="font-heading text-[15px] font-semibold tracking-tight text-brand-navy">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
+                            <p class="text-sm text-slate-600"><span class="font-heading text-[15px] font-semibold tracking-tight text-ink">Das Kapital</span> &middot; Monthly report &middot; Sample</p>
                         </div>
 
                         <table class="w-full text-left text-sm">
@@ -131,7 +131,7 @@
                                                 <span class="ledger-pending justify-self-end text-slate-600" aria-hidden="true">&hellip;</span>
                                                 <span @class([
                                                     'ledger-final status-pill inline-flex rounded-full px-2.5 text-sm leading-5 font-semibold',
-                                                    'bg-brand-teal/8 text-brand-teal-deep' => $row['status'] === 'Matched',
+                                                    'bg-brand-tint-strong text-brand-primary' => $row['status'] === 'Matched',
                                                     'bg-flag-bg text-flag' => $row['status'] === 'Flagged',
                                                 ])>{{ $row['status'] }}</span>
                                             </span>
@@ -179,7 +179,7 @@
                 <thead role="rowgroup" class="max-md:sr-only">
                     <tr role="row" class="border-b border-rule text-sm">
                         <th scope="col" role="columnheader" class="pr-4 pb-3 font-semibold text-slate-600">Without us</th>
-                        <th scope="col" role="columnheader" class="border-l border-rule pb-3 pl-4 font-semibold text-brand-teal-deep">With Das Kapital</th>
+                        <th scope="col" role="columnheader" class="border-l border-rule pb-3 pl-4 font-semibold text-brand-primary">With Das Kapital</th>
                     </tr>
                 </thead>
                 <tbody role="rowgroup" class="divide-y divide-rule max-md:block">
@@ -187,8 +187,8 @@
                         <tr role="row" class="comparison-row max-md:block max-md:py-5">
                             <th scope="row" role="rowheader" class="block font-normal text-slate-600 md:table-cell md:py-5 md:pr-4 md:align-top">{{ $row['problem'] }}</th>
                             <td role="cell" class="mt-2 block md:mt-0 md:table-cell md:border-l md:border-rule md:py-5 md:pl-4 md:align-top">
-                                <span class="flex items-start gap-2 text-brand-navy">
-                                    <x-icon name="check" class="mt-1 h-5 w-5 shrink-0 text-brand-teal-deep" />
+                                <span class="flex items-start gap-2 text-ink">
+                                    <x-icon name="check" class="mt-1 h-5 w-5 shrink-0 text-brand-accent" />
                                     <span>{{ $row['fix'] }}</span>
                                 </span>
                             </td>
@@ -213,18 +213,18 @@
     </section>
 
     {{-- How we work: the only numbered list on the site --}}
-    <section id="process" class="bg-brand-navy py-16 text-white sm:py-20">
+    <section id="process" class="bg-brand-primary py-16 text-white sm:py-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <h2 class="type-h2 text-white">How we work with you</h2>
-            {{-- Timeline from lg: numerals on one thin teal line. Below lg: a vertical list. --}}
-            <ol class="relative mt-12 grid grid-cols-1 gap-y-10 lg:grid-cols-5 lg:gap-x-8 lg:before:absolute lg:before:top-6 lg:before:right-[17%] lg:before:left-0 lg:before:h-px lg:before:bg-brand-teal">
+            {{-- Timeline from lg: numerals on one thin tint-strong line. Below lg: a vertical list. --}}
+            <ol class="relative mt-12 grid grid-cols-1 gap-y-10 lg:grid-cols-5 lg:gap-x-8 lg:before:absolute lg:before:top-6 lg:before:right-[17%] lg:before:left-0 lg:before:h-px lg:before:bg-brand-tint-strong">
                 @foreach($howWeWork as $index => $item)
                     <li class="grid grid-cols-[3.5rem_1fr] gap-x-4 lg:block">
-                        <span class="relative inline-block bg-brand-navy font-heading text-5xl leading-none font-semibold text-brand-teal lg:pr-4">{{ $index + 1 }}</span>
+                        <span class="relative inline-block bg-brand-primary font-heading text-5xl leading-none font-semibold text-brand-tint-strong lg:pr-4">{{ $index + 1 }}</span>
                         <div class="lg:mt-6">
                             {{-- Titles wrap only between words: no auto hyphens, and a hyphenated word stays on one line. --}}
                             <h3 class="type-h3 hyphens-none text-white">{!! preg_replace('/(\S+-\S+)/', '<span class="whitespace-nowrap">$1</span>', e($item['title'])) !!}</h3>
-                            <p class="mt-2 text-base text-white/80">{{ $item['description'] }}</p>
+                            <p class="mt-2 text-base text-white">{{ $item['description'] }}</p>
                         </div>
                     </li>
                 @endforeach
@@ -233,7 +233,7 @@
     </section>
 
     {{-- Who we work with: editorial grid --}}
-    <section id="industries" class="bg-white py-16 sm:py-20">
+    <section id="industries" class="bg-page py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <div class="lg:sticky lg:top-28">
@@ -250,7 +250,7 @@
     </section>
 
     {{-- Reports in plain language --}}
-    <section id="reports" class="bg-page py-16 sm:py-20">
+    <section id="reports" class="bg-white py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <h2 class="type-h2">Reports in plain language</h2>
@@ -274,7 +274,7 @@
                     <figcaption class="px-5 pb-4 text-xs text-slate-600">Sample for illustration only.</figcaption>
                 </figure>
 
-                {{-- Plain SVG bar chart: teal bars, the latest month in navy. --}}
+                {{-- Plain SVG bar chart: accent bars, the latest month in primary-dark. --}}
                 <figure class="cash-chart">
                     <p class="text-sm text-slate-600">Sample</p>
                     <svg viewBox="0 0 {{ $chart['width'] }} 200" width="{{ $chart['width'] }}" height="200" class="mt-3 h-auto w-full max-w-[340px]" role="img" aria-labelledby="cash-chart-title">
@@ -292,7 +292,7 @@
                                 <title>{{ $month }}: K {{ number_format($value) }}</title>
                                 <path
                                     d="M{{ $x }},{{ $chart['base'] }} V{{ $y + 4 }} Q{{ $x }},{{ $y }} {{ $x + 4 }},{{ $y }} H{{ $x + $w - 4 }} Q{{ $x + $w }},{{ $y }} {{ $x + $w }},{{ $y + 4 }} V{{ $chart['base'] }} Z"
-                                    fill="{{ $loop->last ? '#123B5C' : '#22B7A7' }}"
+                                    fill="{{ $loop->last ? '#075985' : '#0284C7' }}"
                                 />
                                 <text x="{{ $cx }}" y="{{ $y - 7 }}" text-anchor="middle" font-size="13" fill="{{ $loop->last ? '#0F2233' : '#475569' }}" @if($loop->last) font-weight="600" @endif>K{{ number_format($value / 1000, 1) }}k</text>
                                 <text x="{{ $cx }}" y="{{ $chart['base'] + 20 }}" text-anchor="middle" font-size="13" fill="#475569">{{ $month }}</text>
@@ -305,7 +305,7 @@
     </section>
 
     {{-- Why: editorial grid, text grid right, no boxes --}}
-    <section id="why" class="bg-white py-16 sm:py-20">
+    <section id="why" class="bg-page py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <h2 class="type-h2 lg:sticky lg:top-28">Why businesses choose Das Kapital Limited</h2>
@@ -323,11 +323,11 @@
 
     @if($posts->isNotEmpty())
         {{-- Latest insights: cards allowed here --}}
-        <section id="insights" class="bg-page py-16 sm:py-20">
+        <section id="insights" class="bg-white py-16 sm:py-20">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <div class="flex flex-wrap items-baseline justify-between gap-4">
                     <h2 class="type-h2">Latest insights</h2>
-                    <a href="{{ route('insights.index') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">All insights</a>
+                    <a href="{{ route('insights.index') }}" class="text-sm font-semibold text-brand-primary underline underline-offset-4 hover:text-brand-primary-dark">All insights</a>
                 </div>
                 <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
                     @foreach($posts as $post)
@@ -338,18 +338,18 @@
         </section>
     @endif
 
-    {{-- Closing --}}
-    <section id="contact" class="bg-brand-navy py-16 text-white sm:py-20">
+    {{-- Closing: light tint, primary heading, slate-700 text, primary button. The footer below stays dark. --}}
+    <section id="contact" class="bg-brand-tint py-16 sm:py-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
-            <h2 class="max-w-3xl type-h2 text-white">Find out where your books stand</h2>
-            <p class="mt-4 type-lead text-white/80">
+            <h2 class="max-w-3xl type-h2 text-brand-primary">Find out where your books stand</h2>
+            <p class="mt-4 type-lead text-slate-700">
                 Book a free assessment. We'll review your current bookkeeping and tell you what it would take to get it current.
             </p>
-            <a href="{{ route('book-assessment') }}" data-quick-booking class="mt-8 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white">
+            <a href="{{ route('book-assessment') }}" data-quick-booking class="mt-8 inline-flex h-12 items-center rounded-lg bg-brand-primary px-6 text-base font-semibold text-white transition-colors hover:bg-brand-primary-dark">
                 Book a free assessment
             </a>
-            <p class="mt-5 text-base text-white/80">
-                Or call <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-white underline underline-offset-4">{{ \App\Data\CorporateProfile::PHONE }}</a>
+            <p class="mt-5 text-base text-slate-700">
+                Or call <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="font-semibold text-brand-primary underline underline-offset-4 hover:text-brand-primary-dark">{{ \App\Data\CorporateProfile::PHONE }}</a>
             </p>
         </div>
     </section>

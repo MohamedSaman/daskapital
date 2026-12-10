@@ -202,7 +202,7 @@ class WebsiteTest extends TestCase
 
         $this->get('/industries/ngos-not-for-profit-png')->assertOk()
             ->assertSee('Bookkeeping for NGOs and not-for-profits')
-            ->assertSee('Common problems we fix')
+            ->assertDontSee('Common problems we fix')
             ->assertSee('How we help');
     }
 
@@ -332,14 +332,21 @@ class WebsiteTest extends TestCase
 
     public function test_logo_favicon_and_social_images_are_generated_at_the_right_sizes(): void
     {
-        // One SVG logo: outlined paths in currentColor, no font dependency, viewBox with no margin.
-        $svg = file_get_contents(public_path('images/logo-das-kapital.svg'));
-        $this->assertStringStartsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341.89 93.91" fill="currentColor">', $svg);
-        $this->assertSame(2, substr_count($svg, '<path fill="currentColor"'));
-        $this->assertStringContainsString('fill-rule="evenodd"', $svg);
-        $this->assertStringNotContainsString('<text', $svg);
-        $this->assertStringNotContainsString('font-family', $svg);
-        $this->assertStringNotContainsString('#000', $svg);
+        // Two SVG logos with fixed fills: outlined paths, no font dependency, viewBox with no margin.
+        // Sky: frame, box and KAPITAL accent, DAS letters white. Footer: all white, DAS letters footer blue.
+        // The DAS letters are their own path drawn over a solid box, not holes.
+        foreach (['logo-das-kapital.svg' => ['#0284C7', '#FFFFFF'], 'logo-das-kapital-footer.svg' => ['#FFFFFF', '#075985']] as $file => [$ink, $letters]) {
+            $svg = file_get_contents(public_path('images/'.$file));
+            $this->assertStringStartsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341.89 93.91">', $svg, $file);
+            $this->assertSame(2, substr_count($svg, '<path fill="'.$ink.'"'), $file);
+            $this->assertSame(1, substr_count($svg, '<path fill="'.$letters.'" d='), $file);
+            $this->assertMatchesRegularExpression('/<path fill="'.$letters.'" d="[^"]+"\/><\/svg>
+$/', $svg, $file);
+            $this->assertStringContainsString('fill-rule="evenodd"', $svg);
+            $this->assertStringNotContainsString('currentColor', $svg);
+            $this->assertStringNotContainsString('<text', $svg);
+            $this->assertStringNotContainsString('font-family', $svg);
+        }
 
         // The batch 11 PNG logos are gone; the PNG source stays as the reference.
         $this->assertFileDoesNotExist(public_path('images/logo-das-kapital.png'));

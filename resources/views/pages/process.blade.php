@@ -35,7 +35,7 @@
         :crumbs="[['label' => 'How we work']]"
     />
 
-    {{-- Vertical timeline: large deep-teal numbers on a thin rule; what we do and what we need side by side from md --}}
+    {{-- Vertical timeline: large primary numbers on a thin rule; what we do and what we need side by side from md --}}
     <section id="steps" class="bg-white py-14 sm:py-20">
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <ol class="timeline max-w-5xl">
@@ -48,7 +48,7 @@
                             {{-- The rule joining this number to the next. --}}
                             <span class="absolute top-16 bottom-2 left-7 w-px bg-rule sm:top-20 sm:left-10" aria-hidden="true"></span>
                         @endunless
-                        <span class="text-center font-heading text-5xl leading-none font-semibold text-brand-teal-deep sm:text-6xl">{{ $index + 1 }}</span>
+                        <span class="text-center font-heading text-5xl leading-none font-semibold text-brand-primary sm:text-6xl">{{ $index + 1 }}</span>
                         <div class="pt-1.5 sm:pt-2.5">
                             <h2 class="type-h3">{{ $step['title'] }}</h2>
                             <dl class="mt-5 grid grid-cols-1 gap-5 border-t border-rule pt-5 md:grid-cols-2 md:gap-10">

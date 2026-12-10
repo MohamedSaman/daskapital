@@ -44,7 +44,7 @@
     <meta name="twitter:description" content="{{ $description }}">
     <meta name="twitter:image" content="{{ $ogImageUrl }}">
 
-    {{-- Favicons: the black DAS box from the logo, centred on white. --}}
+    {{-- Favicons: the sky-blue DAS box from the logo, centred on white. --}}
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
@@ -56,9 +56,9 @@
 
     @stack('structured-data')
 </head>
-<body class="min-h-screen bg-page text-ink selection:bg-teal-500/20 selection:text-teal-700">
+<body class="min-h-screen bg-page text-ink selection:bg-brand-tint-strong selection:text-brand-primary-dark">
     {{-- Skip link for keyboard accessibility --}}
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-brand-primary focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
         Skip to main content
     </a>
 
@@ -80,7 +80,7 @@
         class="sticky top-0 z-40 border-b border-rule bg-white"
     >
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3.5 lg:px-8">
-            <a href="{{ route('home') }}" class="shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-teal-deep rounded-md">
+            <a href="{{ route('home') }}" class="shrink-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-primary rounded-md">
                 <x-brand-logo />
             </a>
 
@@ -92,8 +92,8 @@
                         @if($isActive) aria-current="page" @endif
                         @class([
                             'relative py-1 transition-colors',
-                            'text-brand-navy after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-teal' => $isActive,
-                            'text-slate-600 hover:text-brand-teal-deep' => ! $isActive,
+                            'text-ink after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-brand-accent' => $isActive,
+                            'text-slate-600 hover:text-brand-primary' => ! $isActive,
                         ])
                     >
                         {{ $item['label'] }}
@@ -104,7 +104,7 @@
             <div class="flex shrink-0 items-center gap-2.5 whitespace-nowrap">
                 <a
                     href="{{ route('book-assessment') }}" data-quick-booking
-                    class="hidden h-12 items-center rounded-lg bg-brand-navy px-5 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark sm:inline-flex"
+                    class="hidden h-12 items-center rounded-lg bg-brand-primary px-5 text-base font-semibold text-white transition-colors hover:bg-brand-primary-dark sm:inline-flex"
                 >
                     Book a free assessment
                 </a>
@@ -140,8 +140,8 @@
                         @if($isActive) aria-current="page" @endif
                         @class([
                             'py-1.5 transition-colors',
-                            'font-semibold text-brand-teal-deep' => $isActive,
-                            'hover:text-brand-teal-deep' => ! $isActive,
+                            'font-semibold text-brand-primary' => $isActive,
+                            'hover:text-brand-primary' => ! $isActive,
                         ])
                     >
                         {{ $item['label'] }}
@@ -155,14 +155,14 @@
         {{ $slot }}
     </main>
 
-    {{-- Footer: navy-dark, directly under the closing section with a 1px white/10 line between.
+    {{-- Footer: brand-footer, directly under the light closing section, with a 1px white/10 top border.
          Desktop four columns; tablet brand and contact on top, services and company below;
          mobile one column with services and company side by side. On mobile its bottom padding
          clears the fixed quick-contact bar. --}}
     @php
         $footerLink = 'text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline';
     @endphp
-    <footer class="border-t border-white/10 bg-brand-navy-dark pb-14 text-sm lg:pb-0">
+    <footer class="border-t border-white/10 bg-brand-footer pb-14 text-sm lg:pb-0">
         <div class="mx-auto max-w-7xl px-6 pt-16 lg:px-8">
             <div class="footer-columns grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
                 <div class="footer-brand">
@@ -207,25 +207,25 @@
                     <h2 class="text-sm font-semibold text-white">Contact</h2>
                     <ul class="mt-4 space-y-3">
                         <li class="flex items-start gap-3">
-                            <x-icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
+                            <x-icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-brand-tint-strong" />
                             <a href="{{ \App\Data\CorporateProfile::PHONE_URI }}" class="{{ $footerLink }}">{{ \App\Data\CorporateProfile::PHONE }}</a>
                         </li>
                         <li class="flex items-start gap-3">
-                            <x-icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
+                            <x-icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-brand-tint-strong" />
                             <a href="mailto:{{ \App\Data\CorporateProfile::EMAIL }}" class="break-all {{ $footerLink }}">{{ \App\Data\CorporateProfile::EMAIL }}</a>
                         </li>
                         <li class="flex items-start gap-3">
-                            <x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
+                            <x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-brand-tint-strong" />
                             <span class="leading-relaxed text-white/80">{{ \App\Data\CorporateProfile::ADDRESS }}</span>
                         </li>
                     </ul>
-                    <a href="{{ route('book-assessment') }}" data-quick-booking class="mt-6 inline-flex h-12 items-center rounded-lg bg-brand-teal px-6 text-base font-semibold text-brand-navy transition-colors hover:bg-white">
+                    <a href="{{ route('book-assessment') }}" data-quick-booking class="mt-6 inline-flex h-12 items-center rounded-lg bg-white px-6 text-base font-semibold text-brand-primary transition-colors hover:bg-brand-tint-strong">
                         Book a free assessment
                     </a>
                 </div>
             </div>
 
-            <div class="footer-bottom mt-16 flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+            <div class="footer-bottom mt-16 flex flex-col gap-3 border-t border-white/10 py-6 text-sm text-white/80 sm:flex-row sm:items-center sm:justify-between">
                 <p>&copy; {{ date('Y') }} {{ \App\Data\CorporateProfile::ENTITY_NAME }}</p>
                 <a href="{{ route('privacy-policy') }}" class="underline-offset-4 transition-colors hover:text-white hover:underline">Privacy policy</a>
             </div>
@@ -234,15 +234,15 @@
 
     {{-- Mobile bottom bar: call, WhatsApp, book. Hidden from lg up, where the header button shows. --}}
     <nav aria-label="Quick contact" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-rule bg-white text-sm font-semibold lg:hidden">
-        <a href="tel:+67575388212" class="flex items-center justify-center gap-2 py-3.5 text-brand-navy">
+        <a href="tel:+67575388212" class="flex items-center justify-center gap-2 py-3.5 text-brand-primary">
             <x-icon name="phone" class="h-4 w-4" />
             Call
         </a>
-        <a href="https://wa.me/67575388212" class="flex items-center justify-center gap-2 border-x border-rule py-3.5 text-brand-navy">
+        <a href="https://wa.me/67575388212" class="flex items-center justify-center gap-2 border-x border-rule py-3.5 text-brand-primary">
             <x-icon name="message-circle" class="h-4 w-4" />
             WhatsApp
         </a>
-        <a href="{{ route('book-assessment') }}" data-quick-booking class="flex items-center justify-center bg-brand-navy py-3.5 text-white">
+        <a href="{{ route('book-assessment') }}" data-quick-booking class="flex items-center justify-center bg-brand-primary py-3.5 text-white">
             Book
         </a>
     </nav>
@@ -274,7 +274,7 @@
                         type="button"
                         @click="$el.closest('dialog').close()"
                         aria-label="Close"
-                        class="-mt-1 -mr-2 rounded-lg p-2 text-slate-600 hover:text-brand-navy cursor-pointer"
+                        class="-mt-1 -mr-2 rounded-lg p-2 text-slate-600 hover:text-brand-primary-dark cursor-pointer"
                     >
                         <x-icon name="x" class="h-5 w-5" />
                     </button>
@@ -286,7 +286,7 @@
                 </div>
 
                 <p class="mt-6 border-t border-rule pt-4 text-sm text-slate-600">
-                    Prefer to tell us more first? <a href="{{ route('book-assessment') }}" class="font-semibold text-brand-teal-deep underline underline-offset-2 hover:text-brand-navy">Use the full booking form</a>
+                    Prefer to tell us more first? <a href="{{ route('book-assessment') }}" class="font-semibold text-brand-primary underline underline-offset-2 hover:text-brand-primary-dark">Use the full booking form</a>
                 </p>
             </div>
         </dialog>

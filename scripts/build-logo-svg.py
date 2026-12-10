@@ -1,9 +1,14 @@
-"""Build public/images/logo-das-kapital.svg, the Das Kapital Limited logo redrawn as outlined paths.
+"""Build public/images/logo-das-kapital.svg and logo-das-kapital-footer.svg, the Das Kapital Limited logo as outlined paths.
 
 Every measurement below was fitted to public/images/logo-das-kapital-source.png (batch 12): positions are in
 source pixels, and the SVG keeps those units with the frame's outer top-left at (0, 0), so the viewBox has
-no margin. All black parts use fill="currentColor", so one file serves the black header logo and the white
-footer logo (the DAS letters are holes in the box, so the background shows through).
+no margin. Two files are written with fixed colours (batch 13, sky blue and white):
+
+  - logo-das-kapital.svg: frame, solid DAS box and KAPITAL in accent #0284C7, the DAS letters white.
+  - logo-das-kapital-footer.svg: frame, box and KAPITAL white, the DAS letters footer blue #075985.
+
+The DAS letters are drawn as their own path on top of the solid box (not cut out of it), so they keep their
+colour on any background.
 
   - DAS: Poppins 700, font kerning, tracking fitted to the source (+0.076em), glyph origins below.
   - KAPITAL: Poppins 900 for P, I, T and L, each placed at the source letter's position (the source spacing
@@ -28,13 +33,19 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'public/images/logo-das-kapital.svg'
+IMAGES = ROOT / 'public/images'
+
+# File name: (frame, box and KAPITAL colour, DAS letters colour).
+VARIANTS = {
+    'logo-das-kapital.svg': ('#0284C7', '#FFFFFF'),
+    'logo-das-kapital-footer.svg': ('#FFFFFF', '#075985'),
+}
 
 # Frame (outer edge) and stroke, in source px. The SVG origin is the frame's outer top-left.
 FRAME = dict(x0=40.0, y0=40.42, x1=381.89, y1=134.33, stroke=2.04)
 OX, OY = FRAME['x0'], FRAME['y0']
 
-# Black DAS box.
+# Solid DAS box.
 BOX = dict(x0=49.29, y0=49.25, x1=185.97, y1=125.08)
 
 # DAS: Poppins 700 at 37.2476 px per em (1000 units), baseline and glyph origins in source px.
@@ -117,17 +128,20 @@ def main():
     kapital = glyphs(fonts / 'poppins-latin-900-normal.woff2', KAP['size'], KAP['baseline'], KAP['glyphs'])
 
     w, h = FRAME['x1'] - FRAME['x0'], FRAME['y1'] - FRAME['y0']
-    svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(w)} {n(h)}" fill="currentColor">'
-        '<title>Das Kapital Limited</title>'
-        # Frame ring, the DAS box with its letters cut out, and the hand-drawn K and A's (A counters cut out).
-        f'<path fill="currentColor" fill-rule="evenodd" d="{frame}{box}{das}{drawn}"/>'
-        f'<path fill="currentColor" d="{kapital}"/>'
-        '</svg>\n'
-    )
-    OUT.write_text(svg)
-    print(f'wrote {OUT.relative_to(ROOT)} ({len(svg)} bytes, viewBox {n(w)} x {n(h)})')
-
+    for name, (ink, letters) in VARIANTS.items():
+        svg = (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(w)} {n(h)}">'
+            '<title>Das Kapital Limited</title>'
+            # Frame ring and the hand-drawn K and A's (A counters cut out), then the solid box, then KAPITAL.
+            f'<path fill="{ink}" fill-rule="evenodd" d="{frame}{drawn}"/>'
+            f'<path fill="{ink}" d="{box}{kapital}"/>'
+            # DAS on top of the box; nonzero fill keeps the D and A counters open, so the box shows through them.
+            f'<path fill="{letters}" d="{das}"/>'
+            '</svg>\n'
+        )
+        out = IMAGES / name
+        out.write_text(svg)
+        print(f'wrote {out.relative_to(ROOT)} ({len(svg)} bytes, viewBox {n(w)} x {n(h)})')
 
 if __name__ == '__main__':
     main()

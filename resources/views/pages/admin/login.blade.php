@@ -6,10 +6,10 @@
     <section class="py-20">
         <div class="mx-auto max-w-md px-4">
             <div class="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm sm:p-8">
-                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-teal-deep">
+                <span class="text-xs font-semibold uppercase tracking-[0.18em] text-brand-primary">
                     Das Kapital Limited &middot; Admin
                 </span>
-                <h1 class="mt-2 font-heading text-2xl leading-[1.1] font-semibold tracking-tight text-brand-navy">
+                <h1 class="mt-2 font-heading text-2xl leading-[1.1] font-semibold tracking-tight text-ink">
                     Admin Sign In
                 </h1>
                 <p class="mt-1 text-xs text-slate-600">
@@ -34,7 +34,7 @@
                             autocorrect="off"
                             autocapitalize="none"
                             spellcheck="false"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-primary focus:outline-hidden focus:ring-2 focus:ring-brand-primary"
                         >
                         @error('email')
                             <p role="alert" class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
@@ -51,7 +51,7 @@
                             name="password"
                             required
                             autocomplete="current-password"
-                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep"
+                            class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base sm:text-sm text-slate-900 focus:border-brand-primary focus:outline-hidden focus:ring-2 focus:ring-brand-primary"
                         >
                     </div>
 
@@ -61,14 +61,14 @@
                             type="checkbox"
                             name="remember"
                             value="1"
-                            class="h-4 w-4 rounded accent-brand-teal"
+                            class="h-4 w-4 rounded accent-brand-primary"
                         >
                         <label for="remember-me" class="text-xs text-slate-600">Keep me signed in</label>
                     </div>
 
                     <button
                         type="submit"
-                        class="w-full rounded-lg bg-brand-navy py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-navy-dark cursor-pointer"
+                        class="w-full rounded-lg bg-brand-primary py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-primary-dark cursor-pointer"
                     >
                         Sign In to Dashboard
                     </button>

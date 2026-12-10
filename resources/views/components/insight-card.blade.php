@@ -6,7 +6,7 @@
         {{ $post->category }} &middot; {{ $post->read_minutes }} min read
     </p>
     <{{ $level }} class="mt-3 type-h3">
-        <a href="{{ route('insights.show', $post->slug) }}" class="hover:text-brand-teal-deep">{{ $post->title }}</a>
+        <a href="{{ route('insights.show', $post->slug) }}" class="hover:text-brand-primary">{{ $post->title }}</a>
     </{{ $level }}>
     <p class="mt-3 flex-1 text-base text-slate-600">{{ $post->excerpt }}</p>
     <time datetime="{{ $post->published_at?->toDateString() }}" class="mt-5 text-sm text-slate-600">{{ $post->published_at?->format('j M Y') }}</time>

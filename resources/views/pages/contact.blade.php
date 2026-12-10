@@ -35,14 +35,14 @@
                         ['map-pin', 'Postal address', \App\Data\CorporateProfile::ADDRESS, null],
                     ] as [$icon, $label, $value, $href])
                         <div class="contact-row flex items-start gap-4 py-5">
-                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12" aria-hidden="true">
-                                <x-icon :name="$icon" class="h-6 w-6 text-brand-teal-deep" />
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-tint-strong" aria-hidden="true">
+                                <x-icon :name="$icon" class="h-6 w-6 text-brand-accent" />
                             </span>
                             <div class="min-w-0">
                                 <dt class="text-sm text-slate-600">{{ $label }}</dt>
                                 <dd class="mt-1 text-base text-ink">
                                     @if($href)
-                                        <a href="{{ $href }}" class="break-all font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-teal-deep">{{ $value }}</a>
+                                        <a href="{{ $href }}" class="break-all font-semibold text-brand-primary underline underline-offset-4 hover:text-brand-primary-dark">{{ $value }}</a>
                                     @else
                                         {{ $value }}
                                     @endif

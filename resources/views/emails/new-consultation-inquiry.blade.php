@@ -6,10 +6,10 @@
 </head>
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; color: #0f172a; padding: 24px;">
     <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px;">
-        <p style="font-size: 14px; font-weight: 600; color: {{ config('daskapital.colors.teal_deep') }}; margin: 0 0 8px;">
+        <p style="font-size: 14px; font-weight: 600; color: {{ config('daskapital.colors.primary') }}; margin: 0 0 8px;">
             Das Kapital Limited
         </p>
-        <h1 style="font-size: 22px; color: {{ config('daskapital.colors.navy') }}; margin: 0 0 20px;">
+        <h1 style="font-size: 22px; color: {{ config('daskapital.colors.ink') }}; margin: 0 0 20px;">
             New Consultation Inquiry
         </h1>
 
@@ -49,15 +49,15 @@
         </table>
 
         @if($inquiry->message)
-            <div style="margin-top: 20px; padding: 14px; background: #f8fafc; border-left: 3px solid {{ config('daskapital.colors.teal') }}; border-radius: 6px;">
-                <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: {{ config('daskapital.colors.navy') }}; margin: 0 0 6px;">Client Notes</p>
+            <div style="margin-top: 20px; padding: 14px; background: #f8fafc; border-left: 3px solid {{ config('daskapital.colors.accent') }}; border-radius: 6px;">
+                <p style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: {{ config('daskapital.colors.ink') }}; margin: 0 0 6px;">Client Notes</p>
                 <p style="font-size: 14px; margin: 0; line-height: 1.6;">{{ $inquiry->message }}</p>
             </div>
         @endif
 
         @if(!empty($inquiry->blueprint_config))
-            <div style="margin-top: 18px; padding: 14px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; font-size: 13px;">
-                <p style="font-weight: 700; color: {{ config('daskapital.colors.navy') }}; margin: 0 0 6px;">Selected AI &amp; Xero Blueprint</p>
+            <div style="margin-top: 18px; padding: 14px; background: {{ config('daskapital.colors.tint') }}; border: 1px solid #BAE6FD; border-radius: 6px; font-size: 13px;">
+                <p style="font-weight: 700; color: {{ config('daskapital.colors.ink') }}; margin: 0 0 6px;">Selected AI &amp; Xero Blueprint</p>
                 <ul style="margin: 0; padding-left: 18px; line-height: 1.6;">
                     <li><strong>Tier:</strong> {{ $inquiry->blueprint_config['tierLabel'] ?? 'N/A' }}</li>
                     <li><strong>Cadence:</strong> {{ $inquiry->blueprint_config['cadenceLabel'] ?? 'N/A' }}</li>

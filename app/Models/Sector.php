@@ -11,15 +11,16 @@ class Sector extends Model
         'slug',
         'name',
         'short_name',
+        'focus_line',
         'description',
+        'how_we_help',
+        'outcome',
         'icon',
         'kpi_focus',
         'image',
         'fallback_image',
         'seo_title',
         'seo_description',
-        'pain_points',
-        'service_keys',
         'sort_order',
         'is_active',
     ];
@@ -27,8 +28,7 @@ class Sector extends Model
     protected function casts(): array
     {
         return [
-            'pain_points' => 'array',
-            'service_keys' => 'array',
+            'how_we_help' => 'array',
             'is_active' => 'boolean',
         ];
     }
@@ -43,15 +43,16 @@ class Sector extends Model
             'slug' => $this->slug,
             'name' => $this->name,
             'shortName' => $this->short_name ?? $this->name,
+            'focusLine' => $this->focus_line,
             'description' => $this->description,
+            'howWeHelp' => $this->how_we_help ?? [],
+            'outcome' => $this->outcome,
             'icon' => $this->icon,
             'kpiFocus' => $this->kpi_focus,
             'image' => $this->image,
             'fallbackImage' => $this->fallback_image,
             'seoTitle' => $this->seo_title,
             'seoDescription' => $this->seo_description,
-            'painPoints' => $this->pain_points ?? [],
-            'serviceKeys' => $this->service_keys ?? [],
         ];
     }
 }

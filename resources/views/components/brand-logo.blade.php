@@ -1,11 +1,13 @@
-{{-- Das Kapital Limited logo, inlined from public/images/logo-das-kapital.svg so it takes the text colour
-     (fill="currentColor"; the DAS letters are holes, so the background shows through them).
-     Header: black, 32px tall on mobile and 40px from 640px. "light": white for the navy footer, 40px. --}}
+{{-- Das Kapital Limited logo, inlined from public/images/logo-das-kapital.svg (sky blue, white DAS letters).
+     "light" inlines logo-das-kapital-footer.svg instead (white, DAS letters in footer blue) for the footer.
+     Both files carry fixed fills, built by scripts/build-logo-svg.py.
+     Header: 32px tall on mobile and 40px from 640px. Footer: 40px. --}}
 @props(['light' => false])
 
 @php
-    $class = $light ? 'block h-10 w-auto text-white' : 'block h-8 w-auto text-black sm:h-10';
-    $svg = file_get_contents(public_path('images/logo-das-kapital.svg'));
+    $class = $light ? 'block h-10 w-auto' : 'block h-8 w-auto sm:h-10';
+    $file = $light ? 'images/logo-das-kapital-footer.svg' : 'images/logo-das-kapital.svg';
+    $svg = file_get_contents(public_path($file));
     $svg = preg_replace('/<title>.*?<\/title>/s', '', $svg);
     $svg = preg_replace('/^<svg /', '<svg class="'.$class.'" width="342" height="94" role="img" aria-label="Das Kapital Limited" ', trim($svg), 1);
 @endphp

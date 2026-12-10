@@ -14,7 +14,7 @@
     <button
         type="submit"
         wire:loading.attr="disabled"
-        class="inline-flex h-12 items-center rounded-lg bg-brand-navy px-6 text-base font-semibold text-white transition-colors hover:bg-brand-navy-dark disabled:opacity-60 cursor-pointer"
+        class="inline-flex h-12 items-center rounded-lg bg-brand-primary px-6 text-base font-semibold text-white transition-colors hover:bg-brand-primary-dark disabled:opacity-60 cursor-pointer"
     >
         {{ $button }}
     </button>
@@ -22,6 +22,6 @@
         <p class="text-sm text-slate-600">{{ $note }}</p>
     @endif
     <p class="text-xs text-slate-600">
-        We use your details only to reply to your enquiry. See our <a href="{{ route('privacy-policy') }}" class="underline underline-offset-2 hover:text-brand-teal-deep">privacy policy</a>.
+        We use your details only to reply to your enquiry. See our <a href="{{ route('privacy-policy') }}" class="underline underline-offset-2 hover:text-brand-primary">privacy policy</a>.
     </p>
 </div>
