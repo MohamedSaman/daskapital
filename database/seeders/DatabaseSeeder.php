@@ -23,6 +23,9 @@ class DatabaseSeeder extends Seeder
             );
         }
 
+        // Industries no longer in the defaults (Start-ups, removed 10 December 2026) are deleted.
+        Sector::whereNotIn('key', array_column(CorporateProfile::defaultSectors(), 'id'))->delete();
+
         foreach (CorporateProfile::defaultSectors() as $index => $item) {
             Sector::updateOrCreate(
                 ['key' => $item['id']],

@@ -46,9 +46,10 @@ class SiteController extends Controller
         $service = CorporateProfile::findServiceBySlug($slug);
         abort_if($service === null, 404);
 
-        // Each related link gets the icon of the service or industry it points to.
+        // Each related link gets the icon of the service or industry it points to (the industries page: briefcase).
         $icons = collect(CorporateProfile::services())->mapWithKeys(fn ($s) => ['/services/'.$s['slug'] => $s['icon']])
-            ->merge(collect(CorporateProfile::sectors())->mapWithKeys(fn ($s) => ['/industries/'.$s['slug'] => $s['icon']]));
+            ->merge(collect(CorporateProfile::sectors())->mapWithKeys(fn ($s) => ['/industries/'.$s['slug'] => $s['icon']]))
+            ->put('/industries', 'briefcase');
 
         return view('pages.services.show', [
             'service' => $service,
@@ -68,13 +69,8 @@ class SiteController extends Controller
         $sector = CorporateProfile::findSectorBySlug($slug);
         abort_if($sector === null, 404);
 
-        // The services that fit this industry, in the order listed for it.
-        $byKey = array_column(CorporateProfile::services(), null, 'id');
-        $services = array_values(array_filter(array_map(fn (string $key) => $byKey[$key] ?? null, $sector['serviceKeys'] ?? [])));
-
         return view('pages.sectors.show', [
             'sector' => $sector,
-            'services' => $services,
             'photo' => IndustryPhoto::header($sector),
             'otherSectors' => array_values(array_filter(CorporateProfile::sectors(), fn ($s) => $s['slug'] !== $sector['slug'])),
         ]);

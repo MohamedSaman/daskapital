@@ -17,11 +17,12 @@ class IndustryPhoto
     private const NEW_PHOTO_ALT = [
         'retail' => "Shop owner checking the day's sales on a tablet behind the counter",
         'import-export' => 'Logistics manager with a tablet at a container port',
+        'construction' => 'Site manager reviewing plans on a tablet at a construction site',
+        'mining' => 'Supply manager with a tablet beside equipment at a mine site',
         'professional' => 'Consultant meeting a client in a small office',
         'hospitality' => 'Guesthouse manager at the reception desk with a laptop',
         'ngos' => 'Two staff members reviewing a project budget on a laptop',
         'agriculture' => 'Coffee cooperative manager with a tablet among coffee plants',
-        'startups' => 'Founder working on a laptop in a co-working space',
     ];
 
     /** Current photos kept as the tile fallback, with alt text describing what they show. */

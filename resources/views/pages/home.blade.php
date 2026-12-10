@@ -233,7 +233,7 @@
     </section>
 
     {{-- Who we work with: editorial grid --}}
-    <section id="industries" class="bg-white py-16 sm:py-20">
+    <section id="industries" class="bg-page py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <div class="lg:sticky lg:top-28">
@@ -250,7 +250,7 @@
     </section>
 
     {{-- Reports in plain language --}}
-    <section id="reports" class="bg-page py-16 sm:py-20">
+    <section id="reports" class="bg-white py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <h2 class="type-h2">Reports in plain language</h2>
@@ -305,7 +305,7 @@
     </section>
 
     {{-- Why: editorial grid, text grid right, no boxes --}}
-    <section id="why" class="bg-white py-16 sm:py-20">
+    <section id="why" class="bg-page py-16 sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
             <div class="lg:col-span-4">
                 <h2 class="type-h2 lg:sticky lg:top-28">Why businesses choose Das Kapital Limited</h2>
@@ -323,7 +323,7 @@
 
     @if($posts->isNotEmpty())
         {{-- Latest insights: cards allowed here --}}
-        <section id="insights" class="bg-page py-16 sm:py-20">
+        <section id="insights" class="bg-white py-16 sm:py-20">
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <div class="flex flex-wrap items-baseline justify-between gap-4">
                     <h2 class="type-h2">Latest insights</h2>

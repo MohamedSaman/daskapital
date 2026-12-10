@@ -326,61 +326,83 @@ class InnerPagesTest extends TestCase
     {
         $html = $this->html('/industries');
 
-        $this->assertSame(['page-header:bg-brand-tint', 'industries:bg-white', 'closing-cta:bg-page'], $this->sectionOrder($html));
+        $this->assertSame(['page-header:bg-brand-tint', 'industries:bg-white', 'starting-out:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html));
         $this->assertStringNotContainsString('page-header-photo', $html);
         $this->assertStringNotContainsString('<table', $html);
 
+        // Intro, worded as in INDUSTRIES.md.
+        $this->assertStringContainsString('Every industry has its own bookkeeping problems. Here is what we focus on for each. Our AI-aided tools handle the routine data work, and our experienced team reviews every set of books, so you get accurate records and clear advice you can act on.', $this->section($html, 'page-header'));
+
+        // Eight photo tiles, each with its focus line; no booking tile in the grid.
         preg_match('/<section id="industries".*?<\/section>/s', $html, $section);
         $sectors = CorporateProfile::sectors();
-        $this->assertSame(count($sectors), substr_count($section[0], 'industry-tile group relative flex h-[180px]'));
+        $this->assertCount(8, $sectors);
+        $this->assertSame(8, substr_count($section[0], 'industry-tile group relative flex h-[180px]'));
+        $this->assertStringNotContainsString('industry-cta', $section[0]);
         foreach ($sectors as $sector) {
             $this->assertMatchesRegularExpression(
-                '/<a\s+href="'.preg_quote(route('sectors.show', $sector['slug']), '/').'".*?<\/a>\s*<p class="industry-focus mt-3 text-sm text-slate-600">'.preg_quote(e($sector['description']), '/').'<\/p>/s',
+                '/<a\s+href="'.preg_quote(route('sectors.show', $sector['slug']), '/').'".*?<\/a>\s*<p class="industry-focus mt-3 text-sm text-slate-600">'.preg_quote(e($sector['focusLine']), '/').'<\/p>/s',
                 $section[0],
                 $sector['slug']
             );
         }
         // The home page tiles carry no focus line.
         $this->assertStringNotContainsString('industry-focus', $this->html('/'));
+
+        // The start-ups block, then the closing block with its button.
+        preg_match('/<section id="starting-out".*?<\/section>/s', $html, $starting);
+        $this->assertStringContainsString('<h2 class="max-w-3xl type-h2">Starting a business or moving off manual books?</h2>', $starting[0]);
+        $this->assertStringContainsString('Whatever your industry, we can help you set up properly from the start: registering your records, choosing the right accounting system, and moving from paper or spreadsheets to clean digital books.', $starting[0]);
+
+        $closing = $this->section($html, 'closing-cta');
+        $this->assertStringContainsString('<h2 class="type-h2">Not sure where you fit?</h2>', $closing);
+        $this->assertStringContainsString('Book a free assessment and we will tell you what your business needs.', $closing);
+        $this->assertMatchesRegularExpression('/data-quick-booking class="[^"]*bg-brand-primary[^"]*">\s*Book a free assessment\s*<\/a>/', $closing);
     }
 
     // 6. Industry page template
 
-    public function test_every_industry_page_has_its_photo_two_columns_and_other_industries(): void
+    public function test_every_industry_page_has_header_description_checklist_outcome_and_other_industries(): void
     {
         $sectors = CorporateProfile::sectors();
-        $byKey = array_column(CorporateProfile::services(), null, 'id');
 
         foreach ($sectors as $sector) {
             $url = '/industries/'.$sector['slug'];
             $html = $this->html($url);
 
-            $this->assertSame(['page-header:bg-brand-tint', 'problems-help:bg-white', 'other-industries:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html), $url);
+            $this->assertSame(['page-header:bg-brand-tint', 'overview:bg-white', 'other-industries:bg-page', 'closing-cta:bg-white'], $this->sectionOrder($html), $url);
+
+            // Header: "Bookkeeping for <name>" (lower-case first letter, except NGOs), the focus line as the lead, the photo.
+            $header = $this->section($html, 'page-header');
+            $this->assertStringContainsString('>Bookkeeping for '.e(CorporateProfile::inSentence($sector['name'])).'</h1>', $header, $url);
+            $this->assertStringContainsString(e($sector['focusLine']), $header, $url);
 
             // Header photo: the same photo the tile uses, else the industry photo.
             $photo = IndustryPhoto::header($sector);
             $this->assertNotNull($photo, $url);
-            $header = $this->section($html, 'page-header');
             $this->assertStringContainsString('page-header-photo', $header, $url);
             $this->assertStringContainsString($photo['src'], $header, $url);
             if ($tile = IndustryPhoto::tile($sector)) {
                 $this->assertSame($tile['src'], $photo['src'], "{$url} header and tile agree");
             }
 
-            preg_match('/<section id="problems-help".*?<\/section>/s', $html, $cols);
-            $this->assertMatchesRegularExpression('/<div class="lg:col-span-5">\s*<h2 class="type-h2">Common problems we fix<\/h2>\s*<ul class="mt-8 divide-y divide-rule border-y border-rule">/', $cols[0], $url);
-            $this->assertSame(count($sector['painPoints']), substr_count($cols[0], '<li class="py-4 text-base text-ink">'), $url);
-            $this->assertMatchesRegularExpression('/<div class="lg:col-span-7">\s*<h2 class="type-h2">How we help<\/h2>/', $cols[0], $url);
-
-            $matched = array_filter(array_map(fn ($key) => $byKey[$key] ?? null, $sector['serviceKeys'] ?? []));
-            $this->assertSame(count($matched), substr_count($cols[0], 'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-tint-strong'), "{$url} icon squares");
-            foreach ($matched as $service) {
-                $this->assertStringContainsString('href="'.route('services.show', $service['slug']).'"', $cols[0], $url);
+            // Description, "How we help" checklist with accent checks, the outcome on the tint.
+            preg_match('/<section id="overview".*?<\/section>/s', $html, $overview);
+            $this->assertStringContainsString('<p class="industry-description type-lead text-slate-700 lg:col-span-8">'.e($sector['description']).'</p>', $overview[0], $url);
+            $this->assertStringContainsString('<h2 class="type-h2 mt-6 lg:col-span-4 lg:col-start-1">How we help</h2>', $overview[0], $url);
+            $this->assertSame(count($sector['howWeHelp']), substr_count($overview[0], 'class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent"'), $url);
+            foreach ($sector['howWeHelp'] as $item) {
+                $this->assertStringContainsString('<span>'.e($item).'</span>', $overview[0], $url);
             }
+            $this->assertStringContainsString('<p class="industry-outcome rounded-xl bg-brand-tint px-6 py-5 text-lg text-ink lg:col-span-8 lg:col-start-5"><strong class="font-semibold">Outcome:</strong> '.e($sector['outcome']).'</p>', $overview[0], $url);
+
+            // The old sections are gone.
+            $this->assertStringNotContainsString('Common problems we fix', $html, $url);
+            $this->assertStringNotContainsString('matched-services', $html, $url);
 
             preg_match('/<section id="other-industries".*?<\/section>/s', $html, $others);
             $this->assertStringContainsString('<h2 class="type-h2">Industries we work with</h2>', $others[0]);
-            $this->assertStringContainsString('industry-tiles-small sm:grid-cols-3 lg:grid-cols-6', $others[0]);
+            $this->assertStringContainsString('industry-tiles-small sm:grid-cols-3 lg:grid-cols-4', $others[0]);
             $this->assertSame(count($sectors) - 1, substr_count($others[0], 'industry-tile group relative flex aspect-[4/3]'), $url);
             $this->assertStringNotContainsString('href="'.route('sectors.show', $sector['slug']).'"', $others[0], "{$url} does not list itself");
             $this->assertStringNotContainsString('industry-cta', $others[0]);
@@ -610,7 +632,7 @@ class InnerPagesTest extends TestCase
         foreach (['/', '/industries', '/industries/agriculture-businesses-png'] as $url) {
             $html = $this->html($url);
             $this->assertStringContainsString('NGOs and <span class="whitespace-nowrap">not-for-profits</span>', $html, $url);
-            $this->assertStringContainsString('<span class="whitespace-nowrap">Start-ups</span> and growing businesses', $html, $url);
+            $this->assertStringContainsString('Mining and <span class="whitespace-nowrap">resource-sector</span> suppliers', $html, $url);
         }
     }
 

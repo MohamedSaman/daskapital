@@ -202,7 +202,7 @@ class WebsiteTest extends TestCase
 
         $this->get('/industries/ngos-not-for-profit-png')->assertOk()
             ->assertSee('Bookkeeping for NGOs and not-for-profits')
-            ->assertSee('Common problems we fix')
+            ->assertDontSee('Common problems we fix')
             ->assertSee('How we help');
     }
 

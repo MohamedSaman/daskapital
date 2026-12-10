@@ -21,6 +21,7 @@
 
     <x-page-header
         :title="'Bookkeeping for '.\App\Data\CorporateProfile::inSentence($sector['name'])"
+        :intro="$sector['focusLine']"
         :crumbs="[['label' => 'Industries', 'url' => route('sectors.index')], ['label' => $sector['name']]]"
         :photo="$photo['src'] ?? null"
         :photoFallback="$photo['fallback'] ?? null"
@@ -29,40 +30,22 @@
         :photoHeight="$photo['height'] ?? 600"
     />
 
-    {{-- Problems and help side by side from lg --}}
-    <section id="problems-help" class="bg-white py-14 sm:py-20">
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-            <div class="lg:col-span-5">
-                <h2 class="type-h2">Common problems we fix</h2>
-                <ul class="mt-8 divide-y divide-rule border-y border-rule">
-                    @foreach($sector['painPoints'] as $point)
-                        <li class="py-4 text-base text-ink">{{ $point }}</li>
-                    @endforeach
-                </ul>
-            </div>
+    {{-- The description, "How we help" as a two-column checklist with accent checks, then the outcome on the tint --}}
+    <section id="overview" class="bg-white py-14 sm:py-20">
+        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 lg:grid-cols-12 lg:px-8">
+            <p class="industry-description type-lead text-slate-700 lg:col-span-8">{{ $sector['description'] }}</p>
 
-            <div class="lg:col-span-7">
-                <h2 class="type-h2">How we help</h2>
-                <p class="mt-4 type-lead text-slate-600">{{ $sector['description'] }}.</p>
-                <ul class="matched-services mt-8 divide-y divide-rule border-y border-rule">
-                    @foreach($services as $service)
-                        <li class="group flex items-start gap-4 py-6">
-                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-tint-strong" aria-hidden="true">
-                                <x-icon :name="$service['icon'] ?? 'file-text'" class="h-6 w-6 text-brand-accent" />
-                            </span>
-                            <div>
-                                <h3 class="type-h3">
-                                    <a href="{{ route('services.show', $service['slug']) }}" class="hover:text-brand-primary">{{ $service['title'] }}</a>
-                                </h3>
-                                <p class="mt-2 text-base text-slate-600">{{ $service['summary'] ?? $service['tagline'] }}</p>
-                                <a href="{{ route('services.show', $service['slug']) }}" class="mt-3 inline-block text-sm font-semibold text-brand-primary underline decoration-brand-accent/50 underline-offset-4 group-hover:translate-x-1 hover:decoration-current motion-safe:transition-transform">
-                                    {{ $service['linkLabel'] ?? $service['shortTitle'] }}
-                                </a>
-                            </div>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
+            <h2 class="type-h2 mt-6 lg:col-span-4 lg:col-start-1">How we help</h2>
+            <ul class="how-we-help grid grid-cols-1 gap-x-10 border-t border-rule sm:grid-cols-2 lg:col-span-8 lg:mt-6">
+                @foreach($sector['howWeHelp'] as $item)
+                    <li class="flex items-start gap-3 border-b border-rule py-4 text-base text-ink">
+                        <x-icon name="check" class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
+                        <span>{{ $item }}</span>
+                    </li>
+                @endforeach
+            </ul>
+
+            <p class="industry-outcome rounded-xl bg-brand-tint px-6 py-5 text-lg text-ink lg:col-span-8 lg:col-start-5"><strong class="font-semibold">Outcome:</strong> {{ $sector['outcome'] }}</p>
         </div>
     </section>
 

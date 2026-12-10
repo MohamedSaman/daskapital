@@ -32,8 +32,11 @@ return new class extends Migration
             DB::table('services')->where('key', $item['id'])->update($this->encode(CorporateProfile::serviceRow($item)));
         }
 
+        // sectorRow() follows the current schema; keep only the columns that exist at this point
+        // (focus_line, how_we_help and outcome arrive with the 10 December industries migration).
+        $columns = array_flip(Schema::getColumnListing('sectors'));
         foreach (CorporateProfile::defaultSectors() as $item) {
-            DB::table('sectors')->where('key', $item['id'])->update($this->encode(CorporateProfile::sectorRow($item)));
+            DB::table('sectors')->where('key', $item['id'])->update($this->encode(array_intersect_key(CorporateProfile::sectorRow($item), $columns)));
         }
 
         Cache::forget('dk_services');

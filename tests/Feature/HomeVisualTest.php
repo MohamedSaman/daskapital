@@ -31,10 +31,10 @@ class HomeVisualTest extends TestCase
             'problem' => 'bg-white',
             'services' => 'bg-page',
             'process' => 'bg-brand-primary',
-            'industries' => 'bg-white',
-            'reports' => 'bg-page',
-            'why' => 'bg-white',
-            'insights' => 'bg-page',
+            'industries' => 'bg-page',
+            'reports' => 'bg-white',
+            'why' => 'bg-page',
+            'insights' => 'bg-white',
             'contact' => 'bg-brand-tint',
         ], array_intersect_key($backgrounds, array_flip(['top', 'problem', 'services', 'process', 'industries', 'reports', 'why', 'insights', 'contact'])));
     }
@@ -63,37 +63,33 @@ class HomeVisualTest extends TestCase
         $this->assertSame(5, preg_match_all('/font-heading text-5xl leading-none font-semibold text-brand-tint-strong[^"]*">\d<\/span>/', $section[0]));
     }
 
-    public function test_home_renders_seven_industry_tiles_linking_to_the_industry_pages(): void
+    public function test_home_renders_eight_industry_tiles_in_a_four_by_two_grid(): void
     {
         $html = $this->home();
 
         preg_match_all('/<a\s+href="([^"]+)"\s+class="industry-tile /', $html, $links);
         $expected = array_map(fn ($sector) => route('sectors.show', $sector['slug']), CorporateProfile::defaultSectors());
 
-        $this->assertCount(7, $links[1]);
+        $this->assertCount(8, $links[1]);
         $this->assertSame($expected, $links[1]);
 
         foreach ($expected as $url) {
             $this->get(parse_url($url, PHP_URL_PATH))->assertOk();
         }
 
-        // Exactly 7 industry links in the section: the 8th tile is the booking call, not an industry.
+        // Eight industry tiles and nothing else: no booking tile.
         preg_match('/<section id="industries".*?<\/section>/s', $html, $section);
         preg_match_all('/href="[^"]*\/industries\/[a-z0-9-]+"/', $section[0], $industryLinks);
-        $this->assertCount(7, $industryLinks[0]);
+        $this->assertCount(8, $industryLinks[0]);
         $this->assertSame(8, substr_count($section[0], '<li'));
+        $this->assertStringNotContainsString('industry-cta', $section[0]);
+        $this->assertStringNotContainsString('Not sure where you fit?', $section[0]);
+        $this->assertStringNotContainsString('book-assessment', $section[0]);
 
-        // The 8th tile: primary, white question, white button with primary text to /book-assessment, hidden below lg.
-        preg_match('/<li class="industry-cta hidden lg:block">.*?<\/li>/s', $section[0], $cta);
-        $this->assertNotEmpty($cta);
-        $this->assertStringContainsString('bg-brand-primary', $cta[0]);
-        $this->assertStringContainsString('<p class="font-heading text-xl leading-[1.1] font-semibold tracking-tight text-white">Not sure where you fit?</p>', $cta[0]);
-        $this->assertMatchesRegularExpression('/href="[^"]*\/book-assessment" data-quick-booking\s+class="[^"]*bg-white[^"]*text-brand-primary[^"]*"\s*>\s*Book a free assessment\s*</', $cta[0]);
-
-        // Below 640px: two per row, 180px tiles.
+        // Two per row with 180px tiles below 640px, four per row from lg (4 x 2).
         $this->assertStringContainsString('<ul class="grid grid-cols-2 gap-4 lg:grid-cols-4">', $section[0]);
-        $this->assertSame(7, substr_count($section[0], 'industry-tile group relative flex h-[180px]'));
-        $this->assertSame(7, substr_count($section[0], 'sm:h-auto sm:aspect-[4/5]'));
+        $this->assertSame(8, substr_count($section[0], 'industry-tile group relative flex h-[180px]'));
+        $this->assertSame(8, substr_count($section[0], 'sm:h-auto sm:aspect-[4/5]'));
     }
 
     public function test_industry_tiles_use_a_new_photo_then_the_current_photo_then_primary(): void
@@ -114,7 +110,7 @@ class HomeVisualTest extends TestCase
         preg_match('/<section id="industries".*?<\/section>/s', $html, $section);
         preg_match_all('/<li>\s*<a\s+href="[^"]*\/industries\/([a-z0-9-]+)".*?<\/li>/s', $section[0], $matches);
         $tiles = array_combine($matches[1], $matches[0]);
-        $this->assertCount(7, $tiles);
+        $this->assertCount(8, $tiles);
 
         // 1. A new photo in the folder takes precedence.
         $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/industries\/agriculture-businesses-png\.webp"\s+alt="Coffee cooperative manager with a tablet among coffee plants"\s+width="\d+"\s+height="\d+"\s+loading="lazy"/', $tiles['agriculture-businesses-png']);
@@ -440,7 +436,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringNotContainsString('rounded-lg border', $section);
     }
 
-    public function test_services_page_uses_the_grid_and_industry_pages_list_services_with_icon_squares(): void
+    public function test_services_page_uses_the_grid_and_industry_pages_list_no_services(): void
     {
         $this->seed(DatabaseSeeder::class);
 
@@ -453,7 +449,7 @@ class HomeVisualTest extends TestCase
         $industry = $this->get('/industries/'.$sector)->assertOk()->getContent();
         $this->assertStringNotContainsString('service-grid', $industry);
         $this->assertStringNotContainsString('class="service-row ', $industry);
-        $this->assertStringContainsString('matched-services', $industry);
+        $this->assertStringNotContainsString('matched-services', $industry);
     }
 
     public function test_headings_and_logo_use_schibsted_grotesk_600_and_body_stays_instrument_sans(): void
