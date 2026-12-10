@@ -9,7 +9,7 @@ namespace App\Support;
  * 1. <slug>.webp in config('daskapital.industry_images_path')
  *    (public/images/industries) takes precedence.
  * 2. Retail and professional fall back to their current photo.
- * 3. Otherwise there is no tile photo (a navy tile).
+ * 3. Otherwise there is no tile photo (a primary tile).
  */
 class IndustryPhoto
 {
@@ -31,7 +31,7 @@ class IndustryPhoto
     ];
 
     /**
-     * The tile photo, or null for a navy tile.
+     * The tile photo, or null for a primary tile.
      *
      * @param  array<string, mixed>  $sector
      * @return array{src: string, alt: string, width: int, height: int}|null

@@ -14,8 +14,10 @@ return [
     // Brand colours for places that cannot use the Tailwind theme (inline email styles).
     // Keep in step with the @theme block in resources/css/app.css.
     'colors' => [
-        'navy' => '#123B5C',
-        'teal' => '#22B7A7',
-        'teal_deep' => '#0F7F74',
+        'primary' => '#0369A1',
+        'primary_dark' => '#075985',
+        'accent' => '#0284C7',
+        'tint' => '#F0F9FF',
+        'ink' => '#0F2233',
     ],
 ];

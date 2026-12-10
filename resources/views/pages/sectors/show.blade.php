@@ -47,15 +47,15 @@
                 <ul class="matched-services mt-8 divide-y divide-rule border-y border-rule">
                     @foreach($services as $service)
                         <li class="group flex items-start gap-4 py-6">
-                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-teal/12" aria-hidden="true">
-                                <x-icon :name="$service['icon'] ?? 'file-text'" class="h-6 w-6 text-brand-teal-deep" />
+                            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-tint-strong" aria-hidden="true">
+                                <x-icon :name="$service['icon'] ?? 'file-text'" class="h-6 w-6 text-brand-accent" />
                             </span>
                             <div>
                                 <h3 class="type-h3">
-                                    <a href="{{ route('services.show', $service['slug']) }}" class="hover:text-brand-teal-deep">{{ $service['title'] }}</a>
+                                    <a href="{{ route('services.show', $service['slug']) }}" class="hover:text-brand-primary">{{ $service['title'] }}</a>
                                 </h3>
                                 <p class="mt-2 text-base text-slate-600">{{ $service['summary'] ?? $service['tagline'] }}</p>
-                                <a href="{{ route('services.show', $service['slug']) }}" class="mt-3 inline-block text-sm font-semibold text-brand-teal-deep underline decoration-brand-teal/50 underline-offset-4 group-hover:translate-x-1 hover:decoration-current motion-safe:transition-transform">
+                                <a href="{{ route('services.show', $service['slug']) }}" class="mt-3 inline-block text-sm font-semibold text-brand-primary underline decoration-brand-accent/50 underline-offset-4 group-hover:translate-x-1 hover:decoration-current motion-safe:transition-transform">
                                     {{ $service['linkLabel'] ?? $service['shortTitle'] }}
                                 </a>
                             </div>

@@ -40,7 +40,7 @@
                             {{ $featured->category }} &middot; {{ $featured->read_minutes }} min read
                         </p>
                         <h2 class="mt-4 type-h2">
-                            <a href="{{ route('insights.show', $featured->slug) }}" class="hover:text-brand-teal-deep">{{ $featured->title }}</a>
+                            <a href="{{ route('insights.show', $featured->slug) }}" class="hover:text-brand-primary">{{ $featured->title }}</a>
                         </h2>
                         <time datetime="{{ $featured->published_at?->toDateString() }}" class="mt-5 block text-sm text-slate-600">{{ $featured->published_at?->format('j M Y') }}</time>
                     </div>

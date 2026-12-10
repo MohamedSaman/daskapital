@@ -15,7 +15,7 @@
 
 @php
     $errorId = $id.'-error';
-    $control = 'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-ink sm:text-sm focus:border-brand-teal-deep focus:outline-hidden focus:ring-2 focus:ring-brand-teal-deep';
+    $control = 'w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base text-ink sm:text-sm focus:border-brand-primary focus:outline-hidden focus:ring-2 focus:ring-brand-primary';
 @endphp
 
 <div {{ $attributes }}>

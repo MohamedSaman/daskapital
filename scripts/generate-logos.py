@@ -19,20 +19,19 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / 'public'
 SVG = (PUBLIC / 'images/logo-das-kapital.svg').read_text()
-NAVY = (13, 45, 71)  # #0D2D47
+FOOTER_BLUE = (7, 89, 133)  # #075985, the og:image tagline
 TAGLINE = 'Cloud bookkeeping and AI-aided analytics'
 TAGLINE_FONT = ROOT / 'node_modules/@fontsource/schibsted-grotesk/files/schibsted-grotesk-latin-600-normal.woff2'
 
 VIEWBOX = [float(v) for v in re.search(r'viewBox="([^"]+)"', SVG).group(1).split()]
-# The black DAS box in SVG units (see BOX in scripts/build-logo-svg.py, less the frame origin).
+# The DAS box (accent #0284C7, white letters) in SVG units (see BOX in scripts/build-logo-svg.py, less the frame origin).
 BOX = (9.29, 8.83, 145.97, 84.66)
 
 
 def render(viewbox, width, height):
-    """Render a region of the logo (SVG units) to an RGBA image of exactly width x height, black on transparent."""
+    """Render a region of the sky-blue logo (SVG units) to an RGBA image of exactly width x height, on transparent."""
     x, y, w, h = viewbox
     svg = re.sub(r'viewBox="[^"]+"', f'viewBox="{x} {y} {w} {h}" width="{width}" height="{height}"', SVG, count=1)
-    svg = svg.replace('currentColor', '#000')
     png = cairosvg.svg2png(bytestring=svg.encode(), output_width=width, output_height=height)
     return Image.open(io.BytesIO(png)).convert('RGBA')
 
@@ -59,7 +58,7 @@ def og_image():
     gap = 44
     top = (630 - (height + gap + tb[3] - tb[1])) // 2
     canvas.paste(logo, ((1200 - width) // 2, top), logo)
-    draw.text(((1200 - (tb[2] - tb[0])) // 2 - tb[0], top + height + gap - tb[1]), TAGLINE, font=font, fill=NAVY)
+    draw.text(((1200 - (tb[2] - tb[0])) // 2 - tb[0], top + height + gap - tb[1]), TAGLINE, font=font, fill=FOOTER_BLUE)
     return canvas
 
 

@@ -72,7 +72,7 @@
             <div class="mx-auto max-w-7xl px-6 lg:px-8">
                 <div class="flex flex-wrap items-baseline justify-between gap-4">
                     <h2 class="type-h2">More insights</h2>
-                    <a href="{{ route('insights.index') }}" class="text-sm font-semibold text-brand-teal-deep underline underline-offset-4 hover:text-brand-navy">All insights</a>
+                    <a href="{{ route('insights.index') }}" class="text-sm font-semibold text-brand-primary underline underline-offset-4 hover:text-brand-primary-dark">All insights</a>
                 </div>
                 <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
                     @foreach($relatedPosts as $related)

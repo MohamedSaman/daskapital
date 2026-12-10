@@ -39,12 +39,12 @@
         </div>
     </section>
 
-    {{-- Mission and vision: the page's one navy band --}}
-    <section id="mission" class="bg-brand-navy py-14 text-white sm:py-20">
+    {{-- Mission and vision: the page's one primary band --}}
+    <section id="mission" class="bg-brand-primary py-14 text-white sm:py-20">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
             @foreach([['Our mission', \App\Data\CorporateProfile::MISSION], ['Our vision', \App\Data\CorporateProfile::VISION]] as [$label, $statement])
                 <div>
-                    <h2 class="text-sm font-semibold text-brand-teal">{{ $label }}</h2>
+                    <h2 class="text-sm font-semibold text-brand-tint-strong">{{ $label }}</h2>
                     <p class="mt-4 font-heading text-2xl leading-snug font-semibold tracking-tight text-white">{{ $statement }}</p>
                 </div>
             @endforeach
@@ -62,8 +62,8 @@
                     ['compass', 'Client-focused advice.', 'Advice built around your business, not a template.'],
                 ] as [$icon, $value, $meaning])
                     <li class="border-t border-rule pt-6">
-                        <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-teal/12" aria-hidden="true">
-                            <x-icon :name="$icon" class="h-6 w-6 text-brand-teal-deep" />
+                        <span class="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-tint-strong" aria-hidden="true">
+                            <x-icon :name="$icon" class="h-6 w-6 text-brand-accent" />
                         </span>
                         <h3 class="mt-5 type-h3">{{ $value }}</h3>
                         <p class="mt-2 text-base text-slate-600">{{ $meaning }}</p>

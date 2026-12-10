@@ -10,7 +10,7 @@
         :crumbs="[['label' => 'Book a free assessment']]"
     >
         <p class="booking-note mt-8 flex items-start gap-3 border-t border-rule pt-6 text-base text-ink">
-            <x-icon name="phone" class="mt-0.5 h-5 w-5 shrink-0 text-brand-teal-deep" />
+            <x-icon name="phone" class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" />
             <span>We'll contact you as soon as possible to arrange a time.</span>
         </p>
 
