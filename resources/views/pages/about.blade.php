@@ -1,6 +1,6 @@
 <x-layouts.app
     title="About Das Kapital Limited"
-    description="Das Kapital Limited is a Port Moresby firm providing cloud bookkeeping and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
+    description="Das Kapital Limited is a Port Moresby firm providing cloud bookkeeping, accounting and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
     :canonical="route('about')"
 >
     @push('structured-data')
@@ -19,7 +19,7 @@
 
     <x-page-header
         title="About us"
-        intro="Das Kapital Limited is a Port Moresby firm providing cloud bookkeeping and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
+        intro="Das Kapital Limited is a Port Moresby firm providing cloud bookkeeping, accounting and analytics, built on a long track record in accounting, bookkeeping, finance and business advisory across Papua New Guinea."
         :crumbs="[['label' => 'About']]"
         :photo="$officePhoto['src'] ?? null"
         photoAlt="The Das Kapital Limited office"
@@ -34,7 +34,7 @@
                 <h2 class="type-h2 lg:sticky lg:top-28">Why we started</h2>
             </div>
             <div class="lg:col-span-8">
-                <p class="type-lead text-ink">More and more businesses in Papua New Guinea run on cloud platforms like Xero, but few local providers build their bookkeeping and analysis around these tools. We set up Das Kapital Limited to close that gap, combining qualified accounting expertise with cloud technology and AI-aided analysis.</p>
+                <p class="type-lead text-ink">More and more businesses in Papua New Guinea run on cloud platforms like Xero, MYOB, QuickBooks, Zoho and others, but few local providers build their bookkeeping and analysis around these tools. We set up Das Kapital Limited to close that gap, combining qualified accounting expertise with cloud technology and AI-aided analysis.</p>
             </div>
         </div>
     </section>

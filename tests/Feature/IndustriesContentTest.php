@@ -22,7 +22,7 @@ class IndustriesContentTest extends TestCase
         'import-export' => ['import-export-businesses-png', 'Import and export'],
         'construction' => ['construction-contracting-png', 'Construction and contracting'],
         'mining' => ['mining-resource-suppliers-png', 'Mining and resource-sector suppliers'],
-        'professional' => ['professional-practices-consultancies-png', 'Professional practices'],
+        'professional' => ['professional-services-png', 'Professional services'],
         'hospitality' => ['hospitality-tourism-operators-png', 'Hospitality and tourism'],
         'ngos' => ['ngos-not-for-profit-png', 'NGOs and not-for-profits'],
         'agriculture' => ['agriculture-businesses-png', 'Agriculture'],
@@ -105,7 +105,7 @@ class IndustriesContentTest extends TestCase
         $this->assertSame("Be ready when your client's auditors, or your bank, ask for your records.", $mining['outcome']);
         $this->assertCount(5, $mining['howWeHelp']);
 
-        $this->assertSame('Professional practices', $sectors[4]['name']);
+        $this->assertSame('Professional services', $sectors[4]['name']);
         $this->assertSame('Turn your hours into invoices, and your invoices into cash.', $sectors[4]['outcome']);
 
         // Every list has four or five items and every text is filled.

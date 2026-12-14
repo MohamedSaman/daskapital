@@ -89,15 +89,15 @@ class CorporateProfile
                 'image' => '',
                 'fallbackImage' => '',
                 'imageAlt' => '',
-                'summary' => 'Your books kept current in Xero, with bank reconciliations, payables, receivables, payroll and GST support.',
+                'summary' => 'Your books kept current in your cloud accounting platform, with bank reconciliations, payables, receivables, payroll and GST support.',
                 'linkLabel' => 'Read about cloud bookkeeping',
-                'tagline' => 'Accurate, up-to-date books kept directly in Xero or your cloud accounting system, so you always know where your business stands. For owners who are behind on their books, or tired of doing them themselves.',
+                'tagline' => 'Accurate, up-to-date books kept directly in your cloud accounting platform, so you always know where your business stands. For owners who are behind on their books, or tired of doing them themselves.',
                 'badge' => '',
                 'seoTitle' => 'Cloud bookkeeping in Port Moresby and PNG | Das Kapital',
-                'seoDescription' => 'Books kept current in Xero on a daily, weekly or monthly cycle, with payroll, GST and reconciliations handled.',
+                'seoDescription' => 'Books kept current in your cloud accounting platform on a daily, weekly or monthly cycle, with payroll, GST and reconciliations handled.',
                 'highlights' => [],
                 'deliverables' => [
-                    'Daily, weekly or monthly bookkeeping in Xero and other cloud platforms',
+                    'Daily, weekly or monthly bookkeeping on Xero, MYOB, QuickBooks, Zoho and other cloud platforms',
                     'Bank feed setup and reconciliations',
                     'Accounts payable and receivable',
                     'Payroll processing and compliance support',
@@ -137,7 +137,7 @@ class CorporateProfile
                 'tagline' => 'We use AI tools on your accounting data to produce clear reports, and our team checks and explains them. You get the numbers that matter, and what they mean for your business.',
                 'badge' => '',
                 'seoTitle' => 'Management reports and cash flow forecasts | Das Kapital',
-                'seoDescription' => 'Reports, dashboards and cash flow forecasts built on your Xero data, with a plain-language summary every month.',
+                'seoDescription' => 'Reports, dashboards and cash flow forecasts built on your cloud accounting data, with a plain-language summary every month.',
                 'highlights' => [],
                 'deliverables' => [
                     'Management reports and performance dashboards',
@@ -150,7 +150,7 @@ class CorporateProfile
                 'outcomes' => [],
                 'faqs' => [
                     ['q' => 'What does "AI-aided" mean?', 'a' => 'Software reviews your transactions to spot trends, duplicates and unusual entries faster than a person could. Our team checks the results before they reach you.'],
-                    ['q' => 'Do I need to change my accounting software?', 'a' => 'It works with Xero and other cloud accounting platforms. If your books are not in the cloud yet, we start with setup and migration.'],
+                    ['q' => 'Do I need to change my accounting software?', 'a' => 'It works with Xero, MYOB, QuickBooks, Zoho and other cloud accounting platforms. If your books are not in the cloud yet, we start with setup and migration.'],
                     ['q' => 'What will the reports look like?', 'a' => 'A monthly report with your key figures and a one-page summary in plain English.'],
                 ],
                 'related' => [
@@ -385,11 +385,11 @@ class CorporateProfile
             ],
             [
                 'id' => 'professional',
-                'slug' => 'professional-practices-consultancies-png',
-                'name' => 'Professional practices',
-                'shortName' => 'Professional practices',
+                'slug' => 'professional-services-png',
+                'name' => 'Professional services',
+                'shortName' => 'Professional services',
                 'focusLine' => 'Billable time, unpaid invoices and cash flow',
-                'description' => 'Consultancies, law and accounting firms, clinics and agencies sell time and expertise. Revenue is lost when time is not billed or invoices are not chased.',
+                'description' => 'Consultancies, law firms, medical clinics and practices, architecture and engineering firms, and agencies sell time and expertise. Revenue is lost when time is not billed or invoices are not chased.',
                 'howWeHelp' => [
                     'Billable time and invoice tracking',
                     'Debtor ageing and follow-up reports',
@@ -401,7 +401,7 @@ class CorporateProfile
                 'kpiFocus' => '',
                 'image' => '/images/sectors/professional.webp',
                 'fallbackImage' => '/images/sectors/professional.jpg',
-                'seoTitle' => 'Bookkeeping for professional firms in PNG | Das Kapital',
+                'seoTitle' => 'Bookkeeping for professional services in PNG | Das Kapital',
             ],
             [
                 'id' => 'hospitality',
@@ -519,7 +519,7 @@ class CorporateProfile
     {
         return [
             ['title' => 'A local team.', 'description' => 'Based in Port Moresby and backed by our accounting and advisory experience.'],
-            ['title' => 'Built around cloud accounting.', 'description' => 'We specialise in Xero and other cloud platforms.'],
+            ['title' => 'Built around cloud accounting.', 'description' => 'We work with Xero, MYOB, QuickBooks, Zoho and other cloud platforms.'],
             ['title' => 'Numbers you can understand.', 'description' => 'Every report comes with a plain-language summary.'],
             ['title' => 'Your books, any time.', 'description' => 'Your accounts are current and available from anywhere.'],
             ['title' => 'Scaled to fit.', 'description' => 'From a one-person business to a growing team.'],
@@ -537,7 +537,7 @@ class CorporateProfile
     {
         return [
             ['title' => 'Discovery and assessment', 'description' => 'We review your current bookkeeping, systems and reporting needs.', 'what' => 'Review your current bookkeeping, systems and reporting needs', 'needs' => 'Access to your current records and a short call'],
-            ['title' => 'Setup and migration', 'description' => 'We set up or clean up your Xero file, bank feeds and chart of accounts.', 'what' => 'Set up or clean up your Xero file, bank feeds and chart of accounts', 'needs' => 'Bank access approvals and past records'],
+            ['title' => 'Setup and migration', 'description' => 'We set up or clean up your cloud accounting file, bank feeds and chart of accounts.', 'what' => 'Set up or clean up your cloud accounting file, bank feeds and chart of accounts', 'needs' => 'Bank access approvals and past records'],
             ['title' => 'Ongoing bookkeeping', 'description' => 'We keep your books current on a daily, weekly or monthly cycle.', 'what' => 'Keep your books current on the cycle you choose', 'needs' => 'Receipts and invoices as they come in'],
             ['title' => 'Analytics and reporting', 'description' => 'You get reports and dashboards that show where your business stands.', 'what' => 'Send reports and dashboards with a plain-language summary', 'needs' => 'The questions you want answered'],
             ['title' => 'Advisory check-ins', 'description' => 'We meet regularly to walk through the numbers with you.', 'what' => 'Walk through the numbers with you regularly', 'needs' => 'Time for the check-in'],

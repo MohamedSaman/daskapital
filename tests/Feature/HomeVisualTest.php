@@ -117,7 +117,7 @@ class HomeVisualTest extends TestCase
 
         // 2. Retail and professional without a new photo keep their current photo.
         $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/sectors\/retail\.webp"\s+alt="A shop assistant taking a card payment at a point-of-sale terminal"\s+width="900"\s+height="600"\s+loading="lazy"/', $tiles['retail-trade-services-png']);
-        $this->assertStringContainsString('images/sectors/professional.webp', $tiles['professional-practices-consultancies-png']);
+        $this->assertStringContainsString('images/sectors/professional.webp', $tiles['professional-services-png']);
 
         // 3. Import and export without a new photo is a solid primary tile.
         $this->assertStringNotContainsString('<img', $tiles['import-export-businesses-png']);
@@ -352,7 +352,7 @@ class HomeVisualTest extends TestCase
         $pairs = array_map(fn ($row) => [html_entity_decode($row[2], ENT_QUOTES), trim(strip_tags($row[4]))], $rows);
         $this->assertSame([
             ['The books are months behind and the receipts keep piling up.', 'Books reconciled every week or month.'],
-            ['You don\'t know your real cash position until the bank statement arrives.', 'Your cash position in Xero, any time.'],
+            ['You don\'t know your real cash position until the bank statement arrives.', 'Your cash position in the cloud, any time.'],
             ['GST and payroll deadlines turn into a last-minute rush.', 'GST and payroll records ready before the deadline.'],
             ['You get reports, but no one explains what they mean.', 'A plain-language summary with every report.'],
         ], $pairs);
@@ -403,7 +403,7 @@ class HomeVisualTest extends TestCase
         $section = $section[0];
 
         // Heading left, lead right, one row from lg, bottom-aligned; no editorial grid or sticky heading here.
-        $this->assertMatchesRegularExpression('/<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">\s*<h2 class="type-h2">What we do<\/h2>\s*<p class="max-w-xl type-lead text-slate-600">Four services, built around Xero and other cloud accounting platforms\. Use one, or combine them\.<\/p>/', $section);
+        $this->assertMatchesRegularExpression('/<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">\s*<h2 class="type-h2">What we do<\/h2>\s*<p class="max-w-xl type-lead text-slate-600">Four services, built around cloud accounting platforms\. Use one, or combine them\.<\/p>/', $section);
         $this->assertStringNotContainsString('lg:grid-cols-12', $section);
         $this->assertStringNotContainsString('lg:sticky', $section);
 
