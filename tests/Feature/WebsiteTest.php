@@ -337,7 +337,11 @@ class WebsiteTest extends TestCase
         // The DAS letters are their own path drawn over a solid box, not holes.
         foreach (['logo-das-kapital.svg' => ['#0284C7', '#FFFFFF'], 'logo-das-kapital-footer.svg' => ['#FFFFFF', '#075985']] as $file => [$ink, $letters]) {
             $svg = file_get_contents(public_path('images/'.$file));
-            $this->assertStringStartsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341.89 93.91">', $svg, $file);
+            $this->assertStringStartsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341.91 94.32">', $svg, $file);
+            // Batch 15: the frame is exactly 29:8 (145 x 40 and 116 x 32 px, every edge on a whole pixel)
+            // and its ring is 2.04 thick on all four sides.
+            $this->assertEqualsWithDelta(29 / 8, 341.91 / 94.32, 1e-9);
+            $this->assertStringContainsString('d="M0 0 341.91 0 341.91 94.32 0 94.32ZM2.04 2.04 339.87 2.04 339.87 92.28 2.04 92.28Z', $svg, $file);
             $this->assertSame(2, substr_count($svg, '<path fill="'.$ink.'"'), $file);
             $this->assertSame(1, substr_count($svg, '<path fill="'.$letters.'" d='), $file);
             $this->assertMatchesRegularExpression('/<path fill="'.$letters.'" d="[^"]+"\/><\/svg>

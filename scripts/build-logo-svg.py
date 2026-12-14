@@ -42,7 +42,16 @@ VARIANTS = {
 }
 
 # Frame (outer edge) and stroke, in source px. The SVG origin is the frame's outer top-left.
-FRAME = dict(x0=40.0, y0=40.42, x1=381.89, y1=134.33, stroke=2.04)
+#
+# The frame is a filled ring, equally thick on all four sides. Its outer size is snapped to exactly 29:8
+# (batch 15). The logo is shown 40px and 32px tall, so it is then exactly 145px and 116px wide, and the
+# right edge lands on a whole pixel like the other three. With the fitted size (341.89 x 93.91, 3.6406:1)
+# it was 145.53px and 116.42px wide, so the right line (under 1px thick) ended mid-pixel: at 40px it was
+# smeared over two pixels, and at 32px Chromium clipped it at the edge of the inline SVG's box, leaving
+# about 40% of its ink (measured in headless Chromium, batch 15). The fitted frame was 0.41 px
+# taller (0.2 top, 0.21 bottom) and 0.02 px wider on the right; nothing inside the frame moves.
+FRAME = dict(x0=40.0, y0=40.22, x1=381.91, y1=134.54, stroke=2.04)
+RATIO = 29 / 8
 OX, OY = FRAME['x0'], FRAME['y0']
 
 # Solid DAS box.
@@ -128,6 +137,8 @@ def main():
     kapital = glyphs(fonts / 'poppins-latin-900-normal.woff2', KAP['size'], KAP['baseline'], KAP['glyphs'])
 
     w, h = FRAME['x1'] - FRAME['x0'], FRAME['y1'] - FRAME['y0']
+    # Whole-pixel widths at the 40px and 32px display heights (see FRAME).
+    assert abs(w / h - RATIO) < 1e-9, f'frame is {w / h:.6f}:1, not 29:8'
     for name, (ink, letters) in VARIANTS.items():
         svg = (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(w)} {n(h)}">'

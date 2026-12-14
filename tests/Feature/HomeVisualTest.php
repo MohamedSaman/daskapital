@@ -246,7 +246,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('class="sticky top-0 z-40 border-b border-rule bg-white"', $header[0]);
         $this->assertStringNotContainsString('backdrop-blur', $header[0]);
         // Inline SVG logo linking home, black, 32px tall on mobile and 40px from sm; no tagline at any size.
-        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'"[^>]*>\s*<svg class="block h-8 w-auto sm:h-10" width="342" height="94" role="img" aria-label="Das Kapital Limited" xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 341.89 93.91">/', $header[0]);
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'"[^>]*>\s*<svg class="block h-8 w-auto sm:h-10" width="341.91" height="94.32" role="img" aria-label="Das Kapital Limited" xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 341.91 94.32">/', $header[0]);
         $this->assertStringNotContainsString('Cloud bookkeeping and AI-aided analytics', $header[0]);
         $this->assertStringNotContainsString('<img', $header[0]);
         $this->assertStringNotContainsString('font-heading', $header[0]);
@@ -291,7 +291,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('footer-contact md:order-2 lg:order-4', $footer);
 
         // Column 1: the footer SVG (white, DAS letters footer blue) at 40px linking home, no tagline, description in white/70 underneath.
-        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-block">\s*<svg class="block h-10 w-auto" width="342" height="94" role="img" aria-label="Das Kapital Limited" [^>]*>.*?<\/svg>\s*<\/a>\s*<p class="mt-4 max-w-xs leading-relaxed text-white\/70">/s', $footer);
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-block">\s*<svg class="block h-10 w-auto" width="341.91" height="94.32" role="img" aria-label="Das Kapital Limited" [^>]*>.*?<\/svg>\s*<\/a>\s*<p class="mt-4 max-w-xs leading-relaxed text-white\/70">/s', $footer);
         $this->assertStringNotContainsString('Cloud bookkeeping and AI-aided analytics</span>', $footer);
         $this->assertStringNotContainsString('text-slate-600', $footer);
         $this->assertStringContainsString('text-white/70">Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>', $footer);
