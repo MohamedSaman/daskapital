@@ -161,7 +161,7 @@ class HomeVisualTest extends TestCase
 
         // Photo: 280px below lg, 520px from lg, rounded 16px, cover, centred (the crop puts the waterfront in the middle).
         // Grid: 50/50 from 1024px, 45/55 from 1280px; the photo column starts at the top.
-        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/port-moresby-waterfront\.webp"[^>]*class="hero-photo h-\[280px\] w-full rounded-2xl object-cover object-center lg:h-\[520px\]"/', $hero);
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/port-moresby-waterfront\.webp"[^>]*class="hero-photo h-\[280px\] w-full rounded-2xl object-cover object-\[25%_30%\] lg:object-\[34%_50%\] xl:object-\[51%_50%\] lg:h-\[520px\]"/', $hero);
         $this->assertStringContainsString('lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[45fr_55fr]', $hero);
         $this->assertStringContainsString('<div class="lg:self-center">', $hero);
         $this->assertStringContainsString('hero-visual relative lg:self-start', $hero);
@@ -240,8 +240,8 @@ class HomeVisualTest extends TestCase
         // Batch 15: 1200 x 600 WebP of the Port Moresby waterfront, with alt text and the crop positions.
         $this->assertSame([1200, 600, IMAGETYPE_WEBP], array_slice(getimagesize(public_path('images/home/port-moresby-waterfront.webp')), 0, 3));
         $this->assertFileDoesNotExist(public_path('images/home/team.webp'));
-        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/port-moresby-waterfront\.webp"\s+alt="Aerial view of the Port Moresby waterfront, with Ela Beach, the coastal road and APEC Haus on the harbour"\s+width="1200"\s+height="600"/', $hero[0]);
-        $this->assertStringContainsString('object-cover object-center lg:h-[520px]"', $hero[0]);
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/port-moresby-waterfront\.webp"\s+alt="Illustration of the Port Moresby waterfront, with the city centre beside Ela Beach and the harbour"\s+width="1200"\s+height="600"/', $hero[0]);
+        $this->assertStringContainsString('object-cover object-[25%_30%] lg:object-[34%_50%] xl:object-[51%_50%] lg:h-[520px]"', $hero[0]);
     }
 
     public function test_header_is_solid_white_with_a_rule_and_an_svg_logo_without_tagline(): void
