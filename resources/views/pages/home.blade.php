@@ -1,6 +1,6 @@
 <x-layouts.app
     title="Cloud bookkeeping and Xero services in PNG | Das Kapital"
-    description="Books kept up to date in Xero, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby."
+    description="Books kept up to date on cloud accounting platforms, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby."
     :canonical="route('home')"
 >
     @push('structured-data')
@@ -46,10 +46,10 @@
         <script type="application/ld+json">{!! json_encode($localBusinessSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    {{-- Hero: pale tint, copy and trust row left (vertically centred), team photo right from the top, one upright report card over the photo's lower-left corner. --}}
+    {{-- Hero: pale tint, copy and trust row left (vertically centred), Port Moresby photo right from the top, one upright report card over the photo's lower-left corner. --}}
     @php
-        $teamPhoto = 'images/home/team.webp';
-        $teamPhotoSize = is_file(public_path($teamPhoto)) ? getimagesize(public_path($teamPhoto)) : false;
+        $heroPhoto = 'images/home/port-moresby-waterfront.webp';
+        $heroPhotoSize = is_file(public_path($heroPhoto)) ? getimagesize(public_path($heroPhoto)) : false;
         $ledger = [
             ['line' => 'Customer payment', 'amount' => '4,200', 'status' => 'Matched', 'mobile' => true],
             ['line' => 'Supplier invoice', 'amount' => '2,150', 'status' => 'Matched', 'mobile' => false],
@@ -65,7 +65,7 @@
                     </h1>
 
                     <p class="mt-6 max-w-[34rem] type-lead text-slate-700">
-                        We keep your books up to date in Xero and explain your numbers in plain language, so you always know where your business stands.
+                        We keep your books up to date on cloud accounting platforms and explain your numbers in plain language, so you always know where your business stands.
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -80,7 +80,7 @@
 
                     {{-- Trust row: an accent check per item, directly under the buttons --}}
                     <ul class="hero-trust mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-700 lg:gap-x-8">
-                        @foreach(['Based in Port Moresby', 'Xero and other cloud platforms', 'Strict confidentiality'] as $item)
+                        @foreach(['Based in Port Moresby', 'Cloud accounting platforms', 'Strict confidentiality'] as $item)
                             <li class="trust-item flex items-center gap-2">
                                 <x-icon name="check" class="h-4 w-4 shrink-0 text-brand-accent" />
                                 {{ $item }}
@@ -93,15 +93,17 @@
                      From lg the card is --card-w wide (at most 340px) and hangs left of the photo by the 48px column gap only, so it never covers the copy;
                      its bottom sits 24px below the photo's. --}}
                 <figure class="hero-visual relative lg:self-start lg:[--card-w:min(340px,85%)]">
-                    @if($teamPhotoSize)
+                    {{-- Aerial of the Port Moresby waterfront (batch 15), cropped so Ela Beach and APEC Haus sit in the middle of the width,
+                         and centred at every width: the slot shows 44% (1024px) to 62% (1440px) of it, always the middle. --}}
+                    @if($heroPhotoSize)
                         <img
-                            src="{{ asset($teamPhoto) }}"
-                            alt="Two professionals reviewing financial reports at a table in a bright office"
-                            width="{{ $teamPhotoSize[0] }}"
-                            height="{{ $teamPhotoSize[1] }}"
+                            src="{{ asset($heroPhoto) }}"
+                            alt="Aerial view of the Port Moresby waterfront, with Ela Beach, the coastal road and APEC Haus on the harbour"
+                            width="{{ $heroPhotoSize[0] }}"
+                            height="{{ $heroPhotoSize[1] }}"
                             fetchpriority="high"
                             decoding="async"
-                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-[40%_25%] lg:h-[520px]"
+                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-center lg:h-[520px]"
                         >
                     @else
                         <div class="hero-photo h-[280px] w-full rounded-2xl bg-page lg:h-[520px]" aria-hidden="true"></div>
@@ -158,7 +160,7 @@
     @php
         $comparison = [
             ['problem' => 'The books are months behind and the receipts keep piling up.', 'fix' => 'Books reconciled every week or month.'],
-            ['problem' => 'You don\'t know your real cash position until the bank statement arrives.', 'fix' => 'Your cash position in Xero, any time.'],
+            ['problem' => 'You don\'t know your real cash position until the bank statement arrives.', 'fix' => 'Your cash position in the cloud, any time.'],
             ['problem' => 'GST and payroll deadlines turn into a last-minute rush.', 'fix' => 'GST and payroll records ready before the deadline.'],
             ['problem' => 'You get reports, but no one explains what they mean.', 'fix' => 'A plain-language summary with every report.'],
         ];
@@ -204,7 +206,7 @@
         <div class="mx-auto max-w-7xl px-6 lg:px-8">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
                 <h2 class="type-h2">What we do</h2>
-                <p class="max-w-xl type-lead text-slate-600">Four services, built around Xero and other cloud accounting platforms. Use one, or combine them.</p>
+                <p class="max-w-xl type-lead text-slate-600">Four services, built around cloud accounting platforms. Use one, or combine them.</p>
             </div>
             <div class="mt-10 lg:mt-12">
                 <x-service-rows :services="$services" variant="grid" />

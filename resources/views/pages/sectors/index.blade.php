@@ -1,6 +1,6 @@
 <x-layouts.app
     title="Accounting for PNG industries | Das Kapital"
-    description="Bookkeeping and reporting for retail, import and export, construction, mining suppliers, professional firms, hospitality, NGOs and agriculture in PNG."
+    description="Bookkeeping and reporting for retail, import and export, construction, mining suppliers, professional services firms, hospitality, NGOs and agriculture in PNG."
     :canonical="route('sectors.index')"
 >
     @push('structured-data')

@@ -9,7 +9,10 @@
     $file = $light ? 'images/logo-das-kapital-footer.svg' : 'images/logo-das-kapital.svg';
     $svg = file_get_contents(public_path($file));
     $svg = preg_replace('/<title>.*?<\/title>/s', '', $svg);
-    $svg = preg_replace('/^<svg /', '<svg class="'.$class.'" width="342" height="94" role="img" aria-label="Das Kapital Limited" ', trim($svg), 1);
+    // width and height come from the viewBox, so the intrinsic ratio is exactly the frame's 29:8 and the
+    // logo is a whole 116px or 145px wide at 32px or 40px tall (see scripts/build-logo-svg.py).
+    preg_match('/viewBox="0 0 ([\d.]+) ([\d.]+)"/', $svg, $box);
+    $svg = preg_replace('/^<svg /', '<svg class="'.$class.'" width="'.$box[1].'" height="'.$box[2].'" role="img" aria-label="Das Kapital Limited" ', trim($svg), 1);
 @endphp
 
 {!! $svg !!}

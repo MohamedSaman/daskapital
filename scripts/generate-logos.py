@@ -25,7 +25,7 @@ TAGLINE_FONT = ROOT / 'node_modules/@fontsource/schibsted-grotesk/files/schibste
 
 VIEWBOX = [float(v) for v in re.search(r'viewBox="([^"]+)"', SVG).group(1).split()]
 # The DAS box (accent #0284C7, white letters) in SVG units (see BOX in scripts/build-logo-svg.py, less the frame origin).
-BOX = (9.29, 8.83, 145.97, 84.66)
+BOX = (9.29, 9.03, 145.97, 84.86)
 
 
 def render(viewbox, width, height):
@@ -49,8 +49,9 @@ def box_on_white(size, pad):
 
 def og_image():
     canvas = Image.new('RGB', (1200, 630), 'white')
-    width = 600
-    height = round(width * VIEWBOX[3] / VIEWBOX[2])
+    # The frame is 29:8 (scripts/build-logo-svg.py), so 580 x 160 is exact: every frame edge on a whole pixel.
+    width, height = 580, 160
+    assert abs(width / height - VIEWBOX[2] / VIEWBOX[3]) < 1e-6
     logo = render(VIEWBOX, width, height)
     font = ImageFont.truetype(str(TAGLINE_FONT), 34)
     draw = ImageDraw.Draw(canvas)

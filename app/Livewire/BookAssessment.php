@@ -11,7 +11,7 @@ class BookAssessment extends Component
 {
     use HandlesEnquirySubmission;
 
-    public const BOOKS_METHODS = ['Spreadsheets', 'Paper records', 'Xero', 'Other accounting software', 'Not sure'];
+    public const BOOKS_METHODS = ['Spreadsheets', 'Paper records', 'Xero, MYOB, QuickBooks or Zoho', 'Other accounting software', 'Not sure'];
 
     public string $fullName = '';
 

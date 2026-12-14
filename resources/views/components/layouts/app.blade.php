@@ -1,6 +1,6 @@
 @props([
     'title' => 'Das Kapital Limited',
-    'description' => 'Books kept up to date in Xero, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby.',
+    'description' => 'Books kept up to date on cloud accounting platforms, with reports in plain language, for businesses in Papua New Guinea. Based in Port Moresby.',
     'canonical' => null,
     'ogImage' => '/images/og-das-kapital.png',
     'ogType' => 'website',

@@ -19,7 +19,7 @@
 
     <x-page-header
         title="Our services"
-        intro="Four services, built around Xero and other cloud accounting platforms. Use one, or combine them."
+        intro="Four services, built around cloud accounting platforms. Use one, or combine them."
         :crumbs="[['label' => 'Services']]"
     />
 

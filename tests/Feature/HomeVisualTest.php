@@ -117,7 +117,7 @@ class HomeVisualTest extends TestCase
 
         // 2. Retail and professional without a new photo keep their current photo.
         $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/sectors\/retail\.webp"\s+alt="A shop assistant taking a card payment at a point-of-sale terminal"\s+width="900"\s+height="600"\s+loading="lazy"/', $tiles['retail-trade-services-png']);
-        $this->assertStringContainsString('images/sectors/professional.webp', $tiles['professional-practices-consultancies-png']);
+        $this->assertStringContainsString('images/sectors/professional.webp', $tiles['professional-services-png']);
 
         // 3. Import and export without a new photo is a solid primary tile.
         $this->assertStringNotContainsString('<img', $tiles['import-export-businesses-png']);
@@ -131,7 +131,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringNotContainsString('<ul class="grid grid-cols-1 border-t', $section[0]);
     }
 
-    public function test_light_hero_with_primary_button_and_link_trust_row_and_team_photo(): void
+    public function test_light_hero_with_primary_button_and_link_trust_row_and_port_moresby_photo(): void
     {
         $html = $this->home();
 
@@ -159,9 +159,9 @@ class HomeVisualTest extends TestCase
         $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
         $this->assertStringNotContainsString('basis-full', $hero);
 
-        // Photo: 280px below lg, 520px from lg, rounded 16px, cover; focal point 40% across keeps both faces in frame at 1024 and 1440.
+        // Photo: 280px below lg, 520px from lg, rounded 16px, cover, centred (the crop puts the waterfront in the middle).
         // Grid: 50/50 from 1024px, 45/55 from 1280px; the photo column starts at the top.
-        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[280px\] w-full rounded-2xl object-cover object-\[40%_25%\] lg:h-\[520px\]"/', $hero);
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/port-moresby-waterfront\.webp"[^>]*class="hero-photo h-\[280px\] w-full rounded-2xl object-cover object-center lg:h-\[520px\]"/', $hero);
         $this->assertStringContainsString('lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[45fr_55fr]', $hero);
         $this->assertStringContainsString('<div class="lg:self-center">', $hero);
         $this->assertStringContainsString('hero-visual relative lg:self-start', $hero);
@@ -226,16 +226,22 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('--color-flag-bg: #FBE6E2;', $css);
     }
 
-    public function test_photo_band_is_gone_and_the_team_photo_is_only_in_the_hero(): void
+    public function test_photo_band_is_gone_and_the_port_moresby_photo_is_only_in_the_hero(): void
     {
         $html = $this->home();
 
         $this->assertStringNotContainsString('photo-band', $html);
         $this->assertStringNotContainsString('[To confirm: photo of your team or office]', $html);
-        $this->assertSame(1, substr_count($html, 'images/home/team.webp'));
+        $this->assertSame(1, substr_count($html, 'images/home/port-moresby-waterfront.webp'));
 
         preg_match('/<section id="top".*?<\/section>/s', $html, $hero);
-        $this->assertStringContainsString('images/home/team.webp', $hero[0]);
+        $this->assertStringContainsString('images/home/port-moresby-waterfront.webp', $hero[0]);
+
+        // Batch 15: 1200 x 600 WebP of the Port Moresby waterfront, with alt text and the crop positions.
+        $this->assertSame([1200, 600, IMAGETYPE_WEBP], array_slice(getimagesize(public_path('images/home/port-moresby-waterfront.webp')), 0, 3));
+        $this->assertFileDoesNotExist(public_path('images/home/team.webp'));
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/port-moresby-waterfront\.webp"\s+alt="Aerial view of the Port Moresby waterfront, with Ela Beach, the coastal road and APEC Haus on the harbour"\s+width="1200"\s+height="600"/', $hero[0]);
+        $this->assertStringContainsString('object-cover object-center lg:h-[520px]"', $hero[0]);
     }
 
     public function test_header_is_solid_white_with_a_rule_and_an_svg_logo_without_tagline(): void
@@ -246,7 +252,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('class="sticky top-0 z-40 border-b border-rule bg-white"', $header[0]);
         $this->assertStringNotContainsString('backdrop-blur', $header[0]);
         // Inline SVG logo linking home, black, 32px tall on mobile and 40px from sm; no tagline at any size.
-        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'"[^>]*>\s*<svg class="block h-8 w-auto sm:h-10" width="342" height="94" role="img" aria-label="Das Kapital Limited" xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 341.89 93.91">/', $header[0]);
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'"[^>]*>\s*<svg class="block h-8 w-auto sm:h-10" width="341.91" height="94.32" role="img" aria-label="Das Kapital Limited" xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 341.91 94.32">/', $header[0]);
         $this->assertStringNotContainsString('Cloud bookkeeping and AI-aided analytics', $header[0]);
         $this->assertStringNotContainsString('<img', $header[0]);
         $this->assertStringNotContainsString('font-heading', $header[0]);
@@ -291,7 +297,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('footer-contact md:order-2 lg:order-4', $footer);
 
         // Column 1: the footer SVG (white, DAS letters footer blue) at 40px linking home, no tagline, description in white/70 underneath.
-        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-block">\s*<svg class="block h-10 w-auto" width="342" height="94" role="img" aria-label="Das Kapital Limited" [^>]*>.*?<\/svg>\s*<\/a>\s*<p class="mt-4 max-w-xs leading-relaxed text-white\/70">/s', $footer);
+        $this->assertMatchesRegularExpression('/<a href="'.preg_quote(route('home'), '/').'" class="inline-block">\s*<svg class="block h-10 w-auto" width="341.91" height="94.32" role="img" aria-label="Das Kapital Limited" [^>]*>.*?<\/svg>\s*<\/a>\s*<p class="mt-4 max-w-xs leading-relaxed text-white\/70">/s', $footer);
         $this->assertStringNotContainsString('Cloud bookkeeping and AI-aided analytics</span>', $footer);
         $this->assertStringNotContainsString('text-slate-600', $footer);
         $this->assertStringContainsString('text-white/70">Cloud bookkeeping and AI-aided analytics for businesses in Papua New Guinea.</p>', $footer);
@@ -352,7 +358,7 @@ class HomeVisualTest extends TestCase
         $pairs = array_map(fn ($row) => [html_entity_decode($row[2], ENT_QUOTES), trim(strip_tags($row[4]))], $rows);
         $this->assertSame([
             ['The books are months behind and the receipts keep piling up.', 'Books reconciled every week or month.'],
-            ['You don\'t know your real cash position until the bank statement arrives.', 'Your cash position in Xero, any time.'],
+            ['You don\'t know your real cash position until the bank statement arrives.', 'Your cash position in the cloud, any time.'],
             ['GST and payroll deadlines turn into a last-minute rush.', 'GST and payroll records ready before the deadline.'],
             ['You get reports, but no one explains what they mean.', 'A plain-language summary with every report.'],
         ], $pairs);
@@ -403,7 +409,7 @@ class HomeVisualTest extends TestCase
         $section = $section[0];
 
         // Heading left, lead right, one row from lg, bottom-aligned; no editorial grid or sticky heading here.
-        $this->assertMatchesRegularExpression('/<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">\s*<h2 class="type-h2">What we do<\/h2>\s*<p class="max-w-xl type-lead text-slate-600">Four services, built around Xero and other cloud accounting platforms\. Use one, or combine them\.<\/p>/', $section);
+        $this->assertMatchesRegularExpression('/<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">\s*<h2 class="type-h2">What we do<\/h2>\s*<p class="max-w-xl type-lead text-slate-600">Four services, built around cloud accounting platforms\. Use one, or combine them\.<\/p>/', $section);
         $this->assertStringNotContainsString('lg:grid-cols-12', $section);
         $this->assertStringNotContainsString('lg:sticky', $section);
 
