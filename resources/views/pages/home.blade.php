@@ -46,10 +46,10 @@
         <script type="application/ld+json">{!! json_encode($localBusinessSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG) !!}</script>
     @endpush
 
-    {{-- Hero: pale tint, copy and trust row left (vertically centred), team photo right from the top, one upright report card over the photo's lower-left corner. --}}
+    {{-- Hero: pale tint, copy and trust row left (vertically centred), Port Moresby photo right from the top, one upright report card over the photo's lower-left corner. --}}
     @php
-        $teamPhoto = 'images/home/team.webp';
-        $teamPhotoSize = is_file(public_path($teamPhoto)) ? getimagesize(public_path($teamPhoto)) : false;
+        $heroPhoto = 'images/home/port-moresby-waterfront.webp';
+        $heroPhotoSize = is_file(public_path($heroPhoto)) ? getimagesize(public_path($heroPhoto)) : false;
         $ledger = [
             ['line' => 'Customer payment', 'amount' => '4,200', 'status' => 'Matched', 'mobile' => true],
             ['line' => 'Supplier invoice', 'amount' => '2,150', 'status' => 'Matched', 'mobile' => false],
@@ -93,15 +93,17 @@
                      From lg the card is --card-w wide (at most 340px) and hangs left of the photo by the 48px column gap only, so it never covers the copy;
                      its bottom sits 24px below the photo's. --}}
                 <figure class="hero-visual relative lg:self-start lg:[--card-w:min(340px,85%)]">
-                    @if($teamPhotoSize)
+                    {{-- Aerial of the Port Moresby waterfront (batch 15), cropped so Ela Beach and APEC Haus sit in the middle of the width,
+                         and centred at every width: the slot shows 44% (1024px) to 62% (1440px) of it, always the middle. --}}
+                    @if($heroPhotoSize)
                         <img
-                            src="{{ asset($teamPhoto) }}"
-                            alt="Two professionals reviewing financial reports at a table in a bright office"
-                            width="{{ $teamPhotoSize[0] }}"
-                            height="{{ $teamPhotoSize[1] }}"
+                            src="{{ asset($heroPhoto) }}"
+                            alt="Aerial view of the Port Moresby waterfront, with Ela Beach, the coastal road and APEC Haus on the harbour"
+                            width="{{ $heroPhotoSize[0] }}"
+                            height="{{ $heroPhotoSize[1] }}"
                             fetchpriority="high"
                             decoding="async"
-                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-[40%_25%] lg:h-[520px]"
+                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-center lg:h-[520px]"
                         >
                     @else
                         <div class="hero-photo h-[280px] w-full rounded-2xl bg-page lg:h-[520px]" aria-hidden="true"></div>

@@ -131,7 +131,7 @@ class HomeVisualTest extends TestCase
         $this->assertStringNotContainsString('<ul class="grid grid-cols-1 border-t', $section[0]);
     }
 
-    public function test_light_hero_with_primary_button_and_link_trust_row_and_team_photo(): void
+    public function test_light_hero_with_primary_button_and_link_trust_row_and_port_moresby_photo(): void
     {
         $html = $this->home();
 
@@ -159,9 +159,9 @@ class HomeVisualTest extends TestCase
         $this->assertSame(3, substr_count($html, 'class="trust-item flex items-center gap-2">'));
         $this->assertStringNotContainsString('basis-full', $hero);
 
-        // Photo: 280px below lg, 520px from lg, rounded 16px, cover; focal point 40% across keeps both faces in frame at 1024 and 1440.
+        // Photo: 280px below lg, 520px from lg, rounded 16px, cover, centred (the crop puts the waterfront in the middle).
         // Grid: 50/50 from 1024px, 45/55 from 1280px; the photo column starts at the top.
-        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/team\.webp"[^>]*class="hero-photo h-\[280px\] w-full rounded-2xl object-cover object-\[40%_25%\] lg:h-\[520px\]"/', $hero);
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/port-moresby-waterfront\.webp"[^>]*class="hero-photo h-\[280px\] w-full rounded-2xl object-cover object-center lg:h-\[520px\]"/', $hero);
         $this->assertStringContainsString('lg:grid-cols-2 lg:gap-x-12 xl:grid-cols-[45fr_55fr]', $hero);
         $this->assertStringContainsString('<div class="lg:self-center">', $hero);
         $this->assertStringContainsString('hero-visual relative lg:self-start', $hero);
@@ -226,16 +226,22 @@ class HomeVisualTest extends TestCase
         $this->assertStringContainsString('--color-flag-bg: #FBE6E2;', $css);
     }
 
-    public function test_photo_band_is_gone_and_the_team_photo_is_only_in_the_hero(): void
+    public function test_photo_band_is_gone_and_the_port_moresby_photo_is_only_in_the_hero(): void
     {
         $html = $this->home();
 
         $this->assertStringNotContainsString('photo-band', $html);
         $this->assertStringNotContainsString('[To confirm: photo of your team or office]', $html);
-        $this->assertSame(1, substr_count($html, 'images/home/team.webp'));
+        $this->assertSame(1, substr_count($html, 'images/home/port-moresby-waterfront.webp'));
 
         preg_match('/<section id="top".*?<\/section>/s', $html, $hero);
-        $this->assertStringContainsString('images/home/team.webp', $hero[0]);
+        $this->assertStringContainsString('images/home/port-moresby-waterfront.webp', $hero[0]);
+
+        // Batch 15: 1200 x 600 WebP of the Port Moresby waterfront, with alt text and the crop positions.
+        $this->assertSame([1200, 600, IMAGETYPE_WEBP], array_slice(getimagesize(public_path('images/home/port-moresby-waterfront.webp')), 0, 3));
+        $this->assertFileDoesNotExist(public_path('images/home/team.webp'));
+        $this->assertMatchesRegularExpression('/<img\s+src="[^"]+images\/home\/port-moresby-waterfront\.webp"\s+alt="Aerial view of the Port Moresby waterfront, with Ela Beach, the coastal road and APEC Haus on the harbour"\s+width="1200"\s+height="600"/', $hero[0]);
+        $this->assertStringContainsString('object-cover object-center lg:h-[520px]"', $hero[0]);
     }
 
     public function test_header_is_solid_white_with_a_rule_and_an_svg_logo_without_tagline(): void
