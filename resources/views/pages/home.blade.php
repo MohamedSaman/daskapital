@@ -93,17 +93,19 @@
                      From lg the card is --card-w wide (at most 340px) and hangs left of the photo by the 48px column gap only, so it never covers the copy;
                      its bottom sits 24px below the photo's. --}}
                 <figure class="hero-visual relative lg:self-start lg:[--card-w:min(340px,85%)]">
-                    {{-- Aerial of the Port Moresby waterfront (batch 15), cropped so Ela Beach and APEC Haus sit in the middle of the width,
-                         and centred at every width: the slot shows 44% (1024px) to 62% (1440px) of it, always the middle. --}}
+                    {{-- Aerial illustration of Port Moresby (batch 15): the city centre on the left, Ela Beach and the harbour on the right.
+                         The slot shows only part of the width, so object-position keeps the towers in frame at each size:
+                         25% on mobile and 34% from 1024px (towers about 60% of the width, a strip of beach and water on the right),
+                         51% from 1280px (a balanced half-and-half split). --}}
                     @if($heroPhotoSize)
                         <img
                             src="{{ asset($heroPhoto) }}"
-                            alt="Aerial view of the Port Moresby waterfront, with Ela Beach, the coastal road and APEC Haus on the harbour"
+                            alt="Illustration of the Port Moresby waterfront, with the city centre beside Ela Beach and the harbour"
                             width="{{ $heroPhotoSize[0] }}"
                             height="{{ $heroPhotoSize[1] }}"
                             fetchpriority="high"
                             decoding="async"
-                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-center lg:h-[520px]"
+                            class="hero-photo h-[280px] w-full rounded-2xl object-cover object-[25%_30%] lg:object-[34%_50%] xl:object-[51%_50%] lg:h-[520px]"
                         >
                     @else
                         <div class="hero-photo h-[280px] w-full rounded-2xl bg-page lg:h-[520px]" aria-hidden="true"></div>
